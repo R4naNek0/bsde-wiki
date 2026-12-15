@@ -41,6 +41,10 @@ Remove-Item Env:BASE_PATH
 
 ## 部署到 GitHub Pages
 
+- 线上站点：https://r4nanek0.github.io/bsde-wiki/
+- 公开仓库：https://github.com/R4naNek0/bsde-wiki
+- 当前状态：已通过 GitHub Actions 成功部署（工作流 `Build and deploy to GitHub Pages`）。
+
 `site/` 作为独立仓库根时，推送 `main` 会触发 `.github/workflows/deploy.yml`：Node 22 -> `npm ci` -> `configure-pages` 读取 `base_path`/`origin` -> `npm run build` -> `npm test` -> 上传 `dist` 并部署 Pages。
 
 1. 在 GitHub 创建空仓库（例如 `bsde-wiki`），只将 `site/` 下内容作为仓库根推送；**不要推送 `workspace/`**，其中含私有草稿、PDF 和提取文本。
