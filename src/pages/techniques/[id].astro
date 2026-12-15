@@ -1,0 +1,61 @@
+---
+import { withBase } from '../../lib/url';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import Backlinks from '../../components/Backlinks.astro';
+import MathText from '../../components/MathText.astro';
+import { resolveRef } from '../../lib/data';
+import { topicLabel } from '../../lib/labels';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('techniques');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const data: any = entry.data;
+const { Content } = await render(entry);
+const relatedPapers = data.related_papers || [];
+const relatedResults = data.related_results || [];
+
+---
+<Layout title={data.title} description={data.summary} active="techniques" wide>
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href={withBase('/')}>首页</a><span aria-hidden="true">/</span><a href={withBase('/techniques/')}>技术</a><span aria-hidden="true">/</span><span>{data.title}</span>
+  </nav>
+  <header class="page-header">
+    <p class="eyebrow">Technique</p>
+    <h1>{data.title}</h1>
+    <p class="lede"><MathText text={data.summary} /></p>
+    <div class="badge-row">
+      {(data.topics || []).map((t: string) => <Badge text={topicLabel(t)} tone="purple" />)}
+    </div>
+  </header>
+
+  <div class="panel prose"><Content /></div>
+
+  {relatedResults.length > 0 && (
+    <section class="panel">
+      <h2>相关结果</h2>
+      <ul class="link-list">
+        {relatedResults.map((id: string) => {
+          const ref = resolveRef(id);
+          return <li>{ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{id}</span>}</li>;
+        })}
+      </ul>
+    </section>
+  )}
+  {relatedPapers.length > 0 && (
+    <section class="panel">
+      <h2>相关论文</h2>
+      <ul class="link-list">
+        {relatedPapers.map((id: string) => {
+          const ref = resolveRef(id);
+          return <li>{ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{id}</span>}</li>;
+        })}
+      </ul>
+    </section>
+  )}
+  <Backlinks id={entry.id} />
+</Layout>

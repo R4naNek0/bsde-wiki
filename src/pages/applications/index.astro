@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import MathText from '../../components/MathText.astro';
+import { generated } from '../../lib/data';
+import { topicLabel } from '../../lib/labels';
+---
+<Layout title="应用" active="applications" wide>
+  <header class="page-header">
+    <p class="eyebrow">Applications</p>
+    <h1>应用切口</h1>
+    <p class="lede">说明这些二次 BSDE 结果如何连接到金融与随机控制场景；明确区分论文已核对的应用与待探索的联系。</p>
+  </header>
+  <div class="card-grid">
+    {generated.applications.map((a) => (
+      <a class="card" href={a.href}>
+        <div class="card-top">
+          <span class="card-meta">应用</span>
+          <span class="card-meta">{(a.related_results || []).length} 个相关结果</span>
+        </div>
+        <h3>{a.title}</h3>
+        <p><MathText text={a.summary} /></p>
+        <div class="tag-cloud">
+          {(a.topics || []).slice(0, 5).map((topic) => <span class="badge badge-green">{topicLabel(topic)}</span>)}
+        </div>
+      </a>
+    ))}
+  </div>
+</Layout>

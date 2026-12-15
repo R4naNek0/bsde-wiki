@@ -1,0 +1,450 @@
+---
+import { withBase } from '../../lib/url';
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import MathText from '../../components/MathText.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import { generated } from '../../lib/data';
+import {
+  boundednessLabels,
+  dimensionLabels,
+  driverYLabels,
+  driverZLabels,
+  goalLabel,
+  goalLabels,
+  integrabilityLabels,
+  labelOf,
+  noiseLabels,
+  resultTypeLabels,
+  solutionText,
+  structureLabels,
+  topicLabel,
+  topicLabels,
+  verificationLabels,
+} from '../../lib/labels';
+
+function unique<T>(arr: T[]): T[] {
+  return Array.from(new Set(arr));
+}
+
+const results = generated.results;
+const papers = generated.papers;
+const dims = unique(results.map((r: any) => r.dimension_y).filter(Boolean));
+const noises = unique(results.map((r: any) => r.noise).filter(Boolean));
+const boundeds = unique(results.map((r: any) => r.terminal?.boundedness).filter(Boolean));
+const integs = unique(results.map((r: any) => r.terminal?.integrability).filter(Boolean));
+const driverZs = unique(results.flatMap((r: any) => r.driver?.z || [])).filter((v: string) => v && v !== 'not_applicable');
+const driverYs = unique(results.flatMap((r: any) => r.driver?.y || [])).filter((v: string) => v && v !== 'not_applicable' && v !== 'none');
+const structures = unique(results.flatMap((r: any) => r.structure || [])).filter(Boolean);
+const goals = Object.keys(goalLabels).filter((g) => results.some((r: any) => (r.goals || []).includes(g)));
+const topics = unique(results.flatMap((r: any) => r.topics || [])).filter(Boolean);
+const types = unique(results.map((r: any) => r.resultType).filter(Boolean));
+const verifications = unique(results.map((r: any) => r.verification).filter(Boolean));
+
+---
+<Layout title="结果" active="results" wide>
+  <header class="page-header">
+    <p class="eyebrow">Results</p>
+    <h1>结构化结果库</h1>
+    <p class="lede">每条结果对应论文中的一个定理、命题、推论或引理，按统一字段抽取条件、结论与证明路线。可按终端、生成元、结构条件、问题与主题逐项反查；筛选只表示字段相符，是否可用仍要核对卡片列出的假设与验证状态。</p>
+  </header>
+
+  <div class="preset-row" aria-label="常用条件组合">
+    <span class="muted small">快捷反查：</span>
+    <button type="button" class="preset" data-preset="unbounded-unique">无界终端 + 唯一性</button>
+    <button type="button" class="preset" data-preset="quadratic-scalar">标量 + 二次增长</button>
+    <button type="button" class="preset" data-preset="utility-incomplete">效用最大化 / 不完全市场</button>
+    <button type="button" class="preset preset-clear" data-preset="clear">清空全部条件</button>
+  </div>
+
+  <div class="filters filters-advanced" role="search" aria-label="结果条件检索">
+    <label class="filter-q">关键词 / 自然语言
+      <input id="result-search" type="search" placeholder="如：无界终端 唯一性 / 标量 二次 / 效用最大化 非凸" />
+    </label>
+    <label>论文
+      <select id="result-paper">
+        <option value="">全部论文</option>
+        {papers.map((p: any) => <option value={p.id}>{p.year} · {p.titleZh || p.title}</option>)}
+      </select>
+    </label>
+    <label>类型
+      <select id="result-type">
+        <option value="">全部类型</option>
+        {types.map((t: string) => <option value={t}>{labelOf(resultTypeLabels, t)}</option>)}
+      </select>
+    </label>
+    <label>Y 维数
+      <select id="result-dimension">
+        <option value="">不限</option>
+        {dims.map((d: string) => <option value={d}>{labelOf(dimensionLabels, d)}</option>)}
+      </select>
+    </label>
+    <label>噪声
+      <select id="result-noise">
+        <option value="">不限</option>
+        {noises.map((n: string) => <option value={n}>{labelOf(noiseLabels, n)}</option>)}
+      </select>
+    </label>
+    <label>终端有界性
+      <select id="result-bounded">
+        <option value="">不限</option>
+        {boundeds.map((b: string) => <option value={b}>{labelOf(boundednessLabels, b)}</option>)}
+      </select>
+    </label>
+    <label>终端可积性
+      <select id="result-integrability">
+        <option value="">不限</option>
+        {integs.map((i: string) => <option value={i}>{labelOf(integrabilityLabels, i)}</option>)}
+      </select>
+    </label>
+    <label>z 方向条件
+      <select id="result-driver-z">
+        <option value="">不限</option>
+        {driverZs.map((z: string) => <option value={z}>{labelOf(driverZLabels, z)}</option>)}
+      </select>
+    </label>
+    <label>y 方向条件
+      <select id="result-driver-y">
+        <option value="">不限</option>
+        {driverYs.map((y: string) => <option value={y}>{labelOf(driverYLabels, y)}</option>)}
+      </select>
+    </label>
+    <label>结构条件
+      <select id="result-structure">
+        <option value="">不限</option>
+        {structures.map((s: string) => <option value={s}>{labelOf(structureLabels, s)}</option>)}
+      </select>
+    </label>
+    <label>问题标签
+      <select id="result-goal">
+        <option value="">不限</option>
+        {goals.map((g) => <option value={g}>{goalLabel(g)}</option>)}
+      </select>
+    </label>
+    <label>主题
+      <select id="result-topic">
+        <option value="">不限</option>
+        {topics.map((t: string) => <option value={t}>{topicLabel(t)}</option>)}
+      </select>
+    </label>
+    <label>验证状态
+      <select id="result-verification">
+        <option value="">不限</option>
+        {verifications.map((v: string) => <option value={v}>{labelOf(verificationLabels, v)}</option>)}
+      </select>
+    </label>
+    <div class="filter-actions">
+      <span id="result-count">显示 {results.length} / {results.length} 个结果</span>
+      <button class="btn" id="result-reset" type="button">重置全部条件</button>
+    </div>
+  </div>
+
+  <section class="check-panel" id="condition-checks" hidden aria-live="polite">
+    <h2>还需核对</h2>
+    <p class="muted small">筛选只表示卡片字段与所选条件相符，不等于假设已全部满足。以下信息尚未限定，套用结论前请逐项核对：</p>
+    <ul id="check-list"></ul>
+    <p class="muted small" id="check-evidence"></p>
+  </section>
+
+  <div class="empty-state" id="result-empty">
+    <p>没有符合全部条件的结果。</p>
+    <button class="btn" id="result-empty-clear" type="button">清空全部条件</button>
+  </div>
+
+  <div class="result-list" id="result-list">
+    {results.map((r: any) => {
+      const terminal = r.terminal || {};
+      const zList = r.driver?.z || [];
+      const yList = r.driver?.y || [];
+      const structure = r.structure || [];
+      const terminalParts = [];
+      if (terminal.boundedness) terminalParts.push(labelOf(boundednessLabels, terminal.boundedness));
+      if (terminal.integrability) terminalParts.push(labelOf(integrabilityLabels, terminal.integrability));
+      const terminalText = terminalParts.length ? terminalParts.join(' · ') : '未记录';
+      const zText = zList.length ? zList.map((v: string) => labelOf(driverZLabels, v)).join('、') : '未记录';
+      const yText = yList.length ? yList.map((v: string) => labelOf(driverYLabels, v)).join('、') : '未记录';
+      const structureText = structure.length ? structure.map((v: string) => labelOf(structureLabels, v)).join('、') : '未限定';
+      const extraSearch = [
+        labelOf(dimensionLabels, r.dimension_y, ''),
+        labelOf(noiseLabels, r.noise, ''),
+        labelOf(boundednessLabels, terminal.boundedness, ''),
+        terminal.boundedness === 'unbounded_allowed' ? '无界终端 无界终端值' : '',
+        terminal.integrability ? labelOf(integrabilityLabels, terminal.integrability) : '',
+        zList.map((v: string) => labelOf(driverZLabels, v)).join(' '),
+        yList.map((v: string) => labelOf(driverYLabels, v)).join(' '),
+        structure.map((v: string) => labelOf(structureLabels, v)).join(' '),
+        (r.goals || []).map((g: string) => goalLabel(g)).join(' '),
+        (r.topics || []).map((t: string) => topicLabel(t)).join(' '),
+        (r.goals || []).includes('uniqueness') ? '唯一性 unique' : '',
+        (r.assumptions || []).join(' '),
+        r.uniquenessClass || '',
+        labelOf(resultTypeLabels, r.resultType, ''),
+      ].filter(Boolean).join(' ');
+      const searchText = [
+        r.title, r.summary, r.statement, r.location, r.paperTitle,
+        (r.assumptions || []).join(' '), r.conclusion, extraSearch,
+      ].filter(Boolean).join(' ').toLowerCase();
+      const incomplete = !(r.assumptions || []).length || !terminal.boundedness || !zList.length;
+      return (
+        <article
+          class="result-item"
+          data-paper={r.paper}
+          data-type={r.resultType}
+          data-dimension={r.dimension_y || ''}
+          data-noise={r.noise || ''}
+          data-bounded={terminal.boundedness || ''}
+          data-integrability={terminal.integrability || ''}
+          data-driver-z={zList.join(' ')}
+          data-driver-y={yList.join(' ')}
+          data-structure={structure.join(' ')}
+          data-goals={(r.goals || []).join(' ')}
+          data-topics={(r.topics || []).join(' ')}
+          data-verification={r.verification || ''}
+          data-uniqueness={r.uniquenessClass || ''}
+          data-incomplete={incomplete ? 'true' : 'false'}
+          data-text={searchText}
+        >
+          <div class="card-top">
+            <div class="badge-row">
+              <Badge text={labelOf(resultTypeLabels, r.resultType)} tone="amber" />
+              {r.verification && <Badge text={labelOf(verificationLabels, r.verification)} tone="green" />}
+              {(r.goals || []).map((g: string) => <Badge text={goalLabel(g)} tone="neutral" />)}
+            </div>
+            <span class="card-meta">{r.location}</span>
+          </div>
+          <h3><a href={r.href}>{r.title}</a></h3>
+          <p class="card-meta"><a href={withBase(`/papers/${r.paper}/`)}>{r.paperTitleZh || r.paperTitle}</a></p>
+          <div class="statement-preview"><MathText text={r.statement} /></div>
+          <div class="evidence-row">
+            <span class="evidence-chip">终端：{terminalText}</span>
+            <span class="evidence-chip">z：{zText}</span>
+            <span class="evidence-chip">y：{yText}</span>
+            <span class="evidence-chip">结构：{structureText}</span>
+            <span class="evidence-chip">唯一性解类：<MathText text={solutionText(r.uniquenessClass) || '未陈述'} /></span>
+          </div>
+          <div class="card-checks" data-card-checks></div>
+        </article>
+      );
+    })}
+  </div>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>全部结果横向对比</h2>
+    </div>
+    <p class="muted">横向对照生成元的增长条件、终端可积性、存在唯一性与验证状态。</p>
+    <ComparisonTable rows={generated.comparisonRows} caption={`${results.length} 个结构化结果横向对比`} />
+  </section>
+
+  <script is:inline>
+    (function () {
+      const FILTER_IDS = {
+        q: 'result-search',
+        paper: 'result-paper',
+        type: 'result-type',
+        dimension: 'result-dimension',
+        noise: 'result-noise',
+        bounded: 'result-bounded',
+        integrability: 'result-integrability',
+        driverZ: 'result-driver-z',
+        driverY: 'result-driver-y',
+        structure: 'result-structure',
+        goal: 'result-goal',
+        topic: 'result-topic',
+        verification: 'result-verification',
+      };
+      const els = {};
+      for (const key of Object.keys(FILTER_IDS)) {
+        els[key] = document.getElementById(FILTER_IDS[key]);
+      }
+      const count = document.getElementById('result-count');
+      const empty = document.getElementById('result-empty');
+      const emptyClear = document.getElementById('result-empty-clear');
+      const reset = document.getElementById('result-reset');
+      const checkPanel = document.getElementById('condition-checks');
+      const checkList = document.getElementById('check-list');
+      const checkEvidence = document.getElementById('check-evidence');
+      const items = Array.from(document.querySelectorAll('#result-list .result-item'));
+
+      const KNOWN = ['无界终端值', '无界终端', '任意阶指数矩', '指数矩', '效用最大化', '不完全市场', '比较定理', '二次增长', '非凸约束', '凸性', '唯一性', '存在性', '稳定性', '可积性', '标量', '多维', '二次', '凸', '无界', '有界', 'bmo', 'bsde'];
+      const STOP = ['我想知道', '什么时候', '为什么', '怎么样', '怎么', '如何', '是否', '可以', '能否', '请问', '帮我', '查找', '找出', '相关', '结果', '定理', '卡片', '论文', '条件', '情况', '需要', '满足', '哪些', '这个', '那个', '这里', '的', '吗', '呢', '和', '与', '或', '及', '在', '中', '对', '用', '到', '从', '有', '要', '值', '会', '能'];
+
+      function tokenize(q) {
+        const text = String(q || '').toLowerCase().trim();
+        if (!text) return [];
+        const parts = text.split(/[\s,，、;；/|]+/).filter(Boolean);
+        const terms = [];
+        for (const part of parts) {
+          if (!/[\u4e00-\u9fff]/.test(part)) {
+            terms.push(part);
+            continue;
+          }
+          let rest = ' ' + part + ' ';
+          for (const k of KNOWN) {
+            if (rest.includes(k)) {
+              terms.push(k);
+              rest = rest.split(k).join(' ');
+            }
+          }
+          for (const st of STOP) rest = rest.split(st).join(' ');
+          for (const piece of rest.split(/\s+/).filter(Boolean)) {
+            if (/^[\u4e00-\u9fff]+$/.test(piece)) {
+              if (piece.length <= 2) terms.push(piece);
+              else {
+                for (let i = 0; i < piece.length; i += 2) terms.push(piece.slice(i, i + 2));
+              }
+            } else if (piece.length > 1) {
+              terms.push(piece);
+            }
+          }
+        }
+        return Array.from(new Set(terms));
+      }
+
+      function readState() {
+        const state = {};
+        for (const key of Object.keys(FILTER_IDS)) {
+          state[key] = (els[key]?.value || '').trim();
+        }
+        return state;
+      }
+
+      function tokensOf(value) {
+        return String(value || '').split(/\s+/).filter(Boolean);
+      }
+
+      function buildChecks(state, terms) {
+        const q = (state.q || '').toLowerCase();
+        const qText = terms.join(' ');
+        const active = Boolean(q || Object.keys(FILTER_IDS).some((k) => k !== 'q' && state[k]));
+        if (!active) return [];
+        const checks = [];
+        const unboundedIntent = state.bounded === 'unbounded_allowed' || /无界|unbounded/.test(qText);
+        const uniqueIntent = state.goal === 'uniqueness' || /唯一|unique/.test(qText);
+        const quadraticIntent = state.driverZ === 'quadratic_growth' || /二次|quadratic/.test(qText);
+        if (unboundedIntent && !state.integrability) {
+          checks.push({ key: 'integrability', text: '终端指数矩：尚未限定 ξ 与 ∫₀ᵀ α_s ds 的指数矩阶数（任意阶 / 单指数矩 / φ₀ 可积等）。' });
+        }
+        if (uniqueIntent && !state.structure) {
+          checks.push({ key: 'structure', text: '凸性或其它结构条件：尚未限定生成元对 z 是否凸、z 是否一致连续、y 是否单调等。' });
+        }
+        if ((quadraticIntent || unboundedIntent) && !state.dimension) {
+          checks.push({ key: 'dimension', text: '维数与噪声：尚未限定 Y 是标量还是多维，以及驱动噪声的类型。' });
+        }
+        if (!state.verification) {
+          checks.push({ key: 'verification', text: '验证依据：尚未限定是否已核对原文（verified_original / cited_only 等）。' });
+        }
+        return checks;
+      }
+
+      function updateUrl(state) {
+        const params = new URLSearchParams();
+        for (const key of Object.keys(FILTER_IDS)) {
+          if (state[key]) params.set(key, state[key]);
+        }
+        const qs = params.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+      }
+
+      function apply() {
+        const state = readState();
+        const terms = tokenize(state.q);
+        let shown = 0;
+        for (const item of items) {
+          const haystack = item.dataset.text || '';
+          const textOk = terms.every((t) => haystack.includes(t));
+          const ok = textOk
+            && (!state.paper || item.dataset.paper === state.paper)
+            && (!state.type || item.dataset.type === state.type)
+            && (!state.dimension || item.dataset.dimension === state.dimension)
+            && (!state.noise || item.dataset.noise === state.noise)
+            && (!state.bounded || item.dataset.bounded === state.bounded)
+            && (!state.integrability || item.dataset.integrability === state.integrability)
+            && (!state.driverZ || tokensOf(item.dataset.driverZ).includes(state.driverZ))
+            && (!state.driverY || tokensOf(item.dataset.driverY).includes(state.driverY))
+            && (!state.structure || tokensOf(item.dataset.structure).includes(state.structure))
+            && (!state.goal || tokensOf(item.dataset.goals).includes(state.goal))
+            && (!state.topic || tokensOf(item.dataset.topics).includes(state.topic))
+            && (!state.verification || item.dataset.verification === state.verification);
+          item.hidden = !ok;
+          if (!ok) continue;
+          shown += 1;
+          const box = item.querySelector('[data-card-checks]');
+          if (box) {
+            const notes = [];
+            if (item.dataset.incomplete === 'true') notes.push('还需核对：卡片条件字段不完整');
+            const unboundedIntent = state.bounded === 'unbounded_allowed' || /无界|unbounded/.test(terms.join(' '));
+            const uniqueIntent = state.goal === 'uniqueness' || /唯一|unique/.test(terms.join(' '));
+            if (unboundedIntent && !state.integrability && (!item.dataset.integrability || item.dataset.integrability === 'not_applicable')) {
+              notes.push('还需核对：终端指数矩');
+            }
+            if (uniqueIntent && !state.structure && (!item.dataset.structure || item.dataset.structure === 'not_applicable')) {
+              notes.push('还需核对：凸性/结构条件');
+            }
+            box.innerHTML = notes.map((n) => '<span class="missing-check">' + n + '</span>').join('');
+          }
+        }
+        if (count) count.textContent = '显示 ' + shown + ' / ' + items.length + ' 个结果';
+        empty?.classList.toggle('is-visible', shown === 0);
+        const checks = buildChecks(state, terms);
+        if (checkPanel && checkList) {
+          const show = checks.length > 0;
+          checkPanel.hidden = !show;
+          checkList.innerHTML = checks.map((c) => '<li>' + c.text + '</li>').join('');
+          if (checkEvidence) {
+            checkEvidence.textContent = show
+              ? '提示：筛选结果中的「验证状态」只代表卡片录入时的核对状态；未核对原文献的条目请以原文为准。'
+              : '';
+          }
+        }
+        updateUrl(state);
+      }
+
+      function clearAll() {
+        for (const key of Object.keys(FILTER_IDS)) {
+          if (els[key]) els[key].value = '';
+        }
+        apply();
+      }
+
+      function applyPreset(name) {
+        clearAll();
+        if (name === 'unbounded-unique') {
+          if (els.bounded) els.bounded.value = 'unbounded_allowed';
+          if (els.goal) els.goal.value = 'uniqueness';
+        } else if (name === 'quadratic-scalar') {
+          if (els.driverZ) els.driverZ.value = 'quadratic_growth';
+          if (els.dimension) els.dimension.value = 'scalar';
+        } else if (name === 'utility-incomplete') {
+          if (els.topic) els.topic.value = 'utility-maximization';
+        }
+        apply();
+      }
+
+      // Load state from URL on first render.
+      const params = new URLSearchParams(location.search);
+      for (const key of Object.keys(FILTER_IDS)) {
+        const v = params.get(key);
+        if (!v || !els[key]) continue;
+        if (els[key].tagName === 'SELECT') {
+          const has = Array.from(els[key].options).some((o) => o.value === v);
+          if (has) els[key].value = v;
+        } else {
+          els[key].value = v;
+        }
+      }
+
+      for (const key of Object.keys(FILTER_IDS)) {
+        if (!els[key]) continue;
+        els[key].addEventListener(key === 'q' ? 'input' : 'change', apply);
+      }
+      reset?.addEventListener('click', clearAll);
+      emptyClear?.addEventListener('click', clearAll);
+      document.querySelectorAll('.preset[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.getAttribute('data-preset') || ''));
+      });
+
+      apply();
+    })();
+  </script>
+</Layout>

@@ -1,0 +1,29 @@
+---
+import Badge from './Badge.astro';
+import MathText from './MathText.astro';
+import { topicLabel } from '../lib/labels';
+
+interface Props {
+  paper: any;
+  [key: string]: any;
+}
+const { paper, ...rest } = Astro.props;
+const displayTitle = paper.titleZh || paper.title;
+---
+<article class="card" {...rest}>
+  <div class="card-top">
+    <Badge text={String(paper.year)} tone="teal" />
+    <span class="card-meta">{paper.resultIds?.length ?? 0} 个结果</span>
+  </div>
+  <h3><a href={paper.href}>{displayTitle}</a></h3>
+  {paper.titleZh && paper.titleZh !== paper.title && (
+    <p class="card-meta">原题：{paper.title}</p>
+  )}
+  <p class="card-meta">{paper.authors?.join('、')} · {paper.venue}</p>
+  <p><MathText text={paper.summary} /></p>
+  <div class="tag-cloud">
+    {(paper.topics || []).slice(0, 4).map((topic: string) => (
+      <span class="badge badge-neutral">{topicLabel(topic)}</span>
+    ))}
+  </div>
+</article>

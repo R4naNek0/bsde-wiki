@@ -1,0 +1,83 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PaperCard from '../../components/PaperCard.astro';
+import { generated } from '../../lib/data';
+import { topicLabel } from '../../lib/labels';
+
+const years = Array.from(new Set(generated.papers.map((p) => p.year))).sort((a, b) => b - a);
+const topics = Array.from(new Set(generated.papers.flatMap((p) => p.topics || []))).sort();
+---
+<Layout title="论文" active="papers" wide>
+  <header class="page-header">
+    <p class="eyebrow">Papers</p>
+    <h1>论文</h1>
+    <p class="lede">当前收录 {generated.papers.length} 篇论文；每篇论文页面包含导读笔记、结构化结果、横向对比表与和其他工作的关系。</p>
+  </header>
+
+  <div class="filters" role="search" aria-label="论文筛选">
+    <label>关键词
+      <input id="paper-search" type="search" placeholder="标题、作者、主题…" />
+    </label>
+    <label>年份
+      <select id="paper-year">
+        <option value="">全部年份</option>
+        {years.map((y) => <option value={String(y)}>{y}</option>)}
+      </select>
+    </label>
+    <label>主题
+      <select id="paper-topic">
+        <option value="">全部主题</option>
+        {topics.map((t) => <option value={t}>{topicLabel(t)}</option>)}
+      </select>
+    </label>
+    <div class="filter-actions">
+      <span id="paper-count">显示 {generated.papers.length} / {generated.papers.length} 篇</span>
+      <button class="btn" id="paper-reset" type="button">重置</button>
+    </div>
+  </div>
+  <p class="empty-state" id="paper-empty">没有符合条件的论文，试试减少筛选条件。</p>
+
+  <div class="card-grid" id="paper-list">
+    {generated.papers.map((paper) => (
+      <PaperCard
+        paper={paper}
+        class="paper-card"
+        data-year={String(paper.year)}
+        data-topics={(paper.topics || []).join(' ')}
+        data-text={`${paper.title} ${(paper.authors || []).join(' ')} ${paper.venue || ''} ${(paper.topics || []).join(' ')} ${paper.summary || ''}`.toLowerCase()}
+      />
+    ))}
+  </div>
+
+  <script is:inline>
+    const search = document.getElementById('paper-search');
+    const year = document.getElementById('paper-year');
+    const topic = document.getElementById('paper-topic');
+    const count = document.getElementById('paper-count');
+    const empty = document.getElementById('paper-empty');
+    const reset = document.getElementById('paper-reset');
+    const cards = Array.from(document.querySelectorAll('.paper-card'));
+    function applyPaperFilters() {
+      const q = (search?.value || '').trim().toLowerCase();
+      const y = year?.value || '';
+      const t = topic?.value || '';
+      let shown = 0;
+      for (const card of cards) {
+        const ok = (!q || card.dataset.text.includes(q)) && (!y || card.dataset.year === y) && (!t || card.dataset.topics.split(' ').includes(t));
+        card.hidden = !ok;
+        if (ok) shown += 1;
+      }
+      if (count) count.textContent = `显示 ${shown} / ${cards.length} 篇`;
+      empty?.classList.toggle('is-visible', shown === 0);
+    }
+    search?.addEventListener('input', applyPaperFilters);
+    year?.addEventListener('change', applyPaperFilters);
+    topic?.addEventListener('change', applyPaperFilters);
+    reset?.addEventListener('click', () => {
+      if (search) search.value = '';
+      if (year) year.value = '';
+      if (topic) topic.value = '';
+      applyPaperFilters();
+    });
+  </script>
+</Layout>

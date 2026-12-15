@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { generated } from '../lib/data';
+---
+<Layout title="关于" active="" wide>
+  <header class="page-header">
+    <p class="eyebrow">About</p>
+    <h1>关于 BSDE Wiki</h1>
+    <p class="lede">按《BSDE-Wiki-工作指南》设计的本地知识站：当前收录 {generated.stats.papers} 篇论文、{generated.stats.results} 个结构化结果、{generated.stats.references} 个参考文献卡、{generated.stats.techniques} 条技术路线与 {generated.stats.applications} 个应用切口。</p>
+  </header>
+
+  <section class="panel prose">
+    <h2>内容如何流动</h2>
+    <ol>
+      <li><strong>录入工作区</strong>：<code>workspace/sources/</code> 存放 PDF 与文本，<code>workspace/draft/</code> 存放论文、结果、参考、技术与应用草稿。</li>
+      <li><strong>同步与校验</strong>：<code>npm run sync</code> 读取 <code>workspace/draft/</code>，校验 YAML、ID、内部引用与链接目标，只把 <code>publish: true</code> 的条目复制到 <code>site/content/</code>，并生成对比表、反向链接与搜索索引 <code>src/data/generated.json</code>。</li>
+      <li><strong>站点生成</strong>：Astro 从 <code>site/content/</code> 读取内容，页面不硬编码条目；Markdown 数学由 remark-math + rehype-katex 渲染，frontmatter 字段中的数学由 KaTeX 客户端无关地预渲染。</li>
+    </ol>
+
+    <h2>核对状态与发布边界</h2>
+    <p>每个结果带有 <code>verification</code> 与页码定位（<code>location</code> + 原文 PDF 链接）。只有 <code>publish: true</code> 的条目会进入 <code>site/content/</code>、对比表和搜索索引；未发布草稿保留在 <code>workspace/draft/</code> 中，不随站点发布。</p>
+    <ul>
+      <li><strong>已核对原文</strong>（<code>verified_original</code>）：已对照论文原文（PDF 页码）核对。</li>
+      <li><strong>仅转述待核对</strong>（<code>cited_only</code>）：仅由引用论文转述，尚未核对原文献。</li>
+    </ul>
+
+    <h2>本地运行</h2>
+    <p>在 <code>site/</code> 目录下：</p>
+    <pre><code>npm run sync     # 校验并同步内容，生成数据与搜索索引
+npm run test     # 运行结构、发布边界与链接检查
+npm run build    # 生成静态站点到 dist/
+npm run preview  # 本地预览构建结果</code></pre>
+    <p>公开推送与部署尚未配置；当前仅支持本地构建和预览。</p>
+  </section>
+</Layout>

@@ -1,0 +1,119 @@
+---
+import { withBase } from '../../lib/url';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import MathText from '../../components/MathText.astro';
+import ComparisonTable from '../../components/ComparisonTable.astro';
+import Backlinks from '../../components/Backlinks.astro';
+import { generated, resolveRef } from '../../lib/data';
+import { evidenceLabels, goalLabel, labelOf, resultTypeLabels, roleLabel, topicLabel } from '../../lib/labels';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('papers');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const paper = generated.papers.find((p) => p.id === entry.id);
+if (!paper) throw new Error(`Generated paper data missing for ${entry.id}`);
+const displayTitle = entry.data.title_zh || entry.data.title;
+const rows = generated.comparisonByPaper[entry.id] || [];
+const paperResults = paper.resultIds.map((id) => generated.results.find((r) => r.id === id)).filter(Boolean);
+const relations = entry.data.relations || [];
+
+---
+<Layout title={displayTitle} description={paper.summary} active="papers" wide>
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href={withBase('/')}>首页</a><span aria-hidden="true">/</span><a href={withBase('/papers/')}>论文</a><span aria-hidden="true">/</span><span>{displayTitle}</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Paper · {entry.data.year}</p>
+    <h1>{displayTitle}</h1>
+    {entry.data.title && entry.data.title !== displayTitle && <p class="paper-original-title">原题：{entry.data.title}</p>}
+    <div class="meta-line">
+      <span>{entry.data.authors?.join('、')}</span>
+      <span>{entry.data.venue}</span>
+    </div>
+    <div class="meta-line">
+      {entry.data.doi && <span>DOI: <a href={`https://doi.org/${entry.data.doi}`} target="_blank" rel="noreferrer">{entry.data.doi}</a></span>}
+      {entry.data.arxiv && <span>arXiv: <a href={`https://arxiv.org/abs/${entry.data.arxiv}`} target="_blank" rel="noreferrer">{entry.data.arxiv}</a></span>}
+      {entry.data.source_url && <a href={entry.data.source_url} target="_blank" rel="noreferrer">PDF 原文 ↗</a>}
+    </div>
+    <div class="badge-row">
+      <Badge text={`${paper.resultIds.length} 个结构化结果`} tone="amber" />
+      {(entry.data.topics || []).map((t) => <Badge text={topicLabel(t)} tone="neutral" />)}
+    </div>
+    {entry.data.version && <p class="muted small" style="margin-top:0.5rem">{entry.data.version}</p>}
+  </header>
+
+  <section class="panel">
+    <h2>导读笔记</h2>
+    <div class="prose">
+      <Content />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>核心结果</h2>
+      <a class="more" href={withBase('/results/')}>全部结果 →</a>
+    </div>
+    <div class="result-list">
+      {paperResults.map((r) => r && (
+        <article class="result-item">
+          <div class="card-top">
+            <div class="badge-row">
+              <Badge text={labelOf(resultTypeLabels, r.resultType)} tone="amber" />
+              <Badge text={r.location} tone="neutral" />
+            </div>
+            <a href={r.href}>打开条目 →</a>
+          </div>
+          <h3><a href={r.href}>{r.title}</a></h3>
+          <div class="statement-preview"><MathText text={r.statement} /></div>
+          <div class="badge-row">
+            {(r.goals || []).map((g) => <Badge text={goalLabel(g)} tone="neutral" />)}
+            {r.verification && <Badge text={labelOf({ verified_original: '已核对原文', cited_only: '仅引用未核对' }, r.verification)} tone="green" />}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {rows.length > 0 && (
+    <section class="section">
+      <div class="section-heading"><h2>本篇结果横向对比</h2></div>
+      <ComparisonTable rows={rows} caption={`${displayTitle} 的结果对比`} />
+    </section>
+  )}
+
+  {relations.length > 0 && (
+    <section class="panel">
+      <h2>与其他工作的关系</h2>
+      {relations.map((rel: any) => {
+        const targetIds = [rel.target, rel.target_paper, rel.target_result].filter(Boolean);
+        return (
+          <div class="relation-item">
+            <div class="rel-head">
+              <Badge text={rel.role ? roleLabel(rel.role) : '关系'} tone="teal" />
+              {targetIds.length === 0 ? <span class="muted">未指定目标</span> : targetIds.map((tid: string) => {
+                const ref = resolveRef(tid);
+                return ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{tid}</span>;
+              })}
+              {rel.evidence && <Badge text={labelOf(evidenceLabels, rel.evidence)} tone="neutral" />}
+            </div>
+            {(rel.cited_at || rel.target_location) && (
+              <p class="muted small">{[rel.cited_at, rel.target_location].filter(Boolean).join(' · ')}</p>
+            )}
+            {rel.explanation && <p><MathText text={rel.explanation} /></p>}
+            {rel.next_read && <p class="small muted">下一步：<MathText text={rel.next_read} /></p>}
+          </div>
+        );
+      })}
+    </section>
+  )}
+
+  <Backlinks id={entry.id} />
+</Layout>

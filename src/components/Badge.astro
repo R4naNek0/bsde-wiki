@@ -1,0 +1,10 @@
+---
+interface Props {
+  text: string;
+  tone?: string;
+  href?: string;
+}
+const { text, tone = 'neutral', href } = Astro.props;
+const cls = `badge badge-${tone}`;
+---
+{href ? <a class={cls} href={href}>{text}</a> : <span class={cls}>{text}</span>}

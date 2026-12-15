@@ -1,0 +1,13 @@
+---
+import { withBase } from '../lib/url';
+import Layout from '../layouts/Layout.astro';
+
+---
+<Layout title="页面未找到">
+  <header class="page-header">
+    <p class="eyebrow">404</p>
+    <h1>页面未找到</h1>
+    <p class="lede">这个地址没有对应的已发布条目。可以回到首页，或使用站内搜索查找论文、结果与概念。</p>
+    <p><a class="btn" href={withBase('/')}>返回首页</a> <a class="btn" href={withBase('/search/')}>站内搜索</a></p>
+  </header>
+</Layout>

@@ -1,0 +1,3560 @@
+{
+  "generatedAt": "2026-12-15T16:31:42.625Z",
+  "stats": {
+    "papers": 3,
+    "results": 12,
+    "references": 2,
+    "techniques": 3,
+    "applications": 2,
+    "totalPublished": 22,
+    "draftsSkipped": 1,
+    "linkCount": 118
+  },
+  "papers": [
+    {
+      "id": "briand-hu-2008",
+      "kind": "paper",
+      "title": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "title_zh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "short_title": "Briand–Hu 2008",
+      "authors": [
+        "Philippe Briand",
+        "Ying Hu"
+      ],
+      "year": 2008,
+      "doi": "10.1007/s00440-007-0093-y",
+      "arxiv": "math/0703423",
+      "version": "arXiv:math/0703423v1 (2007-03-14); 期刊版 PTRF 141 (2008) 543–567。本页编号与页码均按 arXiv 稿，期刊版未逐处比对。",
+      "venue": "Probability Theory and Related Fields 141 (2008), 543–567",
+      "source_url": "https://arxiv.org/pdf/math/0703423",
+      "topics": [
+        "quadratic-bsde",
+        "convex-generator",
+        "unbounded-terminal",
+        "comparison-theorem",
+        "uniqueness"
+      ],
+      "results": [
+        "bh2008-prop1",
+        "bh2008-prop3",
+        "bh2008-cor4",
+        "bh2008-thm5",
+        "bh2008-cor6",
+        "bh2008-prop7"
+      ],
+      "relations": [
+        {
+          "target_paper": "briand-hu-2006",
+          "target_result": "bh2006-thm2",
+          "role": "background",
+          "cited_at": "引言（PDF p. 2）；参考文献 [3]",
+          "target_location": "BH2006 Theorem 2（arXiv:math/0504002v1, PDF p. 6）",
+          "evidence": "original",
+          "explanation": "2006 年论文在 (H1),(H2) 下证明二次增长 BSDE 至少有一个解，但没有唯一性结论，且对 y 只允许线性增长。本文用凸性换得比较与唯一性，并在 (A.1) 下允许 y 方向非 Lipschitz 增长（仍需单调性）。",
+          "next_read": "读 BH2006 的 (H1),(H2) 与 Theorem 2 的陈述即可接上本文；若只想抓核心，先看那里「存在但未证唯一」的空缺。"
+        },
+        {
+          "target_paper": "kobylanski-2000",
+          "target_result": null,
+          "role": "proof",
+          "cited_at": "Proposition 3 / Corollary 4 的证明（PDF p. 5–7）",
+          "target_location": "Kobylanski (2000) 的经典有界终端二次 BSDE 结果（本文经 Lemma 2 转述，具体定理号未在原文核对）",
+          "evidence": "citing_paper",
+          "explanation": "本文处理截断后的有界终端问题时，直接调用 Kobylanski 关于有界解存在与比较的结论；这是无界终端逼近的桥墩。",
+          "next_read": "只需先知道它的适用范围：有界终端、连续且关于 z 二次增长的生成元，能给出有界解；精确定理号待补录时回查。"
+        },
+        {
+          "target_paper": "hu-imkeller-muller-2005",
+          "target_result": "him2005-thm7",
+          "role": "background",
+          "cited_at": "引言（PDF p. 1–2）；参考文献 [8]",
+          "target_location": "HIM2005 Theorem 7 与式 (7)（arXiv:math/0508448v1, PDF p. 8）",
+          "evidence": "original",
+          "explanation": "引言将金融约束下的效用最大化列为二次 BSDE 的应用来源；HIM 的生成元含到闭集的距离平方，约束集不必凸，因此 HIM 情形并不满足本文 (A.2)(i) 的凸性，不能直接套用本文唯一性定理。",
+          "next_read": "若从金融进入，读 HIM 的式 (7)、(9) 与 Theorem 7；注意正负号约定不同，且其唯一性走 BMO+Girsanov 而非凸性比较。"
+        },
+        {
+          "target_paper": "pardoux-peng-1990",
+          "target_result": null,
+          "role": "background",
+          "cited_at": "引言（PDF p. 1）",
+          "target_location": "Pardoux–Peng (1990) 的 L² 存在唯一性框架（书目据本文与 HIM 参考文献，未核对原文）",
+          "evidence": "citing_paper",
+          "explanation": "Pardoux–Peng 的经典结果要求生成元关于 (y,z) Lipschitz、终端 L²；本文研究的二次 z 增长与无界终端都超出该范围，这正是问题所在。",
+          "next_read": "记住对照基线即可：Lipschitz 生成元 + L² 终端 ⇒ 唯一解；不必先通读全文。"
+        }
+      ],
+      "publish": true,
+      "href": "/papers/briand-hu-2008/",
+      "summary": "研究的问题 ：当生成元关于 至多二次增长、终端值 可能无界时，二次 BSDE 什么时候有解、解是否唯一、能否比较？ 主要结果 ： 在单调性假设 (A.1) 下，只要 具有 某阶 指数矩，就能得到解（Proposition 3 / Corollary 4）；若具有任意阶指数矩，则 、 （每个 ）。 在凸性假设 (A.2) 下，得到比较定理（Theorem 5）；结合 Corollary 4 得到 存在唯一性 （Corollary 6）。 ...",
+      "resultIds": [
+        "bh2008-prop1",
+        "bh2008-prop3",
+        "bh2008-cor4",
+        "bh2008-thm5",
+        "bh2008-cor6",
+        "bh2008-prop7"
+      ],
+      "resultTitles": [
+        {
+          "id": "bh2008-prop1",
+          "title": "解的先验上界（Proposition 1）"
+        },
+        {
+          "id": "bh2008-prop3",
+          "title": "有限阶指数矩下的存在性（Proposition 3）"
+        },
+        {
+          "id": "bh2008-cor4",
+          "title": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）"
+        },
+        {
+          "id": "bh2008-thm5",
+          "title": "比较定理（Theorem 5）"
+        },
+        {
+          "id": "bh2008-cor6",
+          "title": "存在唯一性（Corollary 6）"
+        },
+        {
+          "id": "bh2008-prop7",
+          "title": "解对生成元与终端的稳定性（Proposition 7）"
+        }
+      ],
+      "titleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "shortTitle": "Briand–Hu 2008"
+    },
+    {
+      "id": "briand-hu-2006",
+      "kind": "paper",
+      "title": "BSDE with quadratic growth and unbounded terminal value",
+      "title_zh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "short_title": "Briand–Hu 2006",
+      "authors": [
+        "Philippe Briand",
+        "Ying Hu"
+      ],
+      "year": 2006,
+      "doi": "10.1007/s00440-006-0497-0",
+      "arxiv": "math/0504002",
+      "version": "arXiv:math/0504002v1 (2005-04-01); 期刊版 PTRF 136 (2006) 604–618。本页编号与页码按 arXiv 稿，期刊版未逐处比对。",
+      "venue": "Probability Theory and Related Fields 136 (2006), 604–618",
+      "source_url": "https://arxiv.org/pdf/math/0504002",
+      "topics": [
+        "quadratic-bsde",
+        "unbounded-terminal",
+        "exponential-moments",
+        "comparison-theorem"
+      ],
+      "results": [
+        "bh2006-thm2",
+        "bh2006-prop5",
+        "bh2006-thm7"
+      ],
+      "relations": [
+        {
+          "target_paper": "hu-imkeller-muller-2005",
+          "target_result": "him2005-thm7",
+          "role": "comparison",
+          "cited_at": "本页分析；两文都处理二次 BSDE，但生成元结构与假设不同",
+          "target_location": "HIM2005 Theorem 7（arXiv:math/0508448v1, PDF p. 8–9）",
+          "evidence": "analysis",
+          "explanation": "HIM 的生成元是闭集距离平方加线性项，本文是线性 y 增长 + 一般二次 z 增长；HIM 用 BMO+Girsanov 证唯一性，本文只证存在且不给唯一性。两者是互补的证明路线。",
+          "next_read": "对照读 HIM Theorem 7 的生成元 (7) 与本文 (H1)，看「一般二次生成元」和「特殊非凸生成元」各自能拿到什么。"
+        },
+        {
+          "target_paper": "kobylanski-2000",
+          "target_result": null,
+          "role": "proof",
+          "cited_at": "Theorem 2 证明（PDF p. 6–7）与 Lemma 3",
+          "target_location": "Kobylanski (2000) Theorem 2.3（本文以 [Kob00] 引用，未核对原书页码）",
+          "evidence": "citing_paper",
+          "explanation": "本文在终端截断后，对每个有界问题调用 Kobylanski 的有界终端二次 BSDE 结果，再通过单调极限和先验估计收回无界终端。",
+          "next_read": "只需知道 Kobylanski 给出有界终端的存在与比较；本文真正新增的是先验估计与截断回收。"
+        }
+      ],
+      "publish": true,
+      "href": "/papers/briand-hu-2006/",
+      "summary": "研究的问题 ：生成元关于 二次增长、关于 线性增长，终端 无界但只有指数矩时，BSDE 是否仍有解？ 主要结果 ： 在 (H1)+(H2) 下， 至少存在一个解 ，并给出由 表达的双边先验估计（Theorem 2）；没有唯一性结论。 若加强到 (H3)（某一阶 的指数矩），则 。 在额外有界性/单调性条件下给出扩展比较定理（Proposition 5），并推广到 方向超线性增长 (H1')+(H2')（Theorem 7）。 关键假设 ...",
+      "resultIds": [
+        "bh2006-thm2",
+        "bh2006-prop5",
+        "bh2006-thm7"
+      ],
+      "resultTitles": [
+        {
+          "id": "bh2006-thm2",
+          "title": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）"
+        },
+        {
+          "id": "bh2006-prop5",
+          "title": "扩展比较定理（Proposition 5）"
+        },
+        {
+          "id": "bh2006-thm7",
+          "title": "y 超线性增长时的存在性（Theorem 7）"
+        }
+      ],
+      "titleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "shortTitle": "Briand–Hu 2006"
+    },
+    {
+      "id": "hu-imkeller-muller-2005",
+      "kind": "paper",
+      "title": "Utility maximization in incomplete markets",
+      "title_zh": "不完全市场中的效用最大化",
+      "short_title": "Hu–Imkeller–Müller 2005",
+      "authors": [
+        "Ying Hu",
+        "Peter Imkeller",
+        "Matthias Müller"
+      ],
+      "year": 2005,
+      "doi": "10.1214/105051605000000188",
+      "arxiv": "math/0508448",
+      "version": "arXiv:math/0508448v1 (2005-08-24); 期刊版 The Annals of Applied Probability 15(3) (2005) 1691–1712。页码按 arXiv 稿，期刊版未逐处比对。",
+      "venue": "The Annals of Applied Probability 15(3) (2005), 1691–1712",
+      "source_url": "https://arxiv.org/pdf/math/0508448",
+      "topics": [
+        "utility-maximization",
+        "incomplete-markets",
+        "constrained-trading",
+        "quadratic-bsde",
+        "nonconvex-constraints",
+        "bmo-martingales"
+      ],
+      "results": [
+        "him2005-thm7",
+        "him2005-lemma11",
+        "him2005-lemma12"
+      ],
+      "relations": [
+        {
+          "target_paper": "kobylanski-2000",
+          "target_result": null,
+          "role": "proof",
+          "cited_at": "Theorem 7 证明（PDF p. 9，引用 [11] Theorem 2.3）",
+          "target_location": "Kobylanski (2000) Theorem 2.3（HIM PDF p. 9 引用为 [11]；原文页码未核对）",
+          "evidence": "citing_paper",
+          "explanation": "HIM 先验证生成元 f(t,z) 满足二次增长界 (9)，再调用 Kobylanski 的 Theorem 2.3 得到 BSDE 的存在解 (Y,Z)∈H∞×H²；随后用 BMO+Girsanov 自行证明唯一性。",
+          "next_read": "知道 Kobylanski 给出有界解存在即可；HIM 的真正贡献在金融建模、可测选择与唯一性路线。"
+        },
+        {
+          "target_paper": "briand-hu-2008",
+          "target_result": "bh2008-cor6",
+          "role": "comparison",
+          "cited_at": "BH2008 引言（PDF p. 1–2）将 HIM 的生成元列为非凸约束例子",
+          "target_location": "BH2008 (A.2) 与 Corollary 6（arXiv:math/0703423v1, PDF p. 8, 11）",
+          "evidence": "original",
+          "explanation": "BH2008 假设 z↦f(t,y,z) 凸并以此证明比较/唯一；HIM 的生成元含闭集距离平方，约束集不必凸，故不满足 BH2008 (A.2)(i)。但 HIM 在其特殊结构下用 BMO+Girsanov 仍得到唯一解，说明凸性只是充分条件而非唯一路线。",
+          "next_read": "读完 HIM Theorem 7 后看 BH2008 Corollary 6 与 (A.2)(i)，对照两条唯一性路线各自依赖什么结构。"
+        }
+      ],
+      "publish": true,
+      "href": "/papers/hu-imkeller-muller-2005/",
+      "summary": "研究的问题 ：不完全市场里，投资者交易策略被一个 闭但不一定凸 的集合约束时，指数效用最大化的值函数如何表示？最优策略存在吗？是否唯一？ 主要结果 ： 把值函数写成 ，其中 解一个二次增长 BSDE（Theorem 7）。 生成元为 。 最优策略由投影给出： ；若约束集不凸，最优策略可不唯一，但值函数仍由唯一的 给出。 技术支撑：Lemma 11（闭集投影的可测选择）与 Lemma 12（ 与 的随机积分是 BMO 鞅）。 关键假设 ：...",
+      "resultIds": [
+        "him2005-thm7",
+        "him2005-lemma11",
+        "him2005-lemma12"
+      ],
+      "resultTitles": [
+        {
+          "id": "him2005-thm7",
+          "title": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）"
+        },
+        {
+          "id": "him2005-lemma11",
+          "title": "可测选择与投影的预测性（Lemma 11）"
+        },
+        {
+          "id": "him2005-lemma12",
+          "title": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）"
+        }
+      ],
+      "titleZh": "不完全市场中的效用最大化",
+      "shortTitle": "Hu–Imkeller–Müller 2005"
+    }
+  ],
+  "results": [
+    {
+      "id": "bh2006-prop5",
+      "kind": "result",
+      "paper": "briand-hu-2006",
+      "location": "Briand–Hu 2006 命题 5，原文第 11–12 页",
+      "source_url": "https://arxiv.org/pdf/math/0504002#page=11",
+      "goals": [
+        "comparison"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "not_required",
+        "integrability": "process_condition_S"
+      },
+      "driver": {
+        "y": [
+          "monotone"
+        ],
+        "z": [
+          "lipschitz"
+        ],
+        "envelope_integral": "not_applicable"
+      },
+      "assumptions": [
+        "$f$ 关于 $y$ 单调",
+        "$f$ 关于 $z$ 满足利普希茨（Lipschitz）条件",
+        "$ξ≤ξ′$ 且 $f≤f′$",
+        "$(Y-Y′)^+\\in\\mathcal S$"
+      ],
+      "solution": {
+        "existence": "给定两个解",
+        "uniqueness": "not_applicable"
+      },
+      "proof_links": [
+        "Tanaka formula",
+        "Girsanov",
+        "class S"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "扩展比较定理（Proposition 5）",
+      "statement": "若 f 关于 y 单调、关于 z Lipschitz，ξ≤ξ′、f≤f′，且 (Y−Y′)^+ 属于 S，则 Y≤Y′ a.s.。",
+      "hypotheses": [
+        "(Y,Z) 解 (ξ,f)，(Y′,Z′) 解 (ξ′,f′)",
+        "ξ≤ξ′ 且 f≤f′",
+        "存在常数 μ、λ，使 (y−y′)(f(t,y,z)−f(t,y′,z))≤μ|y−y′|²，|f(t,y,z)−f(t,y,z′)|≤λ|z−z′|",
+        "(Y−Y′)^+ ∈ S（即属于某个 S^p, p>1）"
+      ],
+      "conclusion": "a.s. 对所有 t∈[0,T]，Y_t≤Y′_t。",
+      "proof_idea": "对 U=Y−Y′ 的正部用 Tanaka 公式；用 y 单调性把 f(Y,Z)−f′(Y′,Z′) 中的 U 项压到 μ(U^+), 用 z-Lipschitz 把差写为 β_s·V_s（|β_s|≤λ）；再用 Girsanov 换测度消去漂移，得到 E^Q[e^{μt}U_t^+]≤0。",
+      "precise_statement": "设 $(Y,Z)$ 解 BSDE$(\\xi,f)$，$(Y',Z')$ 解 BSDE$(\\xi',f')$。假设 $\\xi\\le\\xi'$，且 $f$ 对某常数 $\\mu,\\lambda$ 满足 $\\mathbb P$-a.s.\n$$(y-y')\\big(f(t,y,z)-f(t,y',z)\\big)\\le\\mu|y-y'|^2,\\qquad |f(t,y,z)-f(t,y,z')|\\le\\lambda|z-z'|.$$\n若 $(Y-Y^{\\prime})^+\\in\\mathcal S$，则 $\\mathbb P$-a.s. $Y_t\\le Y'_t$。\n",
+      "hypotheses_detail": "这里只要求 $f$ 满足单调性与 z-Lipschitz；$f'$ 无须满足，只需相应 BSDE 有解。$(Y-Y^{\\prime})^+\\in\\mathcal S$ 弱于有界性，但强于 $L^2$，它保证 Tanaka 局部化后可取极限。注意本命题不要求 $f$ 关于 z 凸，也不要求 $Y$ 有指数矩；代价是 f 关于 z 只能 Lipschitz（不能二次增长）。\n",
+      "proof_sketch": "令 $U=Y-Y'$、$V=Z-Z'$，取停时 $\\tau_n=\\inf\\{t:\\int_0^t(|Z_s|^2+|Z'_s|^2)ds\\ge n\\}\\wedge T$。对 $U^+$ 用 Tanaka 公式：\n$$e^{\\mu(t\\wedge\\tau_n)}U^+_{t\\wedge\\tau_n}\\le e^{\\mu\\tau_n}U^+_{\\tau_n}-\\int_{t\\wedge\\tau_n}^{\\tau_n}e^{\\mu s}\\mathbf 1_{U_s>0}V_s\\cdot dB_s+\\int_{t\\wedge\\tau_n}^{\\tau_n}e^{\\mu s}\\big[\\mathbf 1_{U_s>0}(f(s,Y_s,Z_s)-f'(s,Y'_s,Z'_s))-\\mu U_s^+\\big]ds.$$\n由 $y$ 单调性与 $f\\le f'$，被积项 $\\le\\mathbf 1_{U_s>0}(f(s,Y'_s,Z_s)-f(s,Y'_s,Z'_s))$。令 $\\beta_s=(f(s,Y'_s,Z_s)-f(s,Y'_s,Z'_s))V_s/|V_s|^2$，则 $|\\beta_s|\\le\\lambda$，于是\n$$e^{\\mu(t\\wedge\\tau_n)}U^+_{t\\wedge\\tau_n}\\le e^{\\mu\\tau_n}U^+_{\\tau_n}+\\int_{t\\wedge\\tau_n}^{\\tau_n}e^{\\mu s}\\mathbf 1_{U_s>0}\\beta_s\\cdot V_s\\,ds-\\int_{t\\wedge\\tau_n}^{\\tau_n}e^{\\mu s}\\mathbf 1_{U_s>0}V_s\\cdot dB_s.$$\n取 Girsanov 测度 $d\\mathbb P^*=D_Td\\mathbb P$，$D_T=\\exp(\\int_0^T\\beta_s\\cdot dB_s-\\frac12\\int_0^T|\\beta_s|^2ds)$；因 $\\beta$ 有界，$D_T$ 有任意阶矩，$\\mathbb P^*\\sim\\mathbb P$。在 $\\mathbb P^*$ 下随机积分项为鞅，取条件期望得 $\\mathbb E^*[e^{\\mu(t\\wedge\\tau_n)}U^+_{t\\wedge\\tau_n}]\\le\\mathbb E^*[e^{\\mu\\tau_n}U^+_{\\tau_n}]$。因 $U^+\\in\\mathcal S$，令 $n\\to\\infty$ 得 $\\mathbb E^*[e^{\\mu t}U_t^+]=0$，故 $U_t^+\\le0$ $\\mathbb P^*$-a.s.，由测度等价得 $Y_t\\le Y'_t$ $\\mathbb P$-a.s.。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 11–12，Prop 5 陈述与 Tanaka 公式",
+          "detail": "U=Y−Y′、V=Z−Z′；停时 τ_n 截断 ∫(|Z|²+|Z′|²)；对 U^+ 用 Tanaka 得式 (8)。"
+        },
+        {
+          "source": "PDF p. 12，单调性与 Lipschitz",
+          "detail": "1_{U>0}(f(Y,Z)−f′(Y′,Z′))−μU^+≤1_{U>0}(f(Y′,Z)−f(Y′,Z′))；设 β_s=(f(Y′,Z)−f(Y′,Z′))V/|V|²，|β|≤λ。"
+        },
+        {
+          "source": "PDF p. 12，Girsanov",
+          "detail": "因 β 有界，D_T=E(∫β·dB) 有任意阶矩且测度等价；在 Q 下取期望，令 n→∞ 得 E^Q[e^{μt}U_t^+]=0，故 U≤0。"
+        }
+      ],
+      "key_step": "单调性把 y 方向的差吸收到 μU^+ 中，z-Lipschitz 把差写为有界过程 β_s 与 V_s 的乘积，再用有界 β 的 Girsanov 换测度把漂移消掉；$(Y-Y^{\\prime})^+\\in\\mathcal S$ 负责令 n→∞。",
+      "sources_of_steps": [
+        "BH2006 PDF p. 11–12（Proposition 5 及其证明）"
+      ],
+      "relations": [
+        {
+          "target": "bh2006-thm2",
+          "type": "used_in",
+          "note": "Theorem 2 证明中处理截断解与候选上界的比较。"
+        },
+        {
+          "target": "bh2008-thm5",
+          "type": "compared_with",
+          "note": "BH2008 Thm 5 允许生成元二次 z 增长，但要求凸性与 Y,Y′∈E；本命题允许非凸但要求 z-Lipschitz 与 (Y−Y′)^+∈S。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "unbounded-terminal",
+        "exponential-moments",
+        "comparison-theorem"
+      ],
+      "structure": [
+        "monotone_y"
+      ],
+      "uniquenessClass": "not_applicable",
+      "existenceClass": "给定两个解",
+      "href": "/results/bh2006-prop5/",
+      "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+      "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2006",
+      "paperYear": 2006,
+      "resultType": "proposition",
+      "summary": "若 f 关于 y 单调、关于 z Lipschitz，ξ≤ξ′、f≤f′，且 (Y−Y′)^+ 属于 S，则 Y≤Y′ a.s.。"
+    },
+    {
+      "id": "bh2006-thm2",
+      "kind": "result",
+      "paper": "briand-hu-2006",
+      "location": "Briand–Hu 2006 定理 2，原文第 6–7 页",
+      "source_url": "https://arxiv.org/pdf/math/0504002#page=6",
+      "goals": [
+        "existence",
+        "a_priori_bound"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "single_exponential_moment"
+      },
+      "driver": {
+        "y": [
+          "lipschitz"
+        ],
+        "z": [
+          "quadratic_growth"
+        ],
+        "envelope_integral": "none"
+      },
+      "assumptions": [
+        "（H1）",
+        "（H2）",
+        "（H3，用于 $Z\\in M^2$）"
+      ],
+      "solution": {
+        "existence": "存在 $(Y,Z)$ 满足 (5)",
+        "uniqueness": "not_claimed"
+      },
+      "proof_links": [
+        "Kobylanski Theorem 2.3",
+        "exponential transform H(p)",
+        "localization τ_k",
+        "monotone limit"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+      "statement": "在 (H1) 与 (H2) 下，BSDE(1) 至少有一个解，并满足由 φ_t 给出的双边先验估计 (5)；若还有 (H3)，则 Z∈M²。",
+      "hypotheses": [
+        "(H1)：f 连续，|f(t,y,z)|≤α+β|y|+(γ/2)|z|²（α,β≥0, γ>0）",
+        "(H2)：E[exp(γe^{βT}|ξ|)] < ∞",
+        "(H3)（仅用于 Z∈M²）：存在 λ>γe^{βT} 使 E[exp(λ|ξ|)] < ∞"
+      ],
+      "conclusion": "存在解 (Y,Z) 满足 −(1/γ)ln E(φ_t(−ξ)|F_t) ≤ Y_t ≤ (1/γ)ln E(φ_t(ξ)|F_t)；若 (H3) 成立则 Z∈M²。",
+      "proof_idea": "对 ξ∧n 与截断生成元用 Kobylanski [Kob00] Theorem 2.3 得有界解 (Y^n,Z^n)；用指数变换 P=e^{γY} 与凸函数 H(p)=γαp+βp ln p 得 F≤H、解 φ_t 的 ODE 并证明先验界；再以停时 τ_k={E(φ_t(|ξ|)|F_t)≥k} 局部化，用单调极限 Lemma 3 对每个 k 取 n→∞，最后拼回 [0,T]。",
+      "precise_statement": "设 (H1) 与 (H2) 成立。则 BSDE\n$$Y_t=\\xi+\\int_t^T f(s,Y_s,Z_s)\\,ds-\\int_t^T Z_s\\cdot dB_s,\\qquad 0\\le t\\le T\\tag{1}$$\n至少有一个解 $(Y,Z)$，满足\n$$-\\frac1\\gamma\\ln\\mathbb E\\big(\\varphi_t(-\\xi)\\mid\\mathcal F_t\\big)\\le Y_t\\le\\frac1\\gamma\\ln\\mathbb E\\big(\\varphi_t(\\xi)\\mid\\mathcal F_t\\big).\\tag{5}$$\n若进一步 (H3) 成立，则 $Z\\in M^2$。\n",
+      "hypotheses_detail": "(H1) 不要求 $f$ 关于 $z$ 凸、不要求 $y$ 单调，也不要求 $y$ 方向可微或 Lipschitz 以外的结构。可无损一般性设 $\\alpha\\ge\\beta/\\gamma$。(H2) 等价于 $\\varphi_0(|\\xi|)$ 可积（对线性 h(y)=α+βy）；(H3) 严格强于 (H2)，用于证明 $e^{\\gamma|Y_t|}\\in S^p$（某 p>1）进而 $Z\\in M^2$。\n",
+      "proof_sketch": "令 $P_t=e^{\\gamma Y_t}$、$Q_t=\\gamma e^{\\gamma Y_t}Z_t$。Itô 公式给出\n$$F(s,p,q)=\\mathbf 1_{p>0}\\Big(\\gamma p f\\Big(s,\\frac{\\ln p}{\\gamma},\\frac{q}{\\gamma p}\\Big)-\\frac{|q|^2}{2p}\\Big)\\le\\gamma\\alpha p+\\beta p\\ln p=:H(p).$$\n当 $\\xi$ 有界时，由 Lemma 1 及 $H$ 凸、比较定理得 $P_t\\le\\mathbb E(\\varphi_t(\\xi)\\mid\\mathcal F_t)$，其中 $\\varphi_t$ 解 $\\varphi_t=e^{\\gamma z}+\\int_t^T H(\\varphi_s)ds$；对 $-Y$ 得下界。再对 $\\xi\\wedge n$ 用 [Kob00, Theorem 2.3] 得最小有界解 $(Y^n,Z^n)$，由先验界 $|Y^n_t|\\le X_t:=\\frac1\\gamma\\ln\\mathbb E(\\varphi_t(|\\xi|)\\mid\\mathcal F_t)$ 与单调性，在 $\\tau_k=\\inf\\{t:X_t\\ge k\\}\\wedge T$ 后 $Y^n_{t\\wedge\\tau_k}$ 一致有界且单调，利用 [Kob00] 的单调极限版本取 $n\\to\\infty$，再令 $k\\to\\infty$ 得全局解。若 (H3) 成立，由 (5) 得 $e^{\\gamma|Y_t|}\\in S^p$（某 p>1）；对 $u(x)=\\frac1{\\gamma^2}(e^{\\gamma x}-1-\\gamma x)$ 用 Itô–Tanaka，$u''-\\gamma u'=1$，取期望得 $\\frac12\\mathbb E\\int_0^{T\\wedge\\tau_n}|Z_s|^2ds\\le\\mathbb E[\\frac1{\\gamma^2}\\sup e^{\\gamma|Y|}+\\frac1\\gamma\\int e^{\\gamma|Y|}(\\alpha+\\beta|Y|)ds]$，Fatou 得 $Z\\in M^2$。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 4–5，Lemma 1 与 H(p)",
+          "detail": "有界终端时用 P=e^{γY}、Q=γPZ 与凸 H(p)=γαp+βp ln p 做比较，φ 解 ODE；得 P≤E(φ_t(ξ)|F_t)。"
+        },
+        {
+          "source": "PDF p. 5–6，Theorem 2 证明",
+          "detail": "ξ^n=ξ∧n，对每个 n 用 [Kob00, Thm 2.3] 取最小有界解 (Y^n,Z^n)；先验界 X_t 与停时 τ_k 局部化；单调极限 Lemma 3 取 n→∞，再 k→∞ 拼出解。"
+        },
+        {
+          "source": "PDF p. 6–7，Z∈M²",
+          "detail": "由 (H3) 得 e^{γ|Y|∗}∈S^p；u(x)=(1/γ²)(e^{γx}−1−γx) 满足 u″−γu′=1；Itô–Tanaka + Fatou 得 E∫|Z|²<∞。"
+        }
+      ],
+      "key_step": "指数变换把二次项化为 −|Q|²/(2P)，而 (H1) 增长中的二次项给出 +|Q|²/(2P)，两者抵消，留下凸函数 H(P)；φ_t 的 ODE 给出独立于截断的界，使局部化与单调极限成为可能。",
+      "sources_of_steps": [
+        "BH2006 PDF p. 4–7（式 (2)–(5)，Theorem 2 及证明）"
+      ],
+      "relations": [
+        {
+          "target": "bh2008-prop3",
+          "type": "extended_by",
+          "note": "BH2008 Prop 3 在 (A.1)（y 单调、y 方向一般 φ 增长）下给出平行存在结果，且 (A.1) 不要求线性 y 增长。"
+        },
+        {
+          "target": "bh2008-cor6",
+          "type": "extended_by",
+          "note": "BH2008 Cor 6 在 (A.2) 下加入比较/唯一性；本文定理本身不含唯一性。"
+        },
+        {
+          "target": "bh2006-prop5",
+          "type": "used_in",
+          "note": "Theorem 2 证明中用扩展比较定理 Prop 5 处理截断解的上界。"
+        },
+        {
+          "target": "bh2006-thm7",
+          "type": "generalized_by",
+          "note": "Theorem 7 将 (H1) 的线性 y 增长推广为超线性 h(|y|)。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "unbounded-terminal",
+        "exponential-moments",
+        "comparison-theorem"
+      ],
+      "structure": [
+        "lipschitz_y"
+      ],
+      "uniquenessClass": "not_claimed",
+      "existenceClass": "存在 $(Y,Z)$ 满足 (5)",
+      "href": "/results/bh2006-thm2/",
+      "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+      "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2006",
+      "paperYear": 2006,
+      "resultType": "theorem",
+      "summary": "在 (H1) 与 (H2) 下，BSDE(1) 至少有一个解，并满足由 φ_t 给出的双边先验估计 (5)；若还有 (H3)，则 Z∈M²。"
+    },
+    {
+      "id": "bh2006-thm7",
+      "kind": "result",
+      "paper": "briand-hu-2006",
+      "location": "Briand–Hu 2006 定理 7，原文第 13–14 页",
+      "source_url": "https://arxiv.org/pdf/math/0504002#page=13",
+      "goals": [
+        "existence",
+        "a_priori_bound"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "phi_0_moment"
+      },
+      "driver": {
+        "y": [
+          "superlinear",
+          "convex_h_envelope"
+        ],
+        "z": [
+          "quadratic_growth"
+        ],
+        "envelope_integral": "via_h"
+      },
+      "assumptions": [
+        "（H1′）",
+        "（H2′）",
+        "$h$ 非减、凸、$C^1$，且 $\\int_0^\\infty du/h(u)=+\\infty$"
+      ],
+      "solution": {
+        "existence": "存在 $(Y,Z)$ 满足双边 $\\varphi_t$ 估计",
+        "uniqueness": "not_claimed"
+      },
+      "proof_links": [
+        "Lemma 6",
+        "convexification H(p)",
+        "Kobylanski",
+        "Theorem 2 method"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "y 超线性增长时的存在性（Theorem 7）",
+      "statement": "在 (H1′) 与 (H2′) 下，BSDE(1) 至少有一个解，且满足由凸化解 φ_t 给出的双边估计。",
+      "hypotheses": [
+        "h:R_+→R_+ 非减凸 C¹，h(0)>0，∫_0^∞ du/h(u)=+∞",
+        "(H1′)：存在 γ>0，f 连续，且 |f(t,y,z)|≤h(|y|)+(γ/2)|z|²，sup_{y>0} e^{−γy}h(y)<∞",
+        "(H2′)：φ_0(|ξ|) 可积，其中 φ 解 φ_t=e^{γz}+∫_t^T H(φ_s)ds"
+      ],
+      "conclusion": "存在至少一个解 (Y,Z)，满足 −(1/γ)ln E(φ_t(ξ)|F_t) ≤ Y_t ≤ (1/γ)ln E(φ_t(ξ)|F_t)（下界原文如此，疑为 φ_t(−ξ)）。",
+      "proof_idea": "构造 h 的凸化 H(p)=γph(ln p/γ)1_{p≥p0}+c1_{p<p0}，把 H(0)=0 修补为凸函数；用 H 解 φ_t；对截断终端 ξ∧n 与适当截断生成元得最小解，利用 Grönwall 型先验界与单调极限取 n→∞ 得到超线性 y 增长下的解。",
+      "precise_statement": "设 (H1′) 与 (H2′) 成立。则 BSDE(1) 至少有一个解 $(Y,Z)$，使得\n$$-\\frac1\\gamma\\ln\\mathbb E\\big(\\varphi_t(\\xi)\\mid\\mathcal F_t\\big)\\le Y_t\\le\\frac1\\gamma\\ln\\mathbb E\\big(\\varphi_t(\\xi)\\mid\\mathcal F_t\\big).$$\n",
+      "hypotheses_detail": "(H1′) 允许 $h$ 超线性，例如 $h(y)=\\alpha(y+e)\\ln(y+e)$；$\\sup_{y>0}e^{-\\gamma y}h(y)<\\infty$ 保证 $h$ 不增长过快。定义 $c=\\sup_{p\\in(0,1)}\\gamma p h(-\\ln p/\\gamma)$ 与 $p_0=\\inf\\{p\\ge1:\\gamma p h(\\ln p/\\gamma)\\ge c\\}$，令 $H(p)=\\gamma p h(\\ln p/\\gamma)\\mathbf 1_{p\\ge p_0}+c\\mathbf 1_{p<p_0}$，则 $H$ 凸且 $H(0)=0$。$\\varphi_t$ 是 $\\varphi_t=e^{\\gamma z}+\\int_t^T H(\\varphi_s)ds$ 的唯一连续解，关于 $t$ 递减、关于 $z$ 递增连续。线性情形 $h(y)=\\alpha+\\beta y$ 退化为 Theorem 2 的 $\\varphi_t$。原文下界印作 $\\varphi_t(\\xi)$，按对称性应为 $\\varphi_t(-\\xi)$，此处按原文记录并标注疑似笔误。\n",
+      "proof_sketch": "因 $H$ 凸，$\\Theta(x)=\\int_{-\\infty}^x \\frac{du}{\\theta(u)}$（其中 $\\theta(x)=h(x)\\mathbf 1_{x\\ge \\ln p_0/\\gamma}+\\frac c\\gamma e^{-\\gamma x}\\mathbf 1_{x<\\ln p_0/\\gamma}$）是 $\\mathbb R\\to(0,\\infty)$ 的 $C^1$ 增双射，故 $\\varphi_t(z)=e^{\\gamma\\Theta^{-1}(T-t+\\Theta(z))}$。随后完全平行于 Theorem 2：对 $\\xi\\wedge n$ 与截断 $f_n$（把 $h$ 截断为有界并保留二次项上界）用 Kobylanski 有界框架，指数变换 $P=e^{\\gamma Y}$ 给出 $P_t\\le\\mathbb E(\\varphi_t(\\xi)\\mid\\mathcal F_t)$ 与下界；用局部化停时与先验界取 $n\\to\\infty$，再以单调极限拼出 $[0,T]$ 上的解。与 Theorem 2 的唯一差别是 $H$ 取代 $\\gamma\\alpha p+\\beta p\\ln p$，而 $H$ 的凸性由上述 $p_0$ 构造保证。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 13，H1′ 与 h 的构造",
+          "detail": "h 非减凸 C¹、h(0)>0、∫^∞1/h=∞；c=sup_{p∈(0,1)}γph(−ln p/γ)，p0=inf{p≥1:γph(ln p/γ)≥c}，H(p) 在 p≥p0 与 p<p0 分段定义。"
+        },
+        {
+          "source": "PDF p. 13–14，Lemma 6 与 φ_t",
+          "detail": "Θ(x)=∫_{-∞}^x du/θ(u) 为 R→(0,∞) 双射；u′_t=−θ(u_t), u_T=z；φ_t(z)=e^{γΘ^{-1}(T−t+Θ(z))}，关于 t 递减、z 递增。"
+        },
+        {
+          "source": "PDF p. 14，Theorem 7",
+          "detail": "在 H1′+H2′ 下断言至少一解与双边 φ_t 估计（原文下界用 φ_t(ξ)）。"
+        }
+      ],
+      "key_step": "超线性 h 本身可能不凸或 H(0)≠0；用截断值 c 把 p<p0 的一段「压平」为常数，使 H 成为凸函数并保持 H(0)=0，从而指数变换后的比较论证仍可运行；$\\int^\\infty 1/h=\\infty$ 保证 Θ 的像为全 (0,∞)，φ_t 对所有 z≥0 有定义。",
+      "sources_of_steps": [
+        "BH2006 PDF p. 13–14（H1′、Lemma 6、Theorem 7）"
+      ],
+      "relations": [
+        {
+          "target": "bh2006-thm2",
+          "type": "generalizes",
+          "note": "取 h(y)=α+βy 即回到 Theorem 2 的线性 y 增长情形。"
+        },
+        {
+          "target": "bh2006-prop5",
+          "type": "requires",
+          "note": "比较/截断论证沿用 Prop 5 的 Tanaka+Girsanov 框架。"
+        },
+        {
+          "target": "bh2008-prop3",
+          "type": "compared_with",
+          "note": "BH2008 Prop 3 进一步把 y 增长放宽为一般凸函数 φ(|y|) 且不需 ∫1/h 条件，但要求 y 方向单调；本文不要求单调。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "unbounded-terminal",
+        "exponential-moments",
+        "comparison-theorem"
+      ],
+      "structure": [
+        "superlinear_y"
+      ],
+      "uniquenessClass": "not_claimed",
+      "existenceClass": "存在 $(Y,Z)$ 满足双边 $\\varphi_t$ 估计",
+      "href": "/results/bh2006-thm7/",
+      "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+      "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2006",
+      "paperYear": 2006,
+      "resultType": "theorem",
+      "summary": "在 (H1′) 与 (H2′) 下，BSDE(1) 至少有一个解，且满足由凸化解 φ_t 给出的双边估计。"
+    },
+    {
+      "id": "bh2008-cor4",
+      "kind": "result",
+      "paper": "briand-hu-2008",
+      "location": "Briand–Hu 2008 推论 4，原文第 7 页",
+      "source_url": "https://arxiv.org/pdf/math/0703423#page=7",
+      "goals": [
+        "integrability",
+        "a_priori_bound"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "exponential_all_orders"
+      },
+      "driver": {
+        "y": [
+          "monotone",
+          "general_phi_growth"
+        ],
+        "z": [
+          "quadratic_growth"
+        ],
+        "envelope_integral": "exponential_all_orders"
+      },
+      "assumptions": [
+        "（A.1）",
+        "阶 $\\lambda>\\gamma e^{\\beta T}$ 的指数矩，或任意阶指数矩"
+      ],
+      "solution": {
+        "existence": "情形一：解满足 (5) 且 $Z\\in M^2$；情形二：$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+        "uniqueness": "not_claimed"
+      },
+      "proof_links": [
+        "Proposition 3",
+        "exponential transform",
+        "Itô–Tanaka"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+      "statement": "在 (A.1) 下，若 |ξ|+|α|_1 有阶 λ>γe^{βT} 的指数矩，则解满足 (5) 且 Z∈M²；若具有任意阶指数矩，则 Y∈E 且 Z∈M^p（∀p≥1），并有显式指数矩估计 (6)。",
+      "hypotheses": [
+        "(A.1)",
+        "情形一：存在 λ>γe^{βT} 使 E[exp(λ(|ξ|+|α|_1))]<∞",
+        "情形二：对所有 λ>0，E[exp(λ(|ξ|+|α|_1))]<∞"
+      ],
+      "conclusion": "情形一：存在解 (Y,Z) 满足 (5)，Z∈M²。情形二：Y∈E，Z∈M^p ∀p≥1，且 E[exp(γp sup_{0≤t≤T}|Y_t|+(∫_0^T|Z_s|²ds)^{p/2})] ≤ C E[exp(pγ(|ξ|+|α|_1))]（p>1）。",
+      "proof_idea": "先用 Prop 3 得到满足 (5) 的解；由 Doob 极大不等式，当 ζ=|ξ|+|α|_1 有阶 λ>γe^{βT} 的指数矩时 e^{γY^*}∈S^q（某 q>1）；对 Z 用停时 τ_n=inf{t:∫_0^t e^{2γ|Y_s|}|Z_s|²ds≥n}∧T 和测试函数 u(x)=(1/γ²)(e^{γx}−1−γx) 做 Itô–Tanaka 估计。",
+      "precise_statement": "设 (A.1) 成立。若 $|\\xi|+|\\alpha|_1$ 具有阶 $\\lambda>\\gamma e^{\\beta T}$ 的指数矩，则 BSDE(1) 有解 $(Y,Z)$ 使 $Y$ 满足 (5) 且 $Z\\in M^2$。若 $|\\xi|+|\\alpha|_1$ 具有任意阶指数矩，则该解满足 $Y\\in\\mathcal E$、$Z\\in M^p$ 对所有 $p\\ge1$；更精确地，对每个 $p>1$，\n$$\\mathbb E\\Big[\\exp\\Big(\\gamma p\\sup_{0\\le t\\le T}|Y_t|+\\Big(\\int_0^T|Z_s|^2\\,ds\\Big)^{p/2}\\Big)\\Big]\\le C\\,\\mathbb E\\big[\\exp(p\\gamma(|\\xi|+|\\alpha|_1))\\big],\\tag{6}$$\n其中 $C$ 依赖 $p,\\gamma,\\beta,T$。\n",
+      "hypotheses_detail": "阶条件 $\\lambda>\\gamma e^{\\beta T}$ 来自 Prop 3 中的 $X_t=(1/\\gamma)\\log\\mathbb E[\\exp(\\gamma e^{\\beta T}(|\\xi|+|\\alpha|_1))|\\mathcal F_t]$：要让 $e^{\\gamma p|Y_t|}$ 可积，需要 $p\\gamma e^{\\beta T}<\\lambda$ 对某些 $p>1$ 成立。任意阶指数矩则保证对所有 $p>1$ 都可取。\n",
+      "proof_sketch": "存在性直接由 Prop 3 给出（阶 $\\gamma e^{\\beta T}$ 已足够，这里更强）。$Y$ 的估计：由 (5)，$|Y_t|\\le\\frac1\\gamma\\log\\mathbb E[\\exp(\\gamma e^{\\beta T}\\zeta)|\\mathcal F_t]$，其中 $\\zeta=|\\xi|+|\\alpha|_1$。Doob 极大不等式和 Jensen 给出 $e^{\\gamma Y^*}\\in S^q$（某 $q>1$），进而 (6) 中 $Y$ 部分的估计。$Z$ 的估计：令 $\\tau_n=\\inf\\{t:\\int_0^t e^{2\\gamma|Y_s|}|Z_s|^2ds\\ge n\\}\\wedge T$，对 $u(|Y_t|)$ 用 Itô–Tanaka，其中 $u(x)=\\frac1{\\gamma^2}(e^{\\gamma x}-1-\\gamma x)$，$u''-\\gamma u'=1$；结合 (A.1) 得 $\\operatorname{sgn}(Y_s)f(s,Y_s,Z_s)\\le\\alpha(s)+\\beta|Y_s|+\\frac\\gamma2|Z_s|^2$，再取期望并令 $n\\to\\infty$、$p$ 次方用 Hölder/指数矩控制，得到 (6)。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 7，Corollary 4 陈述",
+          "detail": "分有限阶 λ>γe^{βT} 与任意阶两种情形。"
+        },
+        {
+          "source": "PDF p. 7，Y 的估计",
+          "detail": "由 (5) 与 Doob 极大不等式，e^{γY^*}∈S^q（某 q>1）；任意阶矩下可对任意 p 迭代。"
+        },
+        {
+          "source": "PDF p. 7，Z 的估计",
+          "detail": "停时 τ_n 截断 ∫e^{2γ|Y|}|Z|²；对 u(|Y|) 用 Itô–Tanaka，u^{\\prime\\prime}-\\gamma u^{\\prime}=1；结合 (A.1) 与 e^{γY^*}∈S^q 得 Z 的 M^p 界。"
+        }
+      ],
+      "key_step": "测试函数 u(x)=(1/γ²)(e^{γx}−1−γx) 满足 u′≥0 且 u″−γu′=1，正好把 |Z|² 项和 e^{γ|Y|}|Z|² 型加权项变成可与 e^{γ|Y|}(α+β|Y|) 比较的可积项。",
+      "sources_of_steps": [
+        "BH2008 PDF p. 7（Corollary 4 及其证明、式 (6)）"
+      ],
+      "relations": [
+        {
+          "target": "bh2008-prop3",
+          "type": "requires",
+          "note": "Cor 4 的存在性与 (5) 来自 Prop 3。"
+        },
+        {
+          "target": "bh2008-cor6",
+          "type": "used_in",
+          "note": "Cor 6 用 Cor 4 在任意阶指数矩下得到 Y∈E，从而可对两个解应用 Thm 5。"
+        },
+        {
+          "target": "bh2008-prop1",
+          "type": "requires",
+          "note": "Cor 4 中 Y 的估计继承自 Prop 1/Prop 3 的 (5)。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "convex-generator",
+        "unbounded-terminal",
+        "comparison-theorem",
+        "uniqueness"
+      ],
+      "structure": [
+        "monotone_y"
+      ],
+      "uniquenessClass": "not_claimed",
+      "existenceClass": "情形一：解满足 (5) 且 $Z\\in M^2$；情形二：$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+      "href": "/results/bh2008-cor4/",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2008",
+      "paperYear": 2008,
+      "resultType": "corollary",
+      "summary": "在 (A.1) 下，若 |ξ|+|α|_1 有阶 λ>γe^{βT} 的指数矩，则解满足 (5) 且 Z∈M²；若具有任意阶指数矩，则 Y∈E 且 Z∈M^p（∀p≥1），并有显式指数矩估计 (6)。"
+    },
+    {
+      "id": "bh2008-cor6",
+      "kind": "result",
+      "paper": "briand-hu-2008",
+      "location": "Briand–Hu 2008 推论 6，原文第 11 页",
+      "source_url": "https://arxiv.org/pdf/math/0703423#page=11",
+      "goals": [
+        "existence",
+        "uniqueness"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "exponential_all_orders"
+      },
+      "driver": {
+        "y": [
+          "lipschitz"
+        ],
+        "z": [
+          "quadratic_growth",
+          "convex"
+        ],
+        "envelope_integral": "exponential_all_orders"
+      },
+      "assumptions": [
+        "（A.2）",
+        "任意阶指数矩"
+      ],
+      "solution": {
+        "existence": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+        "uniqueness": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）"
+      },
+      "proof_links": [
+        "Corollary 4",
+        "Theorem 5"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "存在唯一性（Corollary 6）",
+      "statement": "在 (A.2) 下，若 $|\\xi|$ 与 $\\int_0^T \\alpha_s\\,ds$（即 $|\\alpha|_1$）具有任意阶指数矩，则 BSDE(1) 有唯一解 $(Y,Z)$，且 $Y\\in\\mathcal E$、$Z\\in M^p$（$\\forall p\\ge1$）。",
+      "hypotheses": [
+        "(A.2)：z↦f(t,y,z) 凸；f 关于 y 为 β-Lipschitz；|f|≤α+β|y|+(γ/2)|z|²",
+        "|α|_1 = ∫_0^T α_s ds 具有任意阶指数矩",
+        "|ξ| 具有任意阶指数矩"
+      ],
+      "conclusion": "BSDE(1) 有唯一解 (Y,Z)，且 Y∈E，Z∈M^p 对所有 p≥1。",
+      "proof_idea": "由 Cor 4（任意阶指数矩）得解 (Y,Z) 且 Y∈E、Z∈M^p；对任意两个解应用 Theorem 5（比较定理），取 ξ′=ξ、f′=f 得 Y≤Y′ 与 Y′≤Y，故 Y=Y′；再在 BSDE 中比较随机积分项得 Z=Z′（或由 Itô 等距）。",
+      "precise_statement": "设 (A.2) 成立，并假设 $|\\xi|$ 与 $\\int_0^T \\alpha_s\\,ds$（即 $|\\alpha|_1$）具有任意阶指数矩。则 BSDE(1) 有唯一解 $(Y,Z)$，且 $Y\\in\\mathcal E$、$Z\\in M^p$ 对所有 $p\\ge1$。\n",
+      "hypotheses_detail": "(A.2)(i) 凸性、(ii) $y$-Lipschitz、(iii) 增长、(iv) $|\\alpha|_1$ 任意阶指数矩；另需 $|\\xi|$ 任意阶指数矩。注意定理没有显式要求 $z\\mapsto f(t,y,z)$ 的单调性，也没有要求 $f$ 对 $z$ Lipschitz；凸性 + 二次增长 + (iv) 足以支撑存在与比较。\n",
+      "proof_sketch": "存在性与 $Y\\in\\mathcal E$、$Z\\in M^p$ 由 Cor 4 给出。设 $(Y,Z)$ 与 $(Y',Z')$ 是任意两个解；因 $Y,Y'\\in\\mathcal E$，可对 $f'=f$、$\\xi'=\\xi$ 应用 Theorem 5 两次：一次得 $Y\\le Y'$，交换两者得 $Y'\\le Y$，故 $Y=Y'$。比较两者的 BSDE：\n$$0=Y_T-Y'_T=\\int_0^T(f(s,Y_s,Z_s)-f(s,Y'_s,Z'_s))\\,ds-\\int_0^T(Z_s-Z'_s)\\,dB_s,$$\n由唯一性定理/Itô 等距（两边取 $L^2$ 范数或平方并取期望）得 $Z=Z'$ dt⊗dP-a.e.。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 11，Corollary 6 陈述",
+          "detail": "在 A.2 与任意阶指数矩下断言唯一解及解类。"
+        },
+        {
+          "source": "PDF p. 11，由 Cor 4 得存在",
+          "detail": "Cor 4 给出解 (Y,Z) 且 Y∈E、Z∈M^p ∀p≥1。"
+        },
+        {
+          "source": "PDF p. 11，由 Theorem 5 得唯一",
+          "detail": "对两解分别应用比较定理于 (ξ,f) 与 (ξ′,f′)=(ξ,f)，得 Y≤Y′ 和 Y′≤Y；再比较 BSDE 得 Z=Z′。"
+        }
+      ],
+      "key_step": "Theorem 5 要求两解都属于 E；Cor 4 在任意阶指数矩下正好提供 Y∈E，因此「存在」与「比较」闭合为「存在唯一」。",
+      "sources_of_steps": [
+        "BH2008 PDF p. 11（Corollary 6 及紧邻文字）",
+        "BH2008 PDF p. 9–10（Theorem 5）"
+      ],
+      "relations": [
+        {
+          "target": "bh2008-cor4",
+          "type": "requires",
+          "note": "由 Cor 4 取得存在解并保证 Y∈E。"
+        },
+        {
+          "target": "bh2008-thm5",
+          "type": "requires",
+          "note": "对两个解应用比较定理得 Y≤Y′ 与反向不等式。"
+        },
+        {
+          "target": "bh2006-thm2",
+          "type": "extends",
+          "note": "BH2006 只证存在；Cor 6 在额外凸性/单调性/指数矩条件下补上唯一性。"
+        },
+        {
+          "target": "bh2008-prop7",
+          "type": "used_in",
+          "note": "Prop 7 的稳定性以唯一解为参照。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "convex-generator",
+        "unbounded-terminal",
+        "comparison-theorem",
+        "uniqueness"
+      ],
+      "structure": [
+        "convex_z",
+        "lipschitz_y"
+      ],
+      "uniquenessClass": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+      "existenceClass": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+      "href": "/results/bh2008-cor6/",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2008",
+      "paperYear": 2008,
+      "resultType": "corollary",
+      "summary": "在 (A.2) 下，若 $|\\xi|$ 与 $\\int_0^T \\alpha_s\\,ds$（即 $|\\alpha|_1$）具有任意阶指数矩，则 BSDE(1) 有唯一解 $(Y,Z)$，且 $Y\\in\\mathcal E$、$Z\\in M^p$（$\\forall p\\ge1$）。"
+    },
+    {
+      "id": "bh2008-prop1",
+      "kind": "result",
+      "paper": "briand-hu-2008",
+      "location": "Briand–Hu 2008 命题 1，原文第 3–5 页",
+      "source_url": "https://arxiv.org/pdf/math/0703423#page=3",
+      "goals": [
+        "a_priori_bound",
+        "integrability"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "class_D_exponential_condition"
+      },
+      "driver": {
+        "y": [
+          "monotone",
+          "general_phi_growth"
+        ],
+        "z": [
+          "quadratic_growth"
+        ],
+        "envelope_integral": "integrable_alpha"
+      },
+      "assumptions": [
+        "（A.1）",
+        "（D）类条件"
+      ],
+      "solution": {
+        "existence": "几乎处处给出 $|Y_t|$ 的显式上界（$t\\in[0,T]$）",
+        "uniqueness": "not_applicable"
+      },
+      "proof_links": [
+        "Itô–Tanaka",
+        "ODE v(u;t,x)",
+        "class (D)"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "解的先验上界（Proposition 1）",
+      "statement": "在 (A.1) 下，若解满足一个可积性条件，则任意时刻 t 的 |Y_t| 被一个由终端 ξ 与 α 的指数条件期望给出的显式上界控制。",
+      "hypotheses": [
+        "f 满足 (A.1)：对 y 单调、关于 z 二次增长、关于 y 由连续非减 φ 控制",
+        "exp(γe^{βT}|Y_t| + γ∫_0^T α(r)e^{βr}dr) 属于 (D) 类",
+        "(Y,Z) 是 BSDE(1) 的解"
+      ],
+      "conclusion": "a.s. 对任意 t∈[0,T]，|Y_t| ≤ (1/γ) ln E[exp(γe^{β(T−t)}|ξ| + γ∫_t^T α(r)e^{β(r−t)}dr) | F_t]。",
+      "proof_idea": "对 U(t,|Y_t|)=e^{γψ(t,|Y_t|)} 用 Itô–Tanaka 公式；选 ψ 解一阶 PDE，使二次 z 项与漂移正好抵消，得到 U(s,|Y_s|) 受控于终端；取条件期望并用 (D) 类保证可取极限。",
+      "precise_statement": "设 $(Y,Z)$ 是 BSDE(1) 的解，且随机过程\n$$\\exp\\Big(\\gamma e^{\\beta T}|Y_t|+\\gamma\\int_0^T\\alpha(r)e^{\\beta r}\\,dr\\Big)$$\n属于 (D) 类。则 $\\mathbb P$-a.s.，对所有 $t\\in[0,T]$，\n$$|Y_t|\\le\\frac1\\gamma\\log\\mathbb E\\Big[\\exp\\Big(\\gamma e^{\\beta(T-t)}|\\xi|+\\gamma\\int_t^T\\alpha(r)e^{\\beta(r-t)}\\,dr\\Big)\\,\\Big|\\,\\mathcal F_t\\Big].\\tag{4}$$\n",
+      "hypotheses_detail": "(A.1) 要求 $|f(t,y,z)|\\le\\alpha(t)+\\phi(|y|)+\\frac\\gamma2|z|^2$，且 $y(f(t,y,z)-f(t,0,z))\\le\\beta|y|^2$。证明只需要 (A.1)(ii)–(iii) 的增量版本\n$$\\operatorname{sgn}(y)\\big(f(t,y,z)-f(t,0,z)\\big)\\le\\alpha(t)+\\beta|y|+\\frac\\gamma2|z|^2,$$\n以及 $\\alpha$ 可积、$f$ 连续以保证随机积分与局部时理论适用。\n",
+      "proof_sketch": "令 $h(t,x)=\\alpha(t)+\\beta x$，定义 $\\psi(t,x)=v(t;T,x)$，其中 $v$ 解特征线方程 $v(u;t,x)=x+\\int_u^t h(r,v(r))dr$。于是 $\\psi$ 满足 $\\psi_t-h\\psi_x=0$、$\\psi_x\\ge1$、$\\psi_{xx}\\ge0$。对 $U(t,|Y_t|)=e^{\\gamma\\psi(t,|Y_t|)}$ 用 Itô–Tanaka，二次变差项由 $\\gamma U\\psi_x^2|Z|^2$ 与 $+\\frac{\\gamma}{2}...$ 组合后被 $\\psi_{xx}\\ge0$ 和二次增长吸收；再用 $\\psi_x\\ge1$ 控制符号项，得到 $U(s,|Y_s|)\\le U(\\sigma,|Y_\\sigma|)-$ 鞅项。局部化后取条件期望，令 $\\sigma\\uparrow T$，(D) 类保证极限，得到 $\\psi(s,|Y_s|)\\le\\frac1\\gamma\\log\\mathbb E[e^{\\gamma\\psi(T,|\\xi|)}|\\mathcal F_s]$；代入 $\\psi(T,x)=x$ 与显式 $v(s;T,x)=xe^{\\beta(T-s)}+\\int_s^T\\alpha(r)e^{\\beta(r-s)}dr$ 即得。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 3–4，Proposition 1 证明",
+          "detail": "对 |Y| 用 Tanaka 公式并代入 sgn(Y)f ≤ h(t,|Y|)+γ/2|Z|²。"
+        },
+        {
+          "source": "PDF p. 4，Itô 公式与 PDE",
+          "detail": "构造 ψ 满足 ψ_t − hψ_x = 0，ψ_x≥1，ψ_xx≥0；Itô 展开 U=e^{γψ} 后二次项被 ψ_xx≥0 与增长假设抵消。"
+        },
+        {
+          "source": "PDF p. 4，局部化与条件期望",
+          "detail": "得到 e^{γ|Y_s|} ≤ e^{γψ(T,|Y_σ|)} − 局部鞅；停时局部化后取条件期望并用 (D) 类。"
+        }
+      ],
+      "key_step": "特征线给出 v(u;t,x)=x e^{β(t−u)}+∫_u^t α(r)e^{β(r−u)}dr，且 ψ_x=e^{β(T−t)}≥1，正好把 sgn(y)f 中的二次项和 β|y| 吸收进 PDE。",
+      "sources_of_steps": [
+        "BH2008 PDF p. 3–4（Proposition 1，式 (2)–(4)）"
+      ],
+      "relations": [
+        {
+          "target": "bh2008-prop3",
+          "type": "used_in",
+          "note": "Prop 3 对截断问题 (Y^n) 使用 Prop 1 得到与 n 无关的界 X_t。"
+        },
+        {
+          "target": "bh2008-cor4",
+          "type": "used_in",
+          "note": "Cor 4 用 (5) 得到 Y 的指数矩和 Z 的 M^p 估计。"
+        },
+        {
+          "target": "bh2006-thm2",
+          "type": "compared_with",
+          "note": "对应 BH2006 Theorem 2 的双边 φ_t 估计；这里写成 (A.1) 下的一般形式。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "convex-generator",
+        "unbounded-terminal",
+        "comparison-theorem",
+        "uniqueness"
+      ],
+      "structure": [
+        "monotone_y"
+      ],
+      "uniquenessClass": "not_applicable",
+      "existenceClass": "几乎处处给出 $|Y_t|$ 的显式上界（$t\\in[0,T]$）",
+      "href": "/results/bh2008-prop1/",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2008",
+      "paperYear": 2008,
+      "resultType": "proposition",
+      "summary": "在 (A.1) 下，若解满足一个可积性条件，则任意时刻 t 的 |Y_t| 被一个由终端 ξ 与 α 的指数条件期望给出的显式上界控制。"
+    },
+    {
+      "id": "bh2008-prop3",
+      "kind": "result",
+      "paper": "briand-hu-2008",
+      "location": "Briand–Hu 2008 命题 3，原文第 5–6 页",
+      "source_url": "https://arxiv.org/pdf/math/0703423#page=5",
+      "goals": [
+        "existence",
+        "a_priori_bound"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "single_exponential_moment"
+      },
+      "driver": {
+        "y": [
+          "monotone",
+          "general_phi_growth"
+        ],
+        "z": [
+          "quadratic_growth",
+          "uniform_continuity"
+        ],
+        "envelope_integral": "exponential_moment"
+      },
+      "assumptions": [
+        "（A.1）",
+        "（A.1）（iv）指数矩条件"
+      ],
+      "solution": {
+        "existence": "存在 $(Y,Z)$ 满足 (5)",
+        "uniqueness": "not_claimed"
+      },
+      "proof_links": [
+        "Proposition 1",
+        "localization",
+        "monotone limit"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "有限阶指数矩下的存在性（Proposition 3）",
+      "statement": "在 (A.1) 下，若 |ξ|+|α|_1 具有阶 γe^{βT} 的指数矩，则 BSDE(1) 有解，且解满足与 Proposition 1 相同的上界 (5)。",
+      "hypotheses": [
+        "(A.1)",
+        "E[exp(γe^{βT}(|ξ|+|α|_1))] < ∞"
+      ],
+      "conclusion": "存在解 (Y,Z)，使 a.s. ∀t∈[0,T]，|Y_t| ≤ (1/γ) ln E[exp(γe^{β(T−t)}|ξ| + γ∫_t^T α(r)e^{β(r−t)}dr) | F_t]。",
+      "proof_idea": "先对终端和生成元做截断，得到有界问题并用 Kobylanski 有界解 + Lemma 2；由 Prop 1 得与截断 n 无关的界 X_t；令停时 τ_k={X≥k}，把问题局部化到 [0,τ_k]；在局部区间用单调极限回收，再令 k→∞ 拼出全局解。",
+      "precise_statement": "设 (A.1) 成立。若 $|\\xi|+|\\alpha|_1$ 具有阶 $\\gamma e^{\\beta T}$ 的指数矩，即\n$$\\mathbb E\\Big[\\exp\\big(\\gamma e^{\\beta T}(|\\xi|+|\\alpha|_1)\\big)\\Big]<+\\infty,$$\n则 BSDE(1) 存在解 $(Y,Z)$，满足对所有 $t\\in[0,T]$，\n$$|Y_t|\\le\\frac1\\gamma\\log\\mathbb E\\Big[\\exp\\Big(\\gamma e^{\\beta(T-t)}|\\xi|+\\gamma\\int_t^T\\alpha(r)e^{\\beta(r-t)}\\,dr\\Big)\\,\\Big|\\,\\mathcal F_t\\Big].\\tag{5}$$\n",
+      "hypotheses_detail": "(A.1) 中的单调性 (ii) 与 $\\phi$ 增长 (iii) 用于保证 Lemma 2 的有界解存在/稳定性；证明中假设 $\\xi,f\\ge0$（通过截断/正负部分分解可化归）。截断方式为 $\\xi^n=\\xi\\wedge n$、$f^n(t,y,z)=\\mathbf 1_{t\\le\\sigma_n}f(t,y,z)$，其中 $\\sigma_n=\\inf\\{t:\\int_0^t\\alpha(s)ds\\ge n\\}\\wedge T$。\n",
+      "proof_sketch": "对每个 $n$，$(\\xi^n,f^n)$ 有界，由 Lemma 2 取最小有界解 $(Y^n,Z^n)\\in\\mathcal S^\\infty\\times M^2$。由 Prop 1 得 $|Y_t^n|\\le\\frac1\\gamma\\log\\mathbb E[e^{\\gamma e^{\\beta T}(|\\xi|+|\\alpha|_1)}|\\mathcal F_t]=:X_t$，与 $n$ 无关。令 $\\tau_k=\\inf\\{t:X_t\\ge k\\}\\wedge T$，则 $Y_k^n(t)=Y_{t\\wedge\\tau_k}^n$ 关于 $n$ 单调且有界 $k$；$(\\xi^n,f^n)$ 单调，故对固定 $k$ 可用 Lemma 2 的单调极限收敛到 $(Y_k,Z_k)$。由 $\\tau_k\\le\\tau_{k+1}$、局部化性质 $Y_{k+1}(t\\wedge\\tau_k)=Y_k(t)$、$Z_{k+1}1_{t\\le\\tau_k}=Z_k$，在 $[0,\\tau_k]$ 上拼接得全局 $(Y,Z)$；由 $\\tau_k\\uparrow T$ a.s.（因 $X_t<\\infty$ a.s. 由指数矩可积推出）拼回 $[0,T]$。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 5–6，Prop 3 证明",
+          "detail": "终端与生成元截断为 ξ^n=ξ∧n、f^n=1_{t≤σ_n}f；取最小有界解 (Y^n,Z^n)。"
+        },
+        {
+          "source": "PDF p. 6，先验界",
+          "detail": "Prop 1 给出 |Y_t^n|≤(1/γ)log E[exp(γe^{βT}(|ξ|+|α|_1))|F_t]=X_t，与 n 无关。"
+        },
+        {
+          "source": "PDF p. 6，局部化与单调极限",
+          "detail": "τ_k=inf{t:X_t≥k}∧T；在 [0,τ_k] 上 Y^n 单调有界，Lemma 2 给极限 (Y_k,Z_k)；利用局部化性质拼接并令 k→∞。"
+        }
+      ],
+      "key_step": "Prop 1 给出的界 X_t 与截断参数 n 无关，使得先限制到随机区间 [0,τ_k] 后每个局部问题都有界且可单调取极限；这是「无界终端」能由有界终端结果回收的核心。",
+      "sources_of_steps": [
+        "BH2008 PDF p. 5–6（Proposition 3 证明）",
+        "BH2008 PDF p. 5（Lemma 2，有界解与单调极限）"
+      ],
+      "relations": [
+        {
+          "target": "bh2008-prop1",
+          "type": "requires",
+          "note": "Prop 3 用 Prop 1 得到 X_t 作为截断局部化的界。"
+        },
+        {
+          "target": "bh2008-cor4",
+          "type": "used_in",
+          "note": "Cor 4 在更强（任意阶）指数矩下改进 Z 的可积性并给 Y∈E。"
+        },
+        {
+          "target": "bh2006-thm2",
+          "type": "extends",
+          "note": "BH2006 Theorem 2 在 (H1)（线性 y 增长、无单调要求）下证明存在；Prop 3 在 (A.1)（y 单调、非线性 φ 增长）下给出平行存在结果。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "convex-generator",
+        "unbounded-terminal",
+        "comparison-theorem",
+        "uniqueness"
+      ],
+      "structure": [
+        "uniform_continuity_z",
+        "monotone_y"
+      ],
+      "uniquenessClass": "not_claimed",
+      "existenceClass": "存在 $(Y,Z)$ 满足 (5)",
+      "href": "/results/bh2008-prop3/",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2008",
+      "paperYear": 2008,
+      "resultType": "proposition",
+      "summary": "在 (A.1) 下，若 |ξ|+|α|_1 具有阶 γe^{βT} 的指数矩，则 BSDE(1) 有解，且解满足与 Proposition 1 相同的上界 (5)。"
+    },
+    {
+      "id": "bh2008-prop7",
+      "kind": "result",
+      "paper": "briand-hu-2008",
+      "location": "Briand–Hu 2008 命题 7，原文第 11–13 页",
+      "source_url": "https://arxiv.org/pdf/math/0703423#page=11",
+      "goals": [
+        "stability"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "exponential_all_orders_uniform_in_n"
+      },
+      "driver": {
+        "y": [
+          "lipschitz"
+        ],
+        "z": [
+          "quadratic_growth",
+          "convex"
+        ],
+        "envelope_integral": "exponential_all_orders_uniform"
+      },
+      "assumptions": [
+        "对 $f$ 与 $f_n$ 成立（A.2）",
+        "（13）一致指数矩条件",
+        "$ξ_n→ξ$ 几乎处处，$f_n→f$ 几乎处处"
+      ],
+      "solution": {
+        "existence": "对每个 $n$，由推论 6 得唯一解",
+        "uniqueness": "not_applicable"
+      },
+      "proof_links": [
+        "Theorem 5",
+        "Corollary 4",
+        "Corollary 6"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "解对生成元与终端的稳定性（Proposition 7）",
+      "statement": "在 (A.2) 与一致指数矩 (13) 下，若 ξ_n→ξ a.s. 且 f_n→f 逐点 m⊗P-a.e.，则对所有 p≥1，sup_t|Y^n_t−Y_t| 与 (∫|Z^n−Z|²ds)^{1/2} 的指数范数趋于 0。",
+      "hypotheses": [
+        "f 与每个 f_n 都满足 (A.2)，参数为 (α,β,γ) 与 (α_n,β,γ)",
+        "对所有 λ>0：E[e^{λ(|ξ|+|α|_1)}] + sup_n E[e^{λ(|ξ_n|+|α_n|_1)}] < ∞",
+        "ξ_n→ξ a.s.",
+        "对所有 (y,z)，f_n(t,y,z)→f(t,y,z) m⊗P-a.e."
+      ],
+      "conclusion": "对每个 p≥1，E[exp(sup_{0≤t≤T}|Y^n_t−Y_t|^p + (∫_0^T|Z^n_s−Z_s|²ds)^{p/2})]→0。",
+      "proof_idea": "用一致指数矩得到 (Y^n,Z^n) 在指数范数下一致有界，只需证 L¹/依概率收敛；对固定 θ 重复 Thm 5 的 θ-差与指数变换估计，把 δ_n f=f_n−f 的贡献用 D_n 加权并令 θ↑1；先得 Y^n→Y，再用 Itô 公式对 |Y^n−Y| 的指数变换得 Z^n→Z。",
+      "precise_statement": "设 (A.2) 对 $f$ 与 $f_n$ 成立（参数分别为 $(\\alpha,\\beta,\\gamma)$ 与 $(\\alpha_n,\\beta,\\gamma)$），且\n$$\\mathbb E\\big[e^{\\lambda(|\\xi|+|\\alpha|_1)}\\big]+\\sup_{n\\ge1}\\mathbb E\\big[e^{\\lambda(|\\xi_n|+|\\alpha_n|_1)}\\big]<+\\infty,\\qquad\\forall\\lambda>0.\\tag{13}$$\n若 $\\xi_n\\to\\xi$ $\\mathbb P$-a.s. 且 $m\\otimes\\mathbb P$-a.e. 对每个 $(y,z)$，$f_n(t,y,z)\\to f(t,y,z)$，则对每个 $p\\ge1$，\n$$\\mathbb E\\Big[\\exp\\Big(\\sup_{0\\le t\\le T}|Y^n_t-Y_t|^p+\\Big(\\int_0^T|Z^n_s-Z_s|^2\\,ds\\Big)^{p/2}\\Big)\\Big]\\to0.$$\n",
+      "hypotheses_detail": "一致指数矩 (13) 保证所有 $f_n$ 的解具有与 $n$ 无关的任意阶指数界，从而可用一致可积从依概率收敛升级到指数范数收敛。$f_n$ 与 $f$ 的 (A.2) 参数中 $\\beta,\\gamma$ 相同，只有 $\\alpha_n$ 可随 $n$ 变；$\\alpha_n$ 的指数矩在 (13) 中一致控制。\n",
+      "proof_sketch": "由 Cor 4 和 (13)，$(Y^n,Z^n)$ 的各阶指数范数一致有界，所以只要证 $V_n:=\\sup_t|Y^n_t-Y_t|+(\\int|Z^n-Z|²)^{1/2}\\to0$ 依概率即可。固定 $\\theta\\in(0,1)$，令 $U^n=Y^n-\\theta Y$、$V^n=Z^n-\\theta Z$、$a^n(t)=[f_n(t,Y^n,Z^n)-f_n(t,\\theta Y,Z^n)]/U^n$（$U^n=0$ 取 $\\beta$）、$A^n_t=\\int_0^t a^n(s)ds$、$c=\\gamma e^{\\beta T}/(1-\\theta)$、$P^n_t=e^{c e^{A^n_t}U^n_t}$。与 Thm 5 同样计算得 $dP^n_t=-G^n_tdt+Q^n_t\\cdot dB_t$，其中\n$$G^n_t\\le P^n_t\\gamma e^{2\\beta T}\\Big(\\frac{|\\delta_n f(t)|}{1-\\theta}+\\alpha_n(t)+2\\beta|Y_t|\\Big),\\qquad \\delta_n f=f_n-f.$$\n令 $D^n_t=\\exp(\\gamma e^{2\\beta T}\\int_0^t(\\alpha_n(s)+2\\beta|Y_s|)ds)$，则\n$$D^n_tP^n_t\\le\\mathbb E\\Big[D^n_TP^n_T+\\frac{\\gamma e^{2\\beta T}}{1-\\theta}\\int_t^T P^n_sD^n_s|\\delta_n f(s)|ds\\,\\Big|\\,\\mathcal F_t\\Big].$$\n代入 $P_T^n=e^{c e^{A_T^n}(Y_T^n-\\theta Y_T)}$，利用 $A^n$ 有界、$\\xi_n\\to\\xi$ 与 $f_n\\to f$ 以及指数矩的一致控制，先让 $n\\to\\infty$ 再令 $\\theta\\uparrow1$ 得 $\\sup_t|Y^n_t-Y_t|\\to0$ 依概率（进而 L^p 与指数范数）；对 $Z^n-Z$ 用 $|Y^n-Y|$ 的指数变换 Itô 估计（或对 BSDE 差应用 Itô 等距 + 局部化）得 $Z^n\\to Z$ in $M^p$。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 11–12，Prop 7 陈述与一致界",
+          "detail": "由 (13) 与 Cor 4 得 sup_n E[exp(sup|Y^n|^p+(∫|Z^n|²)^{p/2})]<∞；化为证依概率收敛。"
+        },
+        {
+          "source": "PDF p. 12，θ-差估计",
+          "detail": "重复 Thm 5 的 θ 构造：U^n=Y^n−θY，c=γe^{βT}/(1−θ)，G^n_t≤P^n_tγe^{2βT}(|δ_n f|/(1−θ)+α_n+2β|Y|)。"
+        },
+        {
+          "source": "PDF p. 12–13，D^n 加权与 θ↑1",
+          "detail": "D^n_t=exp(γe^{2βT}∫(α_n+2β|Y|))；Itô 公式给 D^n_tP^n_t 的条件期望界；利用 δ_n f→0、ξ_n→ξ 与一致可积得 Y^n→Y。"
+        },
+        {
+          "source": "PDF p. 13，Z 的收敛",
+          "detail": "对 Y^n−Y 的指数变换做 Itô 估计，得到 sup_t|Y^n−Y| 与 ∫|Z^n−Z|² 的联合指数矩趋于 0。"
+        }
+      ],
+      "key_step": "稳定性不是新的比较定理，而是把 Theorem 5 证明中的 δf 替换成 f_n−f：加权因子 (1−θ)^{−1} 在最后 θ↑1 时由一致指数矩 (13) 和 f_n→f 压制，因此先得 Y 收敛，再反推 Z 收敛。",
+      "sources_of_steps": [
+        "BH2008 PDF p. 11–13（Proposition 7 及其证明）"
+      ],
+      "relations": [
+        {
+          "target": "bh2008-thm5",
+          "type": "requires",
+          "note": "证明沿用 Thm 5 的 θ-差、凸性与指数变换估计。"
+        },
+        {
+          "target": "bh2008-cor4",
+          "type": "requires",
+          "note": "用 Cor 4 的一致指数界把依概率收敛升级为指数范数收敛。"
+        },
+        {
+          "target": "bh2008-cor6",
+          "type": "requires",
+          "note": "由 Cor 6 保证 f 与 f_n 各自有唯一解 (Y,Z) 与 (Y^n,Z^n)。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "convex-generator",
+        "unbounded-terminal",
+        "comparison-theorem",
+        "uniqueness"
+      ],
+      "structure": [
+        "convex_z",
+        "lipschitz_y"
+      ],
+      "uniquenessClass": "not_applicable",
+      "existenceClass": "对每个 $n$，由推论 6 得唯一解",
+      "href": "/results/bh2008-prop7/",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2008",
+      "paperYear": 2008,
+      "resultType": "proposition",
+      "summary": "在 (A.2) 与一致指数矩 (13) 下，若 ξ_n→ξ a.s. 且 f_n→f 逐点 m⊗P-a.e.，则对所有 p≥1，sup_t|Y^n_t−Y_t| 与 (∫|Z^n−Z|²ds)^{1/2} 的指数范数趋于 0。"
+    },
+    {
+      "id": "bh2008-thm5",
+      "kind": "result",
+      "paper": "briand-hu-2008",
+      "location": "Briand–Hu 2008 定理 5，原文第 9–10 页",
+      "source_url": "https://arxiv.org/pdf/math/0703423#page=9",
+      "goals": [
+        "comparison"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "unbounded_allowed",
+        "integrability": "exponential_all_orders"
+      },
+      "driver": {
+        "y": [
+          "lipschitz"
+        ],
+        "z": [
+          "quadratic_growth",
+          "convex"
+        ],
+        "envelope_integral": "exponential_all_orders"
+      },
+      "assumptions": [
+        "（A.2）",
+        "$Y,Y′\\in\\mathcal E$"
+      ],
+      "solution": {
+        "existence": "给定 $\\mathcal E$ 中的解",
+        "uniqueness": "not_applicable"
+      },
+      "proof_links": [
+        "theta-difference",
+        "convexity",
+        "class (D)"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "比较定理（Theorem 5）",
+      "statement": "在 f 满足 (A.2) 且两个解都属于 E 时，若 ξ≤ξ′ 且 f≤f′，则 Y≤Y′；若还有 Y_0=Y′_0，则等号的等式情形以正概率发生。",
+      "hypotheses": [
+        "(A.2)：z↦f(t,y,z) 凸，f 关于 y 为 β-Lipschitz，|f|≤α+β|y|+(γ/2)|z|²，|α|_1 有任意阶指数矩（由 Cor 4 保证解存在）",
+        "(Y,Z) 解 (ξ,f)，(Y′,Z′) 解 (ξ′,f′)，且 Y,Y′∈E",
+        "ξ≤ξ′ a.s.；f(t,y,z)≤f′(t,y,z) 对所有 (t,y,z)"
+      ],
+      "conclusion": "a.s. 对任意 t∈[0,T]，Y_t≤Y′_t。若还 Y_0=Y′_0，则 P(ξ′−ξ=0, ∫_0^T(f′−f)(t,Y′_t,Z′_t)dt=0)>0。",
+      "proof_idea": "不直接比较 Y−Y′，而比较 U=Y−θY′（θ∈(0,1)）。凸性把 f(t,Y′,Z) 用 Z′=θZ′+(1−θ)(Z−θZ′)/(1−θ) 拆开；y-Lipschitz 控制 a(t) 有界；指数变换 P=e^{c e^{A_t}U} 吸收系数为 1/(1−θ) 的二次项；最后令 θ↑1，用 Y,Y′∈E 的一致性取极限。",
+      "precise_statement": "设 $(Y,Z)$ 解 (1)，$(Y',Z')$ 解终端为 $\\xi'$、生成元为 $f'$ 的 BSDE，且 $Y,Y'\\in\\mathcal E$（即对每个 $\\lambda>0$，$\\mathbb E[e^{\\lambda Y^*}+e^{\\lambda {Y'}^*}]<+\\infty$）。假设 $\\mathbb P$-a.s.，$\\xi\\le\\xi'$，且对所有 $(t,y,z)\\in[0,T]\\times\\mathbb R\\times\\mathbb R^d$，$f(t,y,z)\\le f'(t,y,z)$。若 $f$ 满足 (A.2)，则 $\\mathbb P$-a.s. 对每个 $t\\in[0,T]$，$Y_t\\le Y'_t$。若还 $Y_0=Y'_0$，则\n$$\\mathbb P\\Big(\\xi'-\\xi=0,\\ \\int_0^T(f'-f)(t,Y'_t,Z'_t)\\,dt=0\\Big)>0.$$\n",
+      "hypotheses_detail": "定理只要求 $f$ 本身满足 (A.2)（$f'$ 只需使另一解存在且 $f\\le f'$）。$Y,Y'\\in\\mathcal E$ 提供任意阶指数矩，用于 (i) 对固定 $\\theta$ 的指数变换随机变量的一致可积，(ii) 令 $\\theta\\uparrow1$ 时把 $(1-\\theta)\\log$ 项消去。若去掉 $Y,Y'\\in\\mathcal E$，取极限步骤不成立。\n",
+      "proof_sketch": "固定 $\\theta\\in(0,1)$，令 $U=Y-\\theta Y'$、$V=Z-\\theta Z'$、$A_t=\\int_0^t a(s)ds$，其中 $a(t)=[f(t,Y_t,Z_t)-f(t,\\theta Y'_t,Z_t)]/U_t$（$U_t=0$ 取 $\\beta$），由 $y$-Lipschitz 得 $|a|\\le\\beta$ 且 $f(t,Y_t,Z_t)-f(t,Y'_t,Z_t)\\le a(t)U_t+(1-\\theta)\\beta|Y'_t|$。由 $f$ 关于 $z$ 凸，\n$$f(t,Y'_t,Z_t)\\le\\theta f(t,Y'_t,Z'_t)+(1-\\theta)f\\Big(t,Y'_t,\\frac{V_t}{1-\\theta}\\Big).$$\n代入增长假设并整理得 $F_t\\le(1-\\theta)(\\alpha(t)+2\\beta|Y'_t|)+\\frac\\gamma{2(1-\\theta)}|V_t|^2+\\theta\\delta f(t)$，其中 $\\delta f=f(\\cdot,Y',Z')-f'(\\cdot,Y',Z')\\le0$。取 $c$ 足够大、令 $P_t=e^{c e^{A_t}U_t}$，则 $P_t=P_T+c\\int_t^T P_s e^{A_s}(F_s-\\frac{c e^{A_s}}2|V_s|^2)ds-$ 鞅项；二次项被吸收且漂移非正，$P$ 为有下界的超鞅。取条件期望得式 (12)，令 $\\theta\\uparrow1$ 得到 $Y_t\\le Y'_t$。若 $Y_0=Y'_0$，式 (12) 给出 $e^{\\gamma e^{\\beta T}Y_0}\\le\\mathbb E[\\mathbf 1_{\\delta\\xi+\\int\\delta f=0}\\exp(\\dots)]$，故概率 $>0$。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 9，θ 差与 Itô 公式",
+          "detail": "固定 θ∈(0,1)，U=Y−θY′、V=Z−θZ′、A_t=∫a(s)ds；d(e^{A_t}U_t) 给出 F_t=(f−θf′)−aU（式 (7)）。"
+        },
+        {
+          "source": "PDF p. 9–10，凸性与 Lipschitz",
+          "detail": "凸性拆 f(Y′,Z)≤θf(Y′,Z′)+(1−θ)f(Y′,V/(1−θ))；Lipschitz 给式 (9)；合并得式 (10)：F_t≤(1−θ)(α+2β|Y′|)+γ/(2(1−θ))|V|²+θδf。"
+        },
+        {
+          "source": "PDF p. 10，指数变换",
+          "detail": "P=e^{c e^{A_t}U}、Q=c e^{A_t}P V；P_t=P_T+c∫P e^{A}(F−c e^{A}|V|²/2)ds−∫Q dB，吸收二次项。"
+        },
+        {
+          "source": "PDF p. 10–11，θ↑1",
+          "detail": "取条件期望得 (12)；令 θ↑1 得 Y≤Y′；Y_0=Y′_0 时由 (12) 的正性得到等式情形概率 >0。"
+        }
+      ],
+      "key_step": "凸性不等式把 Z_t 写成 θZ′_t+(1−θ)V_t/(1−θ)，产生的二次项系数 γ/(2(1−θ)) 可被指数变换中漂移项 −c e^{A}|V|²/2 吸收（取 c 足够大）；θ↑1 的发散由 Y,Y′∈E 的任意阶指数矩控制。",
+      "sources_of_steps": [
+        "BH2008 PDF p. 9–11（Theorem 5 证明，式 (7)–(12)）"
+      ],
+      "relations": [
+        {
+          "target": "bh2008-cor6",
+          "type": "used_in",
+          "note": "Cor 6 将 Thm 5 与 Cor 4 结合，由比较定理推出唯一性。"
+        },
+        {
+          "target": "bh2008-prop7",
+          "type": "used_in",
+          "note": "Prop 7 的稳定性证明重复使用 Thm 5 中的超鞅估计与指数变换。"
+        },
+        {
+          "target": "bh2006-prop5",
+          "type": "compared_with",
+          "note": "BH2006 Prop 5 是不要求凸性的扩展比较定理，但要求 f 关于 z Lipschitz 且 (Y−Y′)^+∈S；Thm 5 允许二次 z 增长，代价是 f 凸 + Y,Y′∈E。"
+        },
+        {
+          "target": "him2005-thm7",
+          "type": "contrasts_with",
+          "note": "HIM 生成元含闭集距离平方，约束集非凸时不满足 (A.2)(i)；HIM 用 BMO+Girsanov 另证唯一性。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "quadratic-bsde",
+        "convex-generator",
+        "unbounded-terminal",
+        "comparison-theorem",
+        "uniqueness"
+      ],
+      "structure": [
+        "convex_z",
+        "lipschitz_y"
+      ],
+      "uniquenessClass": "not_applicable",
+      "existenceClass": "给定 $\\mathcal E$ 中的解",
+      "href": "/results/bh2008-thm5/",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "paperShortTitle": "Briand–Hu 2008",
+      "paperYear": 2008,
+      "resultType": "theorem",
+      "summary": "在 f 满足 (A.2) 且两个解都属于 E 时，若 ξ≤ξ′ 且 f≤f′，则 Y≤Y′；若还有 Y_0=Y′_0，则等号的等式情形以正概率发生。"
+    },
+    {
+      "id": "him2005-lemma11",
+      "kind": "result",
+      "paper": "hu-imkeller-muller-2005",
+      "location": "Hu–Imkeller–Müller 2005 引理 11，原文第 12–14 页",
+      "source_url": "https://arxiv.org/pdf/math/0508448#page=12",
+      "goals": [
+        "measurable_selection"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "not_applicable",
+        "integrability": "not_applicable"
+      },
+      "driver": {
+        "y": [
+          "not_applicable"
+        ],
+        "z": [
+          "not_applicable"
+        ],
+        "envelope_integral": "not_applicable"
+      },
+      "assumptions": [
+        "$C$ 为闭集",
+        "$a$、$σ$ 可预测"
+      ],
+      "solution": {
+        "existence": "存在可预测选择 $a^*_t\\in\\Pi_{C_t}(a_t)$",
+        "uniqueness": "not_applicable"
+      },
+      "proof_links": [
+        "Hausdorff metric",
+        "dyadic grid",
+        "measurable selection Lemma 1.55"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "可测选择与投影的预测性（Lemma 11）",
+      "statement": "对闭集 C̃⊂R^d 与预测过程 a、σ，dist(a_t,C̃σ_t) 是预测过程，且存在预测过程 a^*_t∈Π_{C_t}(a_t) 对一切 (t,ω) 成立。",
+      "hypotheses": [
+        "a_t 是 R^{1×m} 值预测过程，σ_t 是 R^{d×m} 值预测过程",
+        "C̃⊂R^d 是闭集（可有界、可无界，不必凸）",
+        "C_t(ω)=C̃σ_t(ω)"
+      ],
+      "conclusion": "d_t=dist(a_t,C_t) 为预测过程；存在预测选择 a^*_t∈Π_{C_t}(a_t)。",
+      "proof_idea": "先对紧 C̃ 用 Hausdorff 度量证明 (a,σ,C̃)↦dist 与 C̃↦C̃σ 联合连续，从而由预测过程的复合得预测性；再以 C̃∩B_n 截断到闭球并取极限处理一般闭集。对选择映射，用二进网格逼近紧集并取最小距离点的最小指标，得到可测 ξ_n；用实测度选择引理 [8, Lemma 1.55] 取可测收敛子列得 ξ 为 Borel 可测选择；最后对一般闭集对 a^n_t=ξ(a_t,(C̃∩B_n)σ_t) 用同一引理取随机子列在 Ω×[0,T] 上 a.e. 收敛。",
+      "precise_statement": "设 $(a_t)_{t\\in[0,T]}$、$(\\sigma_t)_{t\\in[0,T]}$ 分别为 $\\mathbb R^{1\\times m}$ 值、$\\mathbb R^{d\\times m}$ 值可预测过程，$\\widetilde C\\subset\\mathbb R^d$ 为闭集，$C_t=\\widetilde C\\sigma_t$。则：\n(a) $d_t=\\operatorname{dist}(a_t,\\widetilde C\\sigma_t)$ 是可预测过程；\n(b) 存在可预测过程 $a^*$，使 $a^*_t\\in\\Pi_{C_t}(a_t)$ 对所有 $t\\in[0,T]$ 成立（$\\mathbb P$-a.s.）。\n",
+      "hypotheses_detail": "$a_t$ 用于 $a_t=Z_t+\\frac1\\alpha\\theta_t$，其中 $Z$ 是 BSDE (7) 的解（可选版本、可预测）；$\\sigma_t$ 为波动率矩阵，$\\widetilde C$ 为闭交易约束（可以无界、非凸）。$\\Pi_C(a)=\\arg\\min_{b\\in C}|a-b|$ 在闭集上非空但可能多值。结论 (b) 给出一个对 $(t,\\omega)$ 可测的最优投影选择，这是把「对每 (t,ω) 可取最近点」提升为合法策略 $p^*$ 的关键。\n",
+      "proof_sketch": "对紧集情形，$\\operatorname{dist}:\\mathbb R^m\\times\\mathcal H^m\\to\\mathbb R$ 与 $(\\widetilde C,\\sigma)\\mapsto\\widetilde C\\sigma$ 关于 Hausdorff 度量联合连续，而可预测过程与 Borel 可测映射复合仍可预测，故 $dist(a_t,\\widetilde C\\sigma_t)$ 可预测。对一般闭 $\\widetilde C$，取 $\\widetilde C_n=\\widetilde C\\cap B_n$，则 $dist(a_t,\\widetilde C_n\\sigma_t)\\downarrow dist(a_t,\\widetilde C\\sigma_t)$，可测性极限保持，得 (a)。\n对选择：对紧 $\\widetilde K$ 取二进网格 $G_n$，令 $\\widetilde K_n=G_n\\cap\\{x:dist(x,\\widetilde K)\\le1/n\\}$，在 $\\widetilde K_n$ 中取离 $z$ 最近且指标最小的点 $\\xi_n(z,\\widetilde K)$；此映射 Borel 可测且 $\\sup_n|\\xi_n(z,\\widetilde K)|<\\infty$。应用实测度引理 [8, Lemma 1.55]（按证明可逐点使用）得到递增指标列 $\\tau_n$ 与 Borel 映射 $\\xi$ 使 $\\xi_{\\tau_n}(z,\\widetilde K)\\to\\xi(z,\\widetilde K)$；由 $|dist(z,\\xi_{\\tau_n})-dist(z,\\widetilde K)|\\le1/n$ 得 $\\xi(z,\\widetilde K)\\in\\Pi_{\\widetilde K}(z)$。设 $a^*_t=\\xi(a_t,C_t)$ 即得紧情形。\n闭集情形令 $a^n_t=\\xi(a_t,(\\widetilde C\\cap B_n)\\sigma_t)$，可预测；对序列 $(a^n)$ 在 $\\Omega\\times[0,T]$ 上用同一引理取随机子列与可预测极限 $a^*$，则 $dist(a^*_t,\\widetilde C\\sigma_t)=0$ a.e. 且由 Hausdorff 收敛得 $a^*_t\\in\\Pi_{C_t}(a_t)$。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 12，Lemma 11 陈述",
+          "detail": "闭 C̃，C_t=C̃σ_t；断言 (a) dist(a_t,C_t) 可预测；(b) 预测选择 a^*_t∈Π_{C_t}(a_t)。"
+        },
+        {
+          "source": "PDF p. 13，(a) 的证明",
+          "detail": "紧集用 Hausdorff 度量连续性与可测复合；一般闭集以 C̃_n=C̃∩B_n 截断取极限。"
+        },
+        {
+          "source": "PDF p. 13–14，(b) 的证明",
+          "detail": "二进网格逼近 + 最小指标选择得可测 ξ_n；[8, Lemma 1.55] 取子列得 ξ∈Π；闭集用随机子列 a^{τ_n}→a*。"
+        }
+      ],
+      "key_step": "非凸闭约束下「最优投影」没有连续选择，但可构造 Borel 可测选择：离散网格上最小指标规则是 Borel 可测的，实测度选择定理把逐点收敛子列也变成可测的；随机子列把逐时点的选择拼成整个 [0,T] 上的可预测策略。",
+      "sources_of_steps": [
+        "HIM2005 PDF p. 12–14（Lemma 11 及其证明）"
+      ],
+      "relations": [
+        {
+          "target": "him2005-thm7",
+          "type": "used_in",
+          "note": "为 Theorem 7 中 p^*_t∈Π_{C_t}(Z_t+θ_t/α) 提供可预测选择 a^*，使最优策略合法。"
+        },
+        {
+          "target": "him2005-lemma12",
+          "type": "feeds_into",
+          "note": "Lemma 12 证明 p^* 的 BMO 性，需先用 Lemma 11 取得 p^* 作为可预测过程。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "utility-maximization",
+        "incomplete-markets",
+        "constrained-trading",
+        "quadratic-bsde",
+        "nonconvex-constraints",
+        "bmo-martingales"
+      ],
+      "structure": [],
+      "uniquenessClass": "not_applicable",
+      "existenceClass": "存在可预测选择 $a^*_t\\in\\Pi_{C_t}(a_t)$",
+      "href": "/results/him2005-lemma11/",
+      "paperTitle": "Utility maximization in incomplete markets",
+      "paperTitleZh": "不完全市场中的效用最大化",
+      "paperShortTitle": "Hu–Imkeller–Müller 2005",
+      "paperYear": 2005,
+      "resultType": "lemma",
+      "summary": "对闭集 C̃⊂R^d 与预测过程 a、σ，dist(a_t,C̃σ_t) 是预测过程，且存在预测过程 a^*_t∈Π_{C_t}(a_t) 对一切 (t,ω) 成立。"
+    },
+    {
+      "id": "him2005-lemma12",
+      "kind": "result",
+      "paper": "hu-imkeller-muller-2005",
+      "location": "Hu–Imkeller–Müller 2005 引理 12，原文第 14–15 页",
+      "source_url": "https://arxiv.org/pdf/math/0508448#page=14",
+      "goals": [
+        "bmo"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "bounded",
+        "integrability": "bounded_F"
+      },
+      "driver": {
+        "y": [
+          "none"
+        ],
+        "z": [
+          "quadratic_growth"
+        ],
+        "envelope_integral": "not_applicable"
+      },
+      "assumptions": [
+        "$(Y,Z)\\in\\mathcal H^\\infty\\times\\mathcal H^2$ 解 (7)",
+        "$p^*$ 来自引理 11"
+      ],
+      "solution": {
+        "existence": "$\\int Z\\,dW$ 与 $\\int p^*\\,dW$ 均为有界均值振荡（BMO）鞅",
+        "uniqueness": "not_applicable"
+      },
+      "proof_links": [
+        "Itô formula on (Y-k)^2",
+        "Young inequality",
+        "projection bound"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+      "statement": "若 (Y,Z)∈H^∞×H^2 解 (7)，p^* 由 Lemma 11 取为 Z+θ/α 在 C_t 上的投影，则 ∫Z dW 与 ∫p^* dW 都是 P-BMO 鞅。",
+      "hypotheses": [
+        "(Y,Z)∈H^∞(R)×H^2(R^m) 解 BSDE (7)",
+        "p^*_t∈Π_{C_t}(Z_t+θ_t/α) 由 Lemma 11 的可预测选择给出",
+        "min|C_t|≤k_1，θ 有界"
+      ],
+      "conclusion": "∫_0^· Z_s dW_s 与 ∫_0^· p^*_s dW_s 是 P-BMO 鞅。",
+      "proof_idea": "对 (Y−k)²（k 为 |Y| 的上界）用 Itô 公式并利用 f(t,z)≤zθ+|θ|²/(2α) 与 θ、F、Y 有界，得 sup_τ E[∫_τ^T|Z|²|F_τ]≤c_1+c_2 E[∫_τ^T|Z|ds]；用 Young 不等式把一次项吸收一半，得 sup_τ E[∫_τ^T|Z|²|F_τ]≤C，即 BMO。再用投影的最近点性质 |p^*|≤|Z+θ/α|+|p^*−(Z+θ/α)|≤2|Z|+k_2 得 p^* 的 BMO。",
+      "precise_statement": "设 $(Y,Z)\\in H^\\infty(\\mathbb R)\\times H^2(\\mathbb R^m)$ 是 BSDE (7) 的解，$p^*$ 为 Lemma 11 中取 $a=Z+\\frac1\\alpha\\theta$ 得到的可预测选择。则\n$$\\Big\\{\\int_0^t Z_s\\,dW_s\\Big\\}_{t\\in[0,T]},\\qquad \\Big\\{\\int_0^t p^*_s\\,dW_s\\Big\\}_{t\\in[0,T]}$$\n都是 $\\mathbb P$-BMO 鞅（即 $\\sup_{\\tau}\\mathbb E[\\int_\\tau^T|Z_s|^2ds\\mid\\mathcal F_\\tau]<\\infty$ 与对 $p^*$ 同理）。\n",
+      "hypotheses_detail": "关键阈值与系数来自 $Y$ 的界：$|Y_t|\\le k$（$k$ 为 $H^\\infty$ 范数）。$f(t,z)\\le z\\theta_t+\\frac1{2\\alpha}|\\theta_t|^2$ 是因为 $-\\frac\\alpha2 dist^2\\le0$。$Z\\in H^2$ 只给全局 $L^2$，BMO 需要条件一致界，这由终端 $F$ 有界与 $Y$ 有界提供。$p^*$ 的界用到 $C_t$ 的最小模界 (4)：设 $c_t^*\\in C_t$ 且 $|c_t^*|\\le k_1$，则 $|p^*-a|=dist(a,C_t)\\le|a-c_t^*|\\le|a|+k_1$，所以 $|p^*|\\le 2|a|+k_1\\le 2|Z|+\\frac2\\alpha|\\theta|+k_1$。\n",
+      "proof_sketch": "设 $k$ 为 $Y$ 的上界（$|Y|\\le k$）。对 $(Y-k)^2$ 用 Itô 公式：由 $Y_t=F-\\int_t^T Z dW-\\int_t^T f(s,Z_s)ds$，对停时 $\\tau\\le T$，\n$$\\mathbb E\\Big[\\int_\\tau^T Z_s^2\\,ds\\,\\Big|\\,\\mathcal F_\\tau\\Big]=\\mathbb E[(F-k)^2\\mid\\mathcal F_\\tau]-|Y_\\tau-k|^2-2\\mathbb E\\Big[\\int_\\tau^T (Y_s-k)f(s,Z_s)\\,ds\\,\\Big|\\,\\mathcal F_\\tau\\Big].$$\n由 $f(s,z)\\le z\\theta_s+\\frac1{2\\alpha}|\\theta_s|^2$、$|Y_s-k|\\le 2k$、$\\theta$ 有界，得\n$$\\mathbb E\\Big[\\int_\\tau^T Z_s^2ds\\,\\Big|\\,\\mathcal F_\\tau\\Big]\\le c_1+c_2\\mathbb E\\Big[\\int_\\tau^T|Z_s|ds\\,\\Big|\\,\\mathcal F_\\tau\\Big].$$\n对右端用 Cauchy–Schwarz 与 Young 不等式 $\\mathbb E[\\int_\\tau^T|Z|ds|\\mathcal F_\\tau]\\le\\sqrt{T}\\mathbb E[(\\int_\\tau^T Z^2ds)^{1/2}|\\mathcal F_\\tau]$，吸收二次项，得到 $\\sup_\\tau\\mathbb E[\\int_\\tau^T Z^2ds|\\mathcal F_\\tau]\\le C<\\infty$，故 $\\int Z dW$ 为 BMO。\n对 $p^*$：由投影定义，$|p^*_t-(Z_t+\\theta_t/\\alpha)|=dist(Z_t+\\theta_t/\\alpha,C_t)\\le |Z_t+\\theta_t/\\alpha-c_t^*|$，其中 $c_t^*\\in C_t$ 且 $|c_t^*|\\le k_1$（由 $C_t$ 的最小模界 (4)），因此 $|p^*_t|\\le 2|Z_t|+\\frac2\\alpha|\\theta_t|+k_1\\le 2|Z_t|+k_2$。于是\n$$\\mathbb E\\Big[\\int_\\tau^T|p^*_s|^2ds\\,\\Big|\\,\\mathcal F_\\tau\\Big]\\le \\mathbb E\\Big[\\int_\\tau^T 8|Z_s|^2ds\\,\\Big|\\,\\mathcal F_\\tau\\Big]+2T k_2^2\\le C'<\\infty,$$\n故 $\\int p^* dW$ 也是 BMO 鞅。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 14–15，Z 的 BMO",
+          "detail": "Itô 于 (Y−k)²；f≤zθ+(1/2α)|θ|²；得 E[∫Z²]≤c1+c2 E[∫|Z|]；Young 吸收得 sup E[∫|Z|²]<∞。"
+        },
+        {
+          "source": "PDF p. 15，p* 的 BMO",
+          "detail": "|p*|≤|Z+θ/α|+dist(Z+θ/α,C)≤2|Z|+2|θ|/α+k1≤2|Z|+k2；故 E[∫|p*|²]≤8E[∫|Z|²]+2Tk2²。"
+        }
+      ],
+      "key_step": "$f$ 的二次项带负号，所以 $f(t,z)\\le z\\theta+|θ|²/(2α)$ 是线性控制；把 $Z$ 的 BMO 界从 Itô 等式中提取，靠的是 $F$ 与 $Y$ 有界。$p^*$ 不是任意可测，而是最近点投影，因此 $|p^*|\\le |a|+dist(a,C)\\le2|Z|+const$，BMO 性从 $Z$ 传递过去。",
+      "sources_of_steps": [
+        "HIM2005 PDF p. 14–15（Lemma 12 及其证明）"
+      ],
+      "relations": [
+        {
+          "target": "him2005-thm7",
+          "type": "proves",
+          "note": "Theorem 7 唯一性证明需要 ∫Z^i dW 与 ∫p^* dW 的 BMO 性，才能用 BMO 随机指数作 Girsanov 密度。"
+        },
+        {
+          "target": "him2005-lemma11",
+          "type": "requires",
+          "note": "p^* 的可预测版本由 Lemma 11 提供。"
+        },
+        {
+          "target": "kobylanski-2000",
+          "type": "requires",
+          "note": "Z∈H² 来自 [11, Thm 2.3] 对 BSDE (7) 的解。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "utility-maximization",
+        "incomplete-markets",
+        "constrained-trading",
+        "quadratic-bsde",
+        "nonconvex-constraints",
+        "bmo-martingales"
+      ],
+      "structure": [],
+      "uniquenessClass": "not_applicable",
+      "existenceClass": "$\\int Z\\,dW$ 与 $\\int p^*\\,dW$ 均为有界均值振荡（BMO）鞅",
+      "href": "/results/him2005-lemma12/",
+      "paperTitle": "Utility maximization in incomplete markets",
+      "paperTitleZh": "不完全市场中的效用最大化",
+      "paperShortTitle": "Hu–Imkeller–Müller 2005",
+      "paperYear": 2005,
+      "resultType": "lemma",
+      "summary": "若 (Y,Z)∈H^∞×H^2 解 (7)，p^* 由 Lemma 11 取为 Z+θ/α 在 C_t 上的投影，则 ∫Z dW 与 ∫p^* dW 都是 P-BMO 鞅。"
+    },
+    {
+      "id": "him2005-thm7",
+      "kind": "result",
+      "paper": "hu-imkeller-muller-2005",
+      "location": "Hu–Imkeller–Müller 2005 定理 7，原文第 8–9 页",
+      "source_url": "https://arxiv.org/pdf/math/0508448#page=8",
+      "goals": [
+        "existence",
+        "uniqueness",
+        "application"
+      ],
+      "dimension_y": "scalar",
+      "noise": "brownian",
+      "terminal": {
+        "boundedness": "bounded",
+        "integrability": "bounded_F"
+      },
+      "driver": {
+        "y": [
+          "none"
+        ],
+        "z": [
+          "quadratic_growth",
+          "nonconvex_distance_square"
+        ],
+        "envelope_integral": "not_applicable"
+      },
+      "assumptions": [
+        "约束集 $C_t$ 闭（不必凸）",
+        "$σ$ 一致椭圆",
+        "$θ$ 有界",
+        "$F\\in L^\\infty$"
+      ],
+      "solution": {
+        "existence": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$",
+        "uniqueness": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$"
+      },
+      "proof_links": [
+        "Kobylanski Theorem 2.3",
+        "Lemma 11",
+        "Lemma 12",
+        "BMO Girsanov"
+      ],
+      "verification": "verified_original",
+      "publish": true,
+      "title": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+      "statement": "在闭（不必凸）交易约束下，最优价值函数为 V(x)=−exp(−α(x−Y_0))，其中 (Y,Z)∈H^∞×H^2 唯一解二次 BSDE (7)；最优策略 p^*_t∈Π_{C_t}(Z_t+θ_t/α)。",
+      "hypotheses": [
+        "无风险利率 0，d≤m 股票，波动率 σ 满秩且一致椭圆（K I_d ≥ σσ^T ≥ ε I_d），b、σ 有界",
+        "θ_t=σ_t^T(σ_tσ_t^T)^{-1}b_t 有界",
+        "约束集 C̃⊂R^{1×d} 闭（不必凸）；C_t(ω)=C̃σ_t(ω)，min{|a|:a∈C_t}≤k_1",
+        "负债 F 为 F_T 可测且有界；α>0"
+      ],
+      "conclusion": "V(x)=−exp(−α(x−Y_0))，存在最优策略 p^*_t∈Π_{C_t}(Z_t+θ_t/α) a.e.；BSDE 解唯一。",
+      "proof_idea": "构造 R^p_t=−exp(−α(X^p_t−Y_t))，配方得到 f(t,z)=−α/2 dist²(z+θ/α,C_t)+zθ+|θ|²/(2α)，使 R^p 上鞅且对投影 p^* 为鞅；存在性用 Kobylanski Thm 2.3（线性二次增长）；唯一性把差写成线性 BSDE，系数 β_t 由 Z 的线性增长控制，∫Z dB 是 BMO，用 BMO 的 Girsanov 换测度得 Y¹−Y² 在 Q 下为终端 0 鞅。",
+      "precise_statement": "在闭（不必凸）约束 $p_t(\\omega)\\in C_t(\\omega):=\\widetilde C\\sigma_t(\\omega)$ 下，最优价值函数为\n$$V(x)=-\\exp\\big(-\\alpha(x-Y_0)\\big),$$\n其中 $Y_0$ 由唯一解 $(Y,Z)\\in H^\\infty(\\mathbb R)\\times H^2(\\mathbb R^m)$ 的 BSDE\n$$Y_t=F-\\int_t^T Z_s\\,dW_s-\\int_t^T f(s,Z_s)\\,ds,\\qquad t\\in[0,T],\\tag{7}$$\n给出，生成元为\n$$f(\\cdot,z)=-\\frac\\alpha2\\operatorname{dist}^2\\Big(z+\\frac1\\alpha\\theta_s,C_s\\Big)+z\\theta_s+\\frac1{2\\alpha}|\\theta_s|^2.$$\n存在最优交易策略 $p^*\\in\\mathcal A$ 满足\n$$p^*_t\\in\\Pi_{C_t(\\omega)}\\Big(Z_t+\\frac1\\alpha\\theta_t\\Big),\\qquad t\\in[0,T],\\ \\mathbb P\\text{-a.s.}\\tag{8}$$\n",
+      "hypotheses_detail": "$C_t(\\omega)=\\widetilde C\\sigma_t(\\omega)$ 是闭集（线性映射把闭集映为闭集），但可以非凸；$\\Pi_C(a)=\\{b\\in C:|a-b|=\\operatorname{dist}_C(a)\\}$ 是闭集上的投影集，可能多值，这是约束非凸时最优策略可能不唯一的来源。(4) 式 $\\min\\{|a|:a\\in C_t\\}\\le k_1$ 由 $\\sigma$ 有界得到，用于证明 $|f(t,z)|\\le c_0+c_1|z|^2$。$F$ 有界是 [11] 定理要求的，故解 $Y\\in H^\\infty$。$\\theta$ 有界来自 $b,\\sigma$ 有界与一致椭圆。\n",
+      "proof_sketch": "对任意 $p\\in\\mathcal A$，令 $R^p_t=-\\exp(-\\alpha(X^p_t-Y_t))$。由 $dX^p_t=p_t\\cdot(dW_t+\\theta_tdt)$ 与 BSDE (7) 的 $dY_t=Z_t\\cdot dW_t+f(t,Z_t)dt$，对 $R^p$ 用 Itô 公式得\n$$\\frac{dR^p_t}{R^p_t}=-\\alpha(p_t-Z_t)\\cdot dW_t+\\alpha\\Big[-p_t\\cdot\\theta_t+f(t,Z_t)+\\frac\\alpha2|p_t-Z_t|^2\\Big]dt.$$\n令 $u=z+\\theta/\\alpha$，代入 $f(t,z)=-\\frac\\alpha2\\operatorname{dist}^2(u,C_t)+z\\theta+\\frac1{2\\alpha}|\\theta|^2$，配方得\n$$-p\\cdot\\theta+f(t,z)+\\frac\\alpha2|p-z|^2=\\frac\\alpha2\\big(|p-u|^2-\\operatorname{dist}^2(u,C_t)\\big)=\\frac1\\alpha v(t,p,z),$$\n其中 $v(t,p,z)=\\frac{\\alpha^2}{2}(|p-u|^2-\\operatorname{dist}^2(u,C_t))\\ge0$：因为 $p\\in C_t$ 时 $\\operatorname{dist}(u,C_t)\\le|p-u|$，故 $v\\ge0$；且 $v(t,p,z)=0$ 当且仅当 $p\\in\\Pi_{C_t}(u)$。于是 $R^p$ 的漂移为 $R^p_t v(t,p_t,Z_t)\\le0$（局部上鞅），而 $p^*_t\\in\\Pi_{C_t}(u_t)$ 时漂移为 0（局部鞅）。由 $Y$ 有界、$Z\\in H^2$、$p^*$ 的可积性（Lemma 11–12）知 $R^{p^*}$ 为真鞅，故\n$$\\mathbb E[-\\exp(-\\alpha(X^p_T-F))]\\le R^p_0=-\\exp(-\\alpha(x-Y_0))=\\mathbb E[-\\exp(-\\alpha(X^{p^*}_T-F))],$$\n所以 $V(x)=-\\exp(-\\alpha(x-Y_0))$ 且 $p^*$ 最优。\n存在性：$f$ 连续（关于 $z$ 甚至 $C^1$，因为 $\\operatorname{dist}^2(\\cdot,C)$ 可微）且 $|f(t,z)|\\le c_0+c_1|z|^2$（由 (4) 与 $\\theta$ 有界），直接由 Kobylanski [11, Thm 2.3] 得 $(Y,Z)\\in H^\\infty\\times H^2$ 至少一解。\n唯一性：设 $(Y^i,Z^i)$ 为两解，则 $Y^1_t-Y^2_t=-\\int_t^T(Z^1-Z^2)\\cdot dW-\\int_t^T(f(s,Z^1_s)-f(s,Z^2_s))ds$。距离函数 1-Lipschitz，故 $|f(s,z_1)-f(s,z_2)|\\le c_1|z_1-z_2|+c_2(|z_1|+|z_2|)|z_1-z_2|\\le\\beta_s|z_1-z_2|$，其中 $\\beta_s:=c_3(1+|Z^1_s|+|Z^2_s|)$ 可预测。由 Lemma 12，$\\int Z^i\\cdot dW$ 是 BMO 鞅，从而 $\\int\\beta_s\\cdot dW$ 是 BMO 鞅；其随机指数 $\\mathcal E(\\int\\beta\\cdot dW)$ 是严格正一致可积鞅。令 $d\\mathbb Q=\\mathcal E(\\int\\beta\\cdot dW)_T\\,d\\mathbb P$，则 $Y^1-Y^2$ 在 $\\mathbb Q$ 下是终端为 0 的有界鞅，故 $Y^1\\equiv Y^2$，再由 Itô 等距得 $Z^1=Z^2$。\n",
+      "proof_steps": [
+        {
+          "source": "PDF p. 3–6，市场模型与约束",
+          "detail": "θ=σ^T(σσ^T)^{-1}b 有界；C_t=C̃σ_t 闭，min|C_t|≤k1；策略 p_t=π_tσ_t；V(x)=sup_p E[−exp(−α(x+∫p(dW+θdt)−F))]。"
+        },
+        {
+          "source": "PDF p. 7–8，构造 R^p 与配方",
+          "detail": "R^p_t=−exp(−α(X^p_t−Y_t))；选择 f 使漂移项 = −(1/2)|p−(Z+θ/α)|² 型的非负项；投影到 C_t：p*∈Π_{C_t}(Z+θ/α)。"
+        },
+        {
+          "source": "PDF p. 9，Theorem 7 与存在性",
+          "detail": "f(t,z)=−α/2 dist²(z+θ/α,C)+zθ+|θ|²/(2α)；二次增长 |f|≤c0+c1|z|² 由 (4) 得；用 [11, Thm 2.3] 得 (Y,Z)∈H∞×H²。"
+        },
+        {
+          "source": "PDF p. 9–10，唯一性（BMO+Girsanov）",
+          "detail": "|f(s,z1)−f(s,z2)|≤c3(1+|z1|+|z2|)|z1−z2|；β_s 为差商；∫Z^i dB 是 BMO ⇒ ∫β dB BMO；Q 密度 E(∫β dB)；Q 下 Y¹−Y² 终端 0 有界鞅 ⇒ 相等。"
+        }
+      ],
+      "key_step": "约束非凸时，距离函数不可微、投影多值，但 $f$ 只含 $\\operatorname{dist}^2(\\cdot,C)$，它是 $C^1$（即使 C 非凸）；最优策略只需取任一最近点 $p^*\\in\\Pi_{C}(Z+\\theta/\\alpha)$，无需凸投影的唯一性。唯一性则完全靠 $|f(s,z_1)-f(s,z_2)|\\le c(1+|z_1|+|z_2|)|z_1-z_2|$ 与 BMO 鞅的 Girsanov 定理，不依赖凸性。",
+      "sources_of_steps": [
+        "HIM2005 PDF p. 8–10（式 (7)–(9)、Theorem 7 及其证明）",
+        "HIM2005 PDF p. 3–6（模型、C_t、BMO 定义与性质）"
+      ],
+      "relations": [
+        {
+          "target": "kobylanski-2000",
+          "type": "requires",
+          "note": "Theorem 7 存在性直接调用 [11] Theorem 2.3（有界终端二次 BSDE 解的存在性）。"
+        },
+        {
+          "target": "pardoux-peng-1990",
+          "type": "builds_on",
+          "note": "二次 BSDE 框架来自 Pardoux–Peng [14] 及随笔引用的 BSDE 理论。"
+        },
+        {
+          "target": "bh2008-cor6",
+          "type": "compared_with",
+          "note": "BH2008 的 (A.2)(i) 要求 z↦f(t,y,z) 凸；(f(t,·)) 含有 −dist²(·,C)，当 C 非凸时 2·dist² 未必凸，故 (A.2) 不适用。HIM 的生成元虽然 dist² 项凹（在 z 上为 −凸），但借助有界 F 与 BMO 唯一性绕过凸性要求。"
+        }
+      ],
+      "status": "published",
+      "topics": [
+        "utility-maximization",
+        "incomplete-markets",
+        "constrained-trading",
+        "quadratic-bsde",
+        "nonconvex-constraints",
+        "bmo-martingales"
+      ],
+      "structure": [
+        "nonconvex"
+      ],
+      "uniquenessClass": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$",
+      "existenceClass": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$",
+      "href": "/results/him2005-thm7/",
+      "paperTitle": "Utility maximization in incomplete markets",
+      "paperTitleZh": "不完全市场中的效用最大化",
+      "paperShortTitle": "Hu–Imkeller–Müller 2005",
+      "paperYear": 2005,
+      "resultType": "theorem",
+      "summary": "在闭（不必凸）交易约束下，最优价值函数为 V(x)=−exp(−α(x−Y_0))，其中 (Y,Z)∈H^∞×H^2 唯一解二次 BSDE (7)；最优策略 p^*_t∈Π_{C_t}(Z_t+θ_t/α)。"
+    }
+  ],
+  "references": [
+    {
+      "id": "kobylanski-2000",
+      "kind": "reference",
+      "title": "Backward stochastic differential equations and partial differential equations with quadratic growth",
+      "authors": [
+        "Magdalena Kobylanski"
+      ],
+      "year": 2000,
+      "venue": "Annals of Probability",
+      "volume": 28,
+      "issue": 2,
+      "pages": "551–602",
+      "doi": "10.1214/aop/1019160253",
+      "url": "https://doi.org/10.1214/aop/1019160253",
+      "arxiv": null,
+      "evidence": "citing_paper",
+      "verification": "cited_only",
+      "verified_against": [],
+      "cited_by": [
+        "briand-hu-2006",
+        "hu-imkeller-muller-2005"
+      ],
+      "next_read": "重点补读 Theorem 2.3（有界终端、二次增长 BSDE 的存在性与比较），以及有界解/单调极限的论证；HIM 的 Theorem 7 存在性与 BH2006 Theorem 2 的截断解都依赖它。",
+      "publish": true,
+      "status": "published",
+      "href": "/references/kobylanski-2000/",
+      "summary": "重点补读 Theorem 2.3（有界终端、二次增长 BSDE 的存在性与比较），以及有界解/单调极限的论证；HIM 的 Theorem 7 存在性与 BH2006 Theorem 2 的截断解都依赖它。"
+    },
+    {
+      "id": "pardoux-peng-1990",
+      "kind": "reference",
+      "title": "Adapted solution of a backward stochastic differential equation",
+      "authors": [
+        "Étienne Pardoux",
+        "Shige Peng"
+      ],
+      "year": 1990,
+      "venue": "Systems & Control Letters",
+      "volume": 14,
+      "issue": 1,
+      "pages": "55–61",
+      "doi": "10.1016/0167-6911(90)90082-6",
+      "url": "https://doi.org/10.1016/0167-6911(90)90082-6",
+      "arxiv": null,
+      "evidence": "citing_paper",
+      "verification": "cited_only",
+      "verified_against": [],
+      "cited_by": [
+        "hu-imkeller-muller-2005"
+      ],
+      "next_read": "补读原始框架：Lipschitz 生成元下适应解的存在唯一性（PB95 思想的前身）；HIM 引言用它定位 BSDE 方法进入效用最大化的起点。",
+      "publish": true,
+      "status": "published",
+      "href": "/references/pardoux-peng-1990/",
+      "summary": "补读原始框架：Lipschitz 生成元下适应解的存在唯一性（PB95 思想的前身）；HIM 引言用它定位 BSDE 方法进入效用最大化的起点。"
+    }
+  ],
+  "techniques": [
+    {
+      "id": "bmo-girsanov",
+      "kind": "technique",
+      "title": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+      "summary": "把两个解之差写成线性 BSDE，差商系数由解的线性增长控制；证明相关随机积分是 BMO 鞅，从而其随机指数可用于 Girsanov 换测度，消去漂移得唯一性。",
+      "topics": [
+        "bmo-martingales",
+        "girsanov",
+        "uniqueness",
+        "quadratic-bsde",
+        "nonconvex-constraints"
+      ],
+      "related_papers": [
+        "hu-imkeller-muller-2005"
+      ],
+      "related_results": [
+        "him2005-thm7",
+        "him2005-lemma11",
+        "him2005-lemma12"
+      ],
+      "publish": true,
+      "href": "/techniques/bmo-girsanov/"
+    },
+    {
+      "id": "exponential-transform",
+      "kind": "technique",
+      "title": "指数变换与凸化：把二次增长变成线性漂移",
+      "summary": "用 P=e^{γY} 或 U=e^{γψ(t,|Y|)} 把二次 z 项 |Z|² 吸收进凸函数 H(P) 或线性 PDE，再以比较原理和 ODE 解得到显式先验界。",
+      "topics": [
+        "quadratic-bsde",
+        "exponential-transform",
+        "convexity",
+        "a-priori-bound"
+      ],
+      "related_papers": [
+        "briand-hu-2006",
+        "briand-hu-2008",
+        "hu-imkeller-muller-2005"
+      ],
+      "related_results": [
+        "bh2006-thm2",
+        "bh2006-thm7",
+        "bh2008-prop1",
+        "bh2008-cor4",
+        "bh2008-thm5"
+      ],
+      "publish": true,
+      "href": "/techniques/exponential-transform/"
+    },
+    {
+      "id": "truncation-localization",
+      "kind": "technique",
+      "title": "截断—局部化—单调极限：从有界终端回收无界终端",
+      "summary": "先把终端与生成元截断成有界问题，用 Kobylanski 有界理论取最小解；再用独立于截断的先验界与停时局部化，通过单调极限拼回无界问题的解。",
+      "topics": [
+        "quadratic-bsde",
+        "unbounded-terminal",
+        "localization",
+        "monotone-limit"
+      ],
+      "related_papers": [
+        "briand-hu-2006",
+        "briand-hu-2008"
+      ],
+      "related_results": [
+        "bh2006-thm2",
+        "bh2006-thm7",
+        "bh2008-prop3",
+        "bh2008-prop7"
+      ],
+      "publish": true,
+      "href": "/techniques/truncation-localization/"
+    }
+  ],
+  "applications": [
+    {
+      "id": "exponential-utility-constrained-trading",
+      "kind": "application",
+      "title": "指数效用最大化与闭（非凸）交易约束",
+      "summary": "HIM2005：不完全市场、策略取值于闭但不一定凸的集合时，用 R_t^p=−exp(−α(X_t^p−Y_t)) 的上鞅/鞅性质构造最优策略，值函数由唯一的二次 BSDE 解决定。",
+      "topics": [
+        "utility-maximization",
+        "exponential-utility",
+        "incomplete-markets",
+        "constrained-trading"
+      ],
+      "related_papers": [
+        "hu-imkeller-muller-2005",
+        "briand-hu-2008"
+      ],
+      "related_results": [
+        "him2005-thm7",
+        "him2005-lemma11",
+        "him2005-lemma12"
+      ],
+      "publish": true,
+      "href": "/applications/exponential-utility-constrained-trading/"
+    },
+    {
+      "id": "unbounded-terminal-quadratic-bsde",
+      "kind": "application",
+      "title": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+      "summary": "BH2006/2008 的无界终端二次 BSDE 适用于指数效用下负债仅具指数矩、或风险敏感控制的场景；BH2008 凸性条件给出比较与唯一性，便于做稳健性/单调比较。",
+      "topics": [
+        "quadratic-bsde",
+        "unbounded-terminal",
+        "exponential-utility",
+        "risk-sensitive-control"
+      ],
+      "related_papers": [
+        "briand-hu-2006",
+        "briand-hu-2008",
+        "hu-imkeller-muller-2005"
+      ],
+      "related_results": [
+        "bh2006-thm2",
+        "bh2008-cor6",
+        "bh2008-prop3",
+        "bh2008-prop7"
+      ],
+      "publish": true,
+      "href": "/applications/unbounded-terminal-quadratic-bsde/"
+    }
+  ],
+  "backlinks": {
+    "bh2006-thm2": [
+      {
+        "fromId": "briand-hu-2006",
+        "fromKind": "paper",
+        "fromTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "fromHref": "/papers/briand-hu-2006/",
+        "type": "paper"
+      },
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "background"
+      },
+      {
+        "fromId": "bh2006-prop5",
+        "fromKind": "result",
+        "fromTitle": "扩展比较定理（Proposition 5）",
+        "fromHref": "/results/bh2006-prop5/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "bh2006-thm7",
+        "fromKind": "result",
+        "fromTitle": "y 超线性增长时的存在性（Theorem 7）",
+        "fromHref": "/results/bh2006-thm7/",
+        "type": "generalizes"
+      },
+      {
+        "fromId": "bh2008-cor6",
+        "fromKind": "result",
+        "fromTitle": "存在唯一性（Corollary 6）",
+        "fromHref": "/results/bh2008-cor6/",
+        "type": "extends"
+      },
+      {
+        "fromId": "bh2008-prop1",
+        "fromKind": "result",
+        "fromTitle": "解的先验上界（Proposition 1）",
+        "fromHref": "/results/bh2008-prop1/",
+        "type": "compared_with"
+      },
+      {
+        "fromId": "bh2008-prop3",
+        "fromKind": "result",
+        "fromTitle": "有限阶指数矩下的存在性（Proposition 3）",
+        "fromHref": "/results/bh2008-prop3/",
+        "type": "extends"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "truncation-localization",
+        "fromKind": "technique",
+        "fromTitle": "截断—局部化—单调极限：从有界终端回收无界终端",
+        "fromHref": "/techniques/truncation-localization/",
+        "type": "related"
+      },
+      {
+        "fromId": "unbounded-terminal-quadratic-bsde",
+        "fromKind": "application",
+        "fromTitle": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+        "fromHref": "/applications/unbounded-terminal-quadratic-bsde/",
+        "type": "related"
+      }
+    ],
+    "bh2006-prop5": [
+      {
+        "fromId": "briand-hu-2006",
+        "fromKind": "paper",
+        "fromTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "fromHref": "/papers/briand-hu-2006/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2006-thm2",
+        "fromKind": "result",
+        "fromTitle": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+        "fromHref": "/results/bh2006-thm2/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "bh2006-thm7",
+        "fromKind": "result",
+        "fromTitle": "y 超线性增长时的存在性（Theorem 7）",
+        "fromHref": "/results/bh2006-thm7/",
+        "type": "requires"
+      },
+      {
+        "fromId": "bh2008-thm5",
+        "fromKind": "result",
+        "fromTitle": "比较定理（Theorem 5）",
+        "fromHref": "/results/bh2008-thm5/",
+        "type": "compared_with"
+      }
+    ],
+    "bh2006-thm7": [
+      {
+        "fromId": "briand-hu-2006",
+        "fromKind": "paper",
+        "fromTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "fromHref": "/papers/briand-hu-2006/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2006-thm2",
+        "fromKind": "result",
+        "fromTitle": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+        "fromHref": "/results/bh2006-thm2/",
+        "type": "generalized_by"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "truncation-localization",
+        "fromKind": "technique",
+        "fromTitle": "截断—局部化—单调极限：从有界终端回收无界终端",
+        "fromHref": "/techniques/truncation-localization/",
+        "type": "related"
+      }
+    ],
+    "hu-imkeller-muller-2005": [
+      {
+        "fromId": "briand-hu-2006",
+        "fromKind": "paper",
+        "fromTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "fromHref": "/papers/briand-hu-2006/",
+        "type": "comparison"
+      },
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "background"
+      },
+      {
+        "fromId": "him2005-lemma11",
+        "fromKind": "result",
+        "fromTitle": "可测选择与投影的预测性（Lemma 11）",
+        "fromHref": "/results/him2005-lemma11/",
+        "type": "result"
+      },
+      {
+        "fromId": "him2005-lemma12",
+        "fromKind": "result",
+        "fromTitle": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+        "fromHref": "/results/him2005-lemma12/",
+        "type": "result"
+      },
+      {
+        "fromId": "him2005-thm7",
+        "fromKind": "result",
+        "fromTitle": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+        "fromHref": "/results/him2005-thm7/",
+        "type": "result"
+      },
+      {
+        "fromId": "kobylanski-2000",
+        "fromKind": "reference",
+        "fromTitle": "Backward stochastic differential equations and partial differential equations with quadratic growth",
+        "fromHref": "/references/kobylanski-2000/",
+        "type": "citation"
+      },
+      {
+        "fromId": "pardoux-peng-1990",
+        "fromKind": "reference",
+        "fromTitle": "Adapted solution of a backward stochastic differential equation",
+        "fromHref": "/references/pardoux-peng-1990/",
+        "type": "citation"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-utility-constrained-trading",
+        "fromKind": "application",
+        "fromTitle": "指数效用最大化与闭（非凸）交易约束",
+        "fromHref": "/applications/exponential-utility-constrained-trading/",
+        "type": "related"
+      },
+      {
+        "fromId": "unbounded-terminal-quadratic-bsde",
+        "fromKind": "application",
+        "fromTitle": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+        "fromHref": "/applications/unbounded-terminal-quadratic-bsde/",
+        "type": "related"
+      }
+    ],
+    "him2005-thm7": [
+      {
+        "fromId": "briand-hu-2006",
+        "fromKind": "paper",
+        "fromTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "fromHref": "/papers/briand-hu-2006/",
+        "type": "comparison"
+      },
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "background"
+      },
+      {
+        "fromId": "hu-imkeller-muller-2005",
+        "fromKind": "paper",
+        "fromTitle": "Utility maximization in incomplete markets",
+        "fromHref": "/papers/hu-imkeller-muller-2005/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2008-thm5",
+        "fromKind": "result",
+        "fromTitle": "比较定理（Theorem 5）",
+        "fromHref": "/results/bh2008-thm5/",
+        "type": "contrasts_with"
+      },
+      {
+        "fromId": "him2005-lemma11",
+        "fromKind": "result",
+        "fromTitle": "可测选择与投影的预测性（Lemma 11）",
+        "fromHref": "/results/him2005-lemma11/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "him2005-lemma12",
+        "fromKind": "result",
+        "fromTitle": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+        "fromHref": "/results/him2005-lemma12/",
+        "type": "proves"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "related"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "exponential-utility-constrained-trading",
+        "fromKind": "application",
+        "fromTitle": "指数效用最大化与闭（非凸）交易约束",
+        "fromHref": "/applications/exponential-utility-constrained-trading/",
+        "type": "related"
+      }
+    ],
+    "kobylanski-2000": [
+      {
+        "fromId": "briand-hu-2006",
+        "fromKind": "paper",
+        "fromTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "fromHref": "/papers/briand-hu-2006/",
+        "type": "proof"
+      },
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "proof"
+      },
+      {
+        "fromId": "hu-imkeller-muller-2005",
+        "fromKind": "paper",
+        "fromTitle": "Utility maximization in incomplete markets",
+        "fromHref": "/papers/hu-imkeller-muller-2005/",
+        "type": "proof"
+      },
+      {
+        "fromId": "him2005-lemma12",
+        "fromKind": "result",
+        "fromTitle": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+        "fromHref": "/results/him2005-lemma12/",
+        "type": "requires"
+      },
+      {
+        "fromId": "him2005-thm7",
+        "fromKind": "result",
+        "fromTitle": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+        "fromHref": "/results/him2005-thm7/",
+        "type": "requires"
+      }
+    ],
+    "bh2008-prop1": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2008-cor4",
+        "fromKind": "result",
+        "fromTitle": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+        "fromHref": "/results/bh2008-cor4/",
+        "type": "requires"
+      },
+      {
+        "fromId": "bh2008-prop3",
+        "fromKind": "result",
+        "fromTitle": "有限阶指数矩下的存在性（Proposition 3）",
+        "fromHref": "/results/bh2008-prop3/",
+        "type": "requires"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      }
+    ],
+    "bh2008-prop3": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2006-thm2",
+        "fromKind": "result",
+        "fromTitle": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+        "fromHref": "/results/bh2006-thm2/",
+        "type": "extended_by"
+      },
+      {
+        "fromId": "bh2006-thm7",
+        "fromKind": "result",
+        "fromTitle": "y 超线性增长时的存在性（Theorem 7）",
+        "fromHref": "/results/bh2006-thm7/",
+        "type": "compared_with"
+      },
+      {
+        "fromId": "bh2008-cor4",
+        "fromKind": "result",
+        "fromTitle": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+        "fromHref": "/results/bh2008-cor4/",
+        "type": "requires"
+      },
+      {
+        "fromId": "bh2008-prop1",
+        "fromKind": "result",
+        "fromTitle": "解的先验上界（Proposition 1）",
+        "fromHref": "/results/bh2008-prop1/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "truncation-localization",
+        "fromKind": "technique",
+        "fromTitle": "截断—局部化—单调极限：从有界终端回收无界终端",
+        "fromHref": "/techniques/truncation-localization/",
+        "type": "related"
+      },
+      {
+        "fromId": "unbounded-terminal-quadratic-bsde",
+        "fromKind": "application",
+        "fromTitle": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+        "fromHref": "/applications/unbounded-terminal-quadratic-bsde/",
+        "type": "related"
+      }
+    ],
+    "bh2008-cor4": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2008-cor6",
+        "fromKind": "result",
+        "fromTitle": "存在唯一性（Corollary 6）",
+        "fromHref": "/results/bh2008-cor6/",
+        "type": "requires"
+      },
+      {
+        "fromId": "bh2008-prop1",
+        "fromKind": "result",
+        "fromTitle": "解的先验上界（Proposition 1）",
+        "fromHref": "/results/bh2008-prop1/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "bh2008-prop3",
+        "fromKind": "result",
+        "fromTitle": "有限阶指数矩下的存在性（Proposition 3）",
+        "fromHref": "/results/bh2008-prop3/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "bh2008-prop7",
+        "fromKind": "result",
+        "fromTitle": "解对生成元与终端的稳定性（Proposition 7）",
+        "fromHref": "/results/bh2008-prop7/",
+        "type": "requires"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      }
+    ],
+    "bh2008-thm5": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2006-prop5",
+        "fromKind": "result",
+        "fromTitle": "扩展比较定理（Proposition 5）",
+        "fromHref": "/results/bh2006-prop5/",
+        "type": "compared_with"
+      },
+      {
+        "fromId": "bh2008-cor6",
+        "fromKind": "result",
+        "fromTitle": "存在唯一性（Corollary 6）",
+        "fromHref": "/results/bh2008-cor6/",
+        "type": "requires"
+      },
+      {
+        "fromId": "bh2008-prop7",
+        "fromKind": "result",
+        "fromTitle": "解对生成元与终端的稳定性（Proposition 7）",
+        "fromHref": "/results/bh2008-prop7/",
+        "type": "requires"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      }
+    ],
+    "bh2008-cor6": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "paper"
+      },
+      {
+        "fromId": "hu-imkeller-muller-2005",
+        "fromKind": "paper",
+        "fromTitle": "Utility maximization in incomplete markets",
+        "fromHref": "/papers/hu-imkeller-muller-2005/",
+        "type": "comparison"
+      },
+      {
+        "fromId": "bh2006-thm2",
+        "fromKind": "result",
+        "fromTitle": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+        "fromHref": "/results/bh2006-thm2/",
+        "type": "extended_by"
+      },
+      {
+        "fromId": "bh2008-cor4",
+        "fromKind": "result",
+        "fromTitle": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+        "fromHref": "/results/bh2008-cor4/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "bh2008-prop7",
+        "fromKind": "result",
+        "fromTitle": "解对生成元与终端的稳定性（Proposition 7）",
+        "fromHref": "/results/bh2008-prop7/",
+        "type": "requires"
+      },
+      {
+        "fromId": "bh2008-thm5",
+        "fromKind": "result",
+        "fromTitle": "比较定理（Theorem 5）",
+        "fromHref": "/results/bh2008-thm5/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "him2005-thm7",
+        "fromKind": "result",
+        "fromTitle": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+        "fromHref": "/results/him2005-thm7/",
+        "type": "compared_with"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "unbounded-terminal-quadratic-bsde",
+        "fromKind": "application",
+        "fromTitle": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+        "fromHref": "/applications/unbounded-terminal-quadratic-bsde/",
+        "type": "related"
+      }
+    ],
+    "bh2008-prop7": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "paper"
+      },
+      {
+        "fromId": "bh2008-cor6",
+        "fromKind": "result",
+        "fromTitle": "存在唯一性（Corollary 6）",
+        "fromHref": "/results/bh2008-cor6/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "bh2008-thm5",
+        "fromKind": "result",
+        "fromTitle": "比较定理（Theorem 5）",
+        "fromHref": "/results/bh2008-thm5/",
+        "type": "used_in"
+      },
+      {
+        "fromId": "truncation-localization",
+        "fromKind": "technique",
+        "fromTitle": "截断—局部化—单调极限：从有界终端回收无界终端",
+        "fromHref": "/techniques/truncation-localization/",
+        "type": "related"
+      },
+      {
+        "fromId": "unbounded-terminal-quadratic-bsde",
+        "fromKind": "application",
+        "fromTitle": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+        "fromHref": "/applications/unbounded-terminal-quadratic-bsde/",
+        "type": "related"
+      }
+    ],
+    "briand-hu-2006": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "background"
+      },
+      {
+        "fromId": "bh2006-prop5",
+        "fromKind": "result",
+        "fromTitle": "扩展比较定理（Proposition 5）",
+        "fromHref": "/results/bh2006-prop5/",
+        "type": "result"
+      },
+      {
+        "fromId": "bh2006-thm2",
+        "fromKind": "result",
+        "fromTitle": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+        "fromHref": "/results/bh2006-thm2/",
+        "type": "result"
+      },
+      {
+        "fromId": "bh2006-thm7",
+        "fromKind": "result",
+        "fromTitle": "y 超线性增长时的存在性（Theorem 7）",
+        "fromHref": "/results/bh2006-thm7/",
+        "type": "result"
+      },
+      {
+        "fromId": "kobylanski-2000",
+        "fromKind": "reference",
+        "fromTitle": "Backward stochastic differential equations and partial differential equations with quadratic growth",
+        "fromHref": "/references/kobylanski-2000/",
+        "type": "citation"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "truncation-localization",
+        "fromKind": "technique",
+        "fromTitle": "截断—局部化—单调极限：从有界终端回收无界终端",
+        "fromHref": "/techniques/truncation-localization/",
+        "type": "related"
+      },
+      {
+        "fromId": "unbounded-terminal-quadratic-bsde",
+        "fromKind": "application",
+        "fromTitle": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+        "fromHref": "/applications/unbounded-terminal-quadratic-bsde/",
+        "type": "related"
+      }
+    ],
+    "pardoux-peng-1990": [
+      {
+        "fromId": "briand-hu-2008",
+        "fromKind": "paper",
+        "fromTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "fromHref": "/papers/briand-hu-2008/",
+        "type": "background"
+      },
+      {
+        "fromId": "him2005-thm7",
+        "fromKind": "result",
+        "fromTitle": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+        "fromHref": "/results/him2005-thm7/",
+        "type": "builds_on"
+      }
+    ],
+    "him2005-lemma11": [
+      {
+        "fromId": "hu-imkeller-muller-2005",
+        "fromKind": "paper",
+        "fromTitle": "Utility maximization in incomplete markets",
+        "fromHref": "/papers/hu-imkeller-muller-2005/",
+        "type": "paper"
+      },
+      {
+        "fromId": "him2005-lemma12",
+        "fromKind": "result",
+        "fromTitle": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+        "fromHref": "/results/him2005-lemma12/",
+        "type": "requires"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "related"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "exponential-utility-constrained-trading",
+        "fromKind": "application",
+        "fromTitle": "指数效用最大化与闭（非凸）交易约束",
+        "fromHref": "/applications/exponential-utility-constrained-trading/",
+        "type": "related"
+      }
+    ],
+    "him2005-lemma12": [
+      {
+        "fromId": "hu-imkeller-muller-2005",
+        "fromKind": "paper",
+        "fromTitle": "Utility maximization in incomplete markets",
+        "fromHref": "/papers/hu-imkeller-muller-2005/",
+        "type": "paper"
+      },
+      {
+        "fromId": "him2005-lemma11",
+        "fromKind": "result",
+        "fromTitle": "可测选择与投影的预测性（Lemma 11）",
+        "fromHref": "/results/him2005-lemma11/",
+        "type": "feeds_into"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "related"
+      },
+      {
+        "fromId": "bmo-girsanov",
+        "fromKind": "technique",
+        "fromTitle": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+        "fromHref": "/techniques/bmo-girsanov/",
+        "type": "body-link"
+      },
+      {
+        "fromId": "exponential-utility-constrained-trading",
+        "fromKind": "application",
+        "fromTitle": "指数效用最大化与闭（非凸）交易约束",
+        "fromHref": "/applications/exponential-utility-constrained-trading/",
+        "type": "related"
+      }
+    ],
+    "briand-hu-2008": [
+      {
+        "fromId": "hu-imkeller-muller-2005",
+        "fromKind": "paper",
+        "fromTitle": "Utility maximization in incomplete markets",
+        "fromHref": "/papers/hu-imkeller-muller-2005/",
+        "type": "comparison"
+      },
+      {
+        "fromId": "bh2008-cor4",
+        "fromKind": "result",
+        "fromTitle": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+        "fromHref": "/results/bh2008-cor4/",
+        "type": "result"
+      },
+      {
+        "fromId": "bh2008-cor6",
+        "fromKind": "result",
+        "fromTitle": "存在唯一性（Corollary 6）",
+        "fromHref": "/results/bh2008-cor6/",
+        "type": "result"
+      },
+      {
+        "fromId": "bh2008-prop1",
+        "fromKind": "result",
+        "fromTitle": "解的先验上界（Proposition 1）",
+        "fromHref": "/results/bh2008-prop1/",
+        "type": "result"
+      },
+      {
+        "fromId": "bh2008-prop3",
+        "fromKind": "result",
+        "fromTitle": "有限阶指数矩下的存在性（Proposition 3）",
+        "fromHref": "/results/bh2008-prop3/",
+        "type": "result"
+      },
+      {
+        "fromId": "bh2008-prop7",
+        "fromKind": "result",
+        "fromTitle": "解对生成元与终端的稳定性（Proposition 7）",
+        "fromHref": "/results/bh2008-prop7/",
+        "type": "result"
+      },
+      {
+        "fromId": "bh2008-thm5",
+        "fromKind": "result",
+        "fromTitle": "比较定理（Theorem 5）",
+        "fromHref": "/results/bh2008-thm5/",
+        "type": "result"
+      },
+      {
+        "fromId": "exponential-transform",
+        "fromKind": "technique",
+        "fromTitle": "指数变换与凸化：把二次增长变成线性漂移",
+        "fromHref": "/techniques/exponential-transform/",
+        "type": "related"
+      },
+      {
+        "fromId": "truncation-localization",
+        "fromKind": "technique",
+        "fromTitle": "截断—局部化—单调极限：从有界终端回收无界终端",
+        "fromHref": "/techniques/truncation-localization/",
+        "type": "related"
+      },
+      {
+        "fromId": "exponential-utility-constrained-trading",
+        "fromKind": "application",
+        "fromTitle": "指数效用最大化与闭（非凸）交易约束",
+        "fromHref": "/applications/exponential-utility-constrained-trading/",
+        "type": "related"
+      },
+      {
+        "fromId": "unbounded-terminal-quadratic-bsde",
+        "fromKind": "application",
+        "fromTitle": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+        "fromHref": "/applications/unbounded-terminal-quadratic-bsde/",
+        "type": "related"
+      }
+    ]
+  },
+  "comparisonRows": [
+    {
+      "id": "bh2006-prop5",
+      "href": "/results/bh2006-prop5/",
+      "title": "扩展比较定理（Proposition 5）",
+      "resultType": "proposition",
+      "paper": "briand-hu-2006",
+      "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+      "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2006 命题 5，原文第 11–12 页",
+      "driverY": "monotone",
+      "driverZ": "lipschitz",
+      "terminal": "not_required / process_condition_S",
+      "terminalBoundedness": "not_required",
+      "terminalIntegrability": "process_condition_S",
+      "assumptions": "$f$ 关于 $y$ 单调；$f$ 关于 $z$ 满足利普希茨（Lipschitz）条件；$ξ≤ξ′$ 且 $f≤f′$；$(Y-Y′)^+\\in\\mathcal S$",
+      "existence": "给定两个解",
+      "uniqueness": "not_applicable",
+      "verification": "verified_original",
+      "goals": "comparison"
+    },
+    {
+      "id": "bh2006-thm2",
+      "href": "/results/bh2006-thm2/",
+      "title": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+      "resultType": "theorem",
+      "paper": "briand-hu-2006",
+      "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+      "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2006 定理 2，原文第 6–7 页",
+      "driverY": "lipschitz",
+      "driverZ": "quadratic_growth",
+      "terminal": "unbounded_allowed / single_exponential_moment",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "single_exponential_moment",
+      "assumptions": "（H1）；（H2）；（H3，用于 $Z\\in M^2$）",
+      "existence": "存在 $(Y,Z)$ 满足 (5)",
+      "uniqueness": "not_claimed",
+      "verification": "verified_original",
+      "goals": "existence, a_priori_bound"
+    },
+    {
+      "id": "bh2006-thm7",
+      "href": "/results/bh2006-thm7/",
+      "title": "y 超线性增长时的存在性（Theorem 7）",
+      "resultType": "theorem",
+      "paper": "briand-hu-2006",
+      "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+      "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2006 定理 7，原文第 13–14 页",
+      "driverY": "superlinear / convex_h_envelope",
+      "driverZ": "quadratic_growth",
+      "terminal": "unbounded_allowed / phi_0_moment",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "phi_0_moment",
+      "assumptions": "（H1′）；（H2′）；$h$ 非减、凸、$C^1$，且 $\\int_0^\\infty du/h(u)=+\\infty$",
+      "existence": "存在 $(Y,Z)$ 满足双边 $\\varphi_t$ 估计",
+      "uniqueness": "not_claimed",
+      "verification": "verified_original",
+      "goals": "existence, a_priori_bound"
+    },
+    {
+      "id": "bh2008-cor4",
+      "href": "/results/bh2008-cor4/",
+      "title": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+      "resultType": "corollary",
+      "paper": "briand-hu-2008",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2008 推论 4，原文第 7 页",
+      "driverY": "monotone / general_phi_growth",
+      "driverZ": "quadratic_growth",
+      "terminal": "unbounded_allowed / exponential_all_orders",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "exponential_all_orders",
+      "assumptions": "（A.1）；阶 $\\lambda>\\gamma e^{\\beta T}$ 的指数矩，或任意阶指数矩",
+      "existence": "情形一：解满足 (5) 且 $Z\\in M^2$；情形二：$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+      "uniqueness": "not_claimed",
+      "verification": "verified_original",
+      "goals": "integrability, a_priori_bound"
+    },
+    {
+      "id": "bh2008-cor6",
+      "href": "/results/bh2008-cor6/",
+      "title": "存在唯一性（Corollary 6）",
+      "resultType": "corollary",
+      "paper": "briand-hu-2008",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2008 推论 6，原文第 11 页",
+      "driverY": "lipschitz",
+      "driverZ": "quadratic_growth / convex",
+      "terminal": "unbounded_allowed / exponential_all_orders",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "exponential_all_orders",
+      "assumptions": "（A.2）；任意阶指数矩",
+      "existence": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+      "uniqueness": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+      "verification": "verified_original",
+      "goals": "existence, uniqueness"
+    },
+    {
+      "id": "bh2008-prop1",
+      "href": "/results/bh2008-prop1/",
+      "title": "解的先验上界（Proposition 1）",
+      "resultType": "proposition",
+      "paper": "briand-hu-2008",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2008 命题 1，原文第 3–5 页",
+      "driverY": "monotone / general_phi_growth",
+      "driverZ": "quadratic_growth",
+      "terminal": "unbounded_allowed / class_D_exponential_condition",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "class_D_exponential_condition",
+      "assumptions": "（A.1）；（D）类条件",
+      "existence": "几乎处处给出 $|Y_t|$ 的显式上界（$t\\in[0,T]$）",
+      "uniqueness": "not_applicable",
+      "verification": "verified_original",
+      "goals": "a_priori_bound, integrability"
+    },
+    {
+      "id": "bh2008-prop3",
+      "href": "/results/bh2008-prop3/",
+      "title": "有限阶指数矩下的存在性（Proposition 3）",
+      "resultType": "proposition",
+      "paper": "briand-hu-2008",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2008 命题 3，原文第 5–6 页",
+      "driverY": "monotone / general_phi_growth",
+      "driverZ": "quadratic_growth / uniform_continuity",
+      "terminal": "unbounded_allowed / single_exponential_moment",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "single_exponential_moment",
+      "assumptions": "（A.1）；（A.1）（iv）指数矩条件",
+      "existence": "存在 $(Y,Z)$ 满足 (5)",
+      "uniqueness": "not_claimed",
+      "verification": "verified_original",
+      "goals": "existence, a_priori_bound"
+    },
+    {
+      "id": "bh2008-prop7",
+      "href": "/results/bh2008-prop7/",
+      "title": "解对生成元与终端的稳定性（Proposition 7）",
+      "resultType": "proposition",
+      "paper": "briand-hu-2008",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2008 命题 7，原文第 11–13 页",
+      "driverY": "lipschitz",
+      "driverZ": "quadratic_growth / convex",
+      "terminal": "unbounded_allowed / exponential_all_orders_uniform_in_n",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "exponential_all_orders_uniform_in_n",
+      "assumptions": "对 $f$ 与 $f_n$ 成立（A.2）；（13）一致指数矩条件；$ξ_n→ξ$ 几乎处处，$f_n→f$ 几乎处处",
+      "existence": "对每个 $n$，由推论 6 得唯一解",
+      "uniqueness": "not_applicable",
+      "verification": "verified_original",
+      "goals": "stability"
+    },
+    {
+      "id": "bh2008-thm5",
+      "href": "/results/bh2008-thm5/",
+      "title": "比较定理（Theorem 5）",
+      "resultType": "theorem",
+      "paper": "briand-hu-2008",
+      "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+      "location": "Briand–Hu 2008 定理 5，原文第 9–10 页",
+      "driverY": "lipschitz",
+      "driverZ": "quadratic_growth / convex",
+      "terminal": "unbounded_allowed / exponential_all_orders",
+      "terminalBoundedness": "unbounded_allowed",
+      "terminalIntegrability": "exponential_all_orders",
+      "assumptions": "（A.2）；$Y,Y′\\in\\mathcal E$",
+      "existence": "给定 $\\mathcal E$ 中的解",
+      "uniqueness": "not_applicable",
+      "verification": "verified_original",
+      "goals": "comparison"
+    },
+    {
+      "id": "him2005-lemma11",
+      "href": "/results/him2005-lemma11/",
+      "title": "可测选择与投影的预测性（Lemma 11）",
+      "resultType": "lemma",
+      "paper": "hu-imkeller-muller-2005",
+      "paperTitle": "Utility maximization in incomplete markets",
+      "paperTitleZh": "不完全市场中的效用最大化",
+      "location": "Hu–Imkeller–Müller 2005 引理 11，原文第 12–14 页",
+      "driverY": "not_applicable",
+      "driverZ": "not_applicable",
+      "terminal": "not_applicable / not_applicable",
+      "terminalBoundedness": "not_applicable",
+      "terminalIntegrability": "not_applicable",
+      "assumptions": "$C$ 为闭集；$a$、$σ$ 可预测",
+      "existence": "存在可预测选择 $a^*_t\\in\\Pi_{C_t}(a_t)$",
+      "uniqueness": "not_applicable",
+      "verification": "verified_original",
+      "goals": "measurable_selection"
+    },
+    {
+      "id": "him2005-lemma12",
+      "href": "/results/him2005-lemma12/",
+      "title": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+      "resultType": "lemma",
+      "paper": "hu-imkeller-muller-2005",
+      "paperTitle": "Utility maximization in incomplete markets",
+      "paperTitleZh": "不完全市场中的效用最大化",
+      "location": "Hu–Imkeller–Müller 2005 引理 12，原文第 14–15 页",
+      "driverY": "none",
+      "driverZ": "quadratic_growth",
+      "terminal": "bounded / bounded_F",
+      "terminalBoundedness": "bounded",
+      "terminalIntegrability": "bounded_F",
+      "assumptions": "$(Y,Z)\\in\\mathcal H^\\infty\\times\\mathcal H^2$ 解 (7)；$p^*$ 来自引理 11",
+      "existence": "$\\int Z\\,dW$ 与 $\\int p^*\\,dW$ 均为有界均值振荡（BMO）鞅",
+      "uniqueness": "not_applicable",
+      "verification": "verified_original",
+      "goals": "bmo"
+    },
+    {
+      "id": "him2005-thm7",
+      "href": "/results/him2005-thm7/",
+      "title": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+      "resultType": "theorem",
+      "paper": "hu-imkeller-muller-2005",
+      "paperTitle": "Utility maximization in incomplete markets",
+      "paperTitleZh": "不完全市场中的效用最大化",
+      "location": "Hu–Imkeller–Müller 2005 定理 7，原文第 8–9 页",
+      "driverY": "none",
+      "driverZ": "quadratic_growth / nonconvex_distance_square",
+      "terminal": "bounded / bounded_F",
+      "terminalBoundedness": "bounded",
+      "terminalIntegrability": "bounded_F",
+      "assumptions": "约束集 $C_t$ 闭（不必凸）；$σ$ 一致椭圆；$θ$ 有界；$F\\in L^\\infty$",
+      "existence": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$",
+      "uniqueness": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$",
+      "verification": "verified_original",
+      "goals": "existence, uniqueness, application"
+    }
+  ],
+  "comparisonByPaper": {
+    "briand-hu-2008": [
+      {
+        "id": "bh2008-cor4",
+        "href": "/results/bh2008-cor4/",
+        "title": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+        "resultType": "corollary",
+        "paper": "briand-hu-2008",
+        "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2008 推论 4，原文第 7 页",
+        "driverY": "monotone / general_phi_growth",
+        "driverZ": "quadratic_growth",
+        "terminal": "unbounded_allowed / exponential_all_orders",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "exponential_all_orders",
+        "assumptions": "（A.1）；阶 $\\lambda>\\gamma e^{\\beta T}$ 的指数矩，或任意阶指数矩",
+        "existence": "情形一：解满足 (5) 且 $Z\\in M^2$；情形二：$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+        "uniqueness": "not_claimed",
+        "verification": "verified_original",
+        "goals": "integrability, a_priori_bound"
+      },
+      {
+        "id": "bh2008-cor6",
+        "href": "/results/bh2008-cor6/",
+        "title": "存在唯一性（Corollary 6）",
+        "resultType": "corollary",
+        "paper": "briand-hu-2008",
+        "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2008 推论 6，原文第 11 页",
+        "driverY": "lipschitz",
+        "driverZ": "quadratic_growth / convex",
+        "terminal": "unbounded_allowed / exponential_all_orders",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "exponential_all_orders",
+        "assumptions": "（A.2）；任意阶指数矩",
+        "existence": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+        "uniqueness": "$Y\\in\\mathcal E$，$Z\\in M^p$（$\\forall p\\ge1$）",
+        "verification": "verified_original",
+        "goals": "existence, uniqueness"
+      },
+      {
+        "id": "bh2008-prop1",
+        "href": "/results/bh2008-prop1/",
+        "title": "解的先验上界（Proposition 1）",
+        "resultType": "proposition",
+        "paper": "briand-hu-2008",
+        "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2008 命题 1，原文第 3–5 页",
+        "driverY": "monotone / general_phi_growth",
+        "driverZ": "quadratic_growth",
+        "terminal": "unbounded_allowed / class_D_exponential_condition",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "class_D_exponential_condition",
+        "assumptions": "（A.1）；（D）类条件",
+        "existence": "几乎处处给出 $|Y_t|$ 的显式上界（$t\\in[0,T]$）",
+        "uniqueness": "not_applicable",
+        "verification": "verified_original",
+        "goals": "a_priori_bound, integrability"
+      },
+      {
+        "id": "bh2008-prop3",
+        "href": "/results/bh2008-prop3/",
+        "title": "有限阶指数矩下的存在性（Proposition 3）",
+        "resultType": "proposition",
+        "paper": "briand-hu-2008",
+        "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2008 命题 3，原文第 5–6 页",
+        "driverY": "monotone / general_phi_growth",
+        "driverZ": "quadratic_growth / uniform_continuity",
+        "terminal": "unbounded_allowed / single_exponential_moment",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "single_exponential_moment",
+        "assumptions": "（A.1）；（A.1）（iv）指数矩条件",
+        "existence": "存在 $(Y,Z)$ 满足 (5)",
+        "uniqueness": "not_claimed",
+        "verification": "verified_original",
+        "goals": "existence, a_priori_bound"
+      },
+      {
+        "id": "bh2008-prop7",
+        "href": "/results/bh2008-prop7/",
+        "title": "解对生成元与终端的稳定性（Proposition 7）",
+        "resultType": "proposition",
+        "paper": "briand-hu-2008",
+        "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2008 命题 7，原文第 11–13 页",
+        "driverY": "lipschitz",
+        "driverZ": "quadratic_growth / convex",
+        "terminal": "unbounded_allowed / exponential_all_orders_uniform_in_n",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "exponential_all_orders_uniform_in_n",
+        "assumptions": "对 $f$ 与 $f_n$ 成立（A.2）；（13）一致指数矩条件；$ξ_n→ξ$ 几乎处处，$f_n→f$ 几乎处处",
+        "existence": "对每个 $n$，由推论 6 得唯一解",
+        "uniqueness": "not_applicable",
+        "verification": "verified_original",
+        "goals": "stability"
+      },
+      {
+        "id": "bh2008-thm5",
+        "href": "/results/bh2008-thm5/",
+        "title": "比较定理（Theorem 5）",
+        "resultType": "theorem",
+        "paper": "briand-hu-2008",
+        "paperTitle": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "paperTitleZh": "凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2008 定理 5，原文第 9–10 页",
+        "driverY": "lipschitz",
+        "driverZ": "quadratic_growth / convex",
+        "terminal": "unbounded_allowed / exponential_all_orders",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "exponential_all_orders",
+        "assumptions": "（A.2）；$Y,Y′\\in\\mathcal E$",
+        "existence": "给定 $\\mathcal E$ 中的解",
+        "uniqueness": "not_applicable",
+        "verification": "verified_original",
+        "goals": "comparison"
+      }
+    ],
+    "briand-hu-2006": [
+      {
+        "id": "bh2006-prop5",
+        "href": "/results/bh2006-prop5/",
+        "title": "扩展比较定理（Proposition 5）",
+        "resultType": "proposition",
+        "paper": "briand-hu-2006",
+        "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2006 命题 5，原文第 11–12 页",
+        "driverY": "monotone",
+        "driverZ": "lipschitz",
+        "terminal": "not_required / process_condition_S",
+        "terminalBoundedness": "not_required",
+        "terminalIntegrability": "process_condition_S",
+        "assumptions": "$f$ 关于 $y$ 单调；$f$ 关于 $z$ 满足利普希茨（Lipschitz）条件；$ξ≤ξ′$ 且 $f≤f′$；$(Y-Y′)^+\\in\\mathcal S$",
+        "existence": "给定两个解",
+        "uniqueness": "not_applicable",
+        "verification": "verified_original",
+        "goals": "comparison"
+      },
+      {
+        "id": "bh2006-thm2",
+        "href": "/results/bh2006-thm2/",
+        "title": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+        "resultType": "theorem",
+        "paper": "briand-hu-2006",
+        "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2006 定理 2，原文第 6–7 页",
+        "driverY": "lipschitz",
+        "driverZ": "quadratic_growth",
+        "terminal": "unbounded_allowed / single_exponential_moment",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "single_exponential_moment",
+        "assumptions": "（H1）；（H2）；（H3，用于 $Z\\in M^2$）",
+        "existence": "存在 $(Y,Z)$ 满足 (5)",
+        "uniqueness": "not_claimed",
+        "verification": "verified_original",
+        "goals": "existence, a_priori_bound"
+      },
+      {
+        "id": "bh2006-thm7",
+        "href": "/results/bh2006-thm7/",
+        "title": "y 超线性增长时的存在性（Theorem 7）",
+        "resultType": "theorem",
+        "paper": "briand-hu-2006",
+        "paperTitle": "BSDE with quadratic growth and unbounded terminal value",
+        "paperTitleZh": "具有二次增长与无界终端值的倒向随机微分方程（BSDE）",
+        "location": "Briand–Hu 2006 定理 7，原文第 13–14 页",
+        "driverY": "superlinear / convex_h_envelope",
+        "driverZ": "quadratic_growth",
+        "terminal": "unbounded_allowed / phi_0_moment",
+        "terminalBoundedness": "unbounded_allowed",
+        "terminalIntegrability": "phi_0_moment",
+        "assumptions": "（H1′）；（H2′）；$h$ 非减、凸、$C^1$，且 $\\int_0^\\infty du/h(u)=+\\infty$",
+        "existence": "存在 $(Y,Z)$ 满足双边 $\\varphi_t$ 估计",
+        "uniqueness": "not_claimed",
+        "verification": "verified_original",
+        "goals": "existence, a_priori_bound"
+      }
+    ],
+    "hu-imkeller-muller-2005": [
+      {
+        "id": "him2005-lemma11",
+        "href": "/results/him2005-lemma11/",
+        "title": "可测选择与投影的预测性（Lemma 11）",
+        "resultType": "lemma",
+        "paper": "hu-imkeller-muller-2005",
+        "paperTitle": "Utility maximization in incomplete markets",
+        "paperTitleZh": "不完全市场中的效用最大化",
+        "location": "Hu–Imkeller–Müller 2005 引理 11，原文第 12–14 页",
+        "driverY": "not_applicable",
+        "driverZ": "not_applicable",
+        "terminal": "not_applicable / not_applicable",
+        "terminalBoundedness": "not_applicable",
+        "terminalIntegrability": "not_applicable",
+        "assumptions": "$C$ 为闭集；$a$、$σ$ 可预测",
+        "existence": "存在可预测选择 $a^*_t\\in\\Pi_{C_t}(a_t)$",
+        "uniqueness": "not_applicable",
+        "verification": "verified_original",
+        "goals": "measurable_selection"
+      },
+      {
+        "id": "him2005-lemma12",
+        "href": "/results/him2005-lemma12/",
+        "title": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+        "resultType": "lemma",
+        "paper": "hu-imkeller-muller-2005",
+        "paperTitle": "Utility maximization in incomplete markets",
+        "paperTitleZh": "不完全市场中的效用最大化",
+        "location": "Hu–Imkeller–Müller 2005 引理 12，原文第 14–15 页",
+        "driverY": "none",
+        "driverZ": "quadratic_growth",
+        "terminal": "bounded / bounded_F",
+        "terminalBoundedness": "bounded",
+        "terminalIntegrability": "bounded_F",
+        "assumptions": "$(Y,Z)\\in\\mathcal H^\\infty\\times\\mathcal H^2$ 解 (7)；$p^*$ 来自引理 11",
+        "existence": "$\\int Z\\,dW$ 与 $\\int p^*\\,dW$ 均为有界均值振荡（BMO）鞅",
+        "uniqueness": "not_applicable",
+        "verification": "verified_original",
+        "goals": "bmo"
+      },
+      {
+        "id": "him2005-thm7",
+        "href": "/results/him2005-thm7/",
+        "title": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+        "resultType": "theorem",
+        "paper": "hu-imkeller-muller-2005",
+        "paperTitle": "Utility maximization in incomplete markets",
+        "paperTitleZh": "不完全市场中的效用最大化",
+        "location": "Hu–Imkeller–Müller 2005 定理 7，原文第 8–9 页",
+        "driverY": "none",
+        "driverZ": "quadratic_growth / nonconvex_distance_square",
+        "terminal": "bounded / bounded_F",
+        "terminalBoundedness": "bounded",
+        "terminalIntegrability": "bounded_F",
+        "assumptions": "约束集 $C_t$ 闭（不必凸）；$σ$ 一致椭圆；$θ$ 有界；$F\\in L^\\infty$",
+        "existence": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$",
+        "uniqueness": "$Y\\in\\mathcal H^\\infty$，$Z\\in\\mathcal H^2$",
+        "verification": "verified_original",
+        "goals": "existence, uniqueness, application"
+      }
+    ]
+  },
+  "searchIndex": [
+    {
+      "id": "briand-hu-2008",
+      "kind": "paper",
+      "kindLabel": "论文",
+      "title": "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+      "summary": "研究的问题 ：当生成元关于 至多二次增长、终端值 可能无界时，二次 BSDE 什么时候有解、解是否唯一、能否比较？ 主要结果 ： 在单调性假设 (A.1) 下，只要 具有 某阶 指数矩，就能得到解（Proposition 3 / Corollary 4）；若具有任意阶指数矩，则 、 （每个 ）。 在凸性假设 (A.2) 下，得到比较定理（Theorem 5）；结合 Corollary 4 得到 存在唯一性 （Corollary 6）。 ...",
+      "href": "/papers/briand-hu-2008/",
+      "tags": [
+        "二次 BSDE",
+        "凸生成元",
+        "无界终端",
+        "比较定理",
+        "唯一性",
+        "Philippe Briand",
+        "Ying Hu",
+        "Probability Theory and Related Fields 141 (2008), 543–567",
+        "10.1007/s00440-007-0093-y",
+        "math/0703423"
+      ],
+      "text": "quadratic bsdes with convex generators and unbounded terminal conditions 研究的问题 ：当生成元关于 至多二次增长、终端值 可能无界时，二次 bsde 什么时候有解、解是否唯一、能否比较？ 主要结果 ： 在单调性假设 a.1 下，只要 具有 某阶 指数矩，就能得到解（proposition 3 / corollary 4）；若具有任意阶指数矩，则 、 （每个 ）。 在凸性假设 a.2 下，得到比较定理（theorem 5）；结合 corollary 4 得到 存在唯一性 （corollary 6）。 ... 快速导读 - 研究的问题 ：当生成元关于 z 至多二次增长、终端值 可能无界时，二次 bsde 什么时候有解、解是否唯一、能否比较？ - 主要结果 ： - 在单调性假设 a.1 下，只要 + 1 具有 某阶 指数矩，就能得到解（proposition 3 / corollary 4）；若具有任意阶指数矩，则 y e 、 z m^p （每个 p 1 ）。 - 在凸性假设 a.2 下，得到比较定理（theorem 5）；结合 corollary 4 得到 存在唯一性 （corollary 6）。 - 在 a.2 下还有稳定性（proposition 7）。 - 关键假设 ： z f t,y,z 凸； f 关于 y 为 -lipschitz； f t,y,z t + y + 2 z ^2 ； 1 有任意阶指数矩；终端 有任意阶指数矩。 - 读完应能解释的一件事 ：为什么势必要比较 y- y' （ 0< <1 ），以及 1 时系数 1/ 1- 的发散靠什么控制。 前序工作与引用角色 前作 在本文中的角色 这里实际用到什么 最短补读入口 --- --- --- --- briand–hu 2006 ../briand-hu-2006/ 引言背景 / 直接前作 h1 , h2 下二次 bsde 有解但未证唯一；线性 y 增长 + 终端 e^ e^ t 可积 读 bh2006 theorem 2 ../../results/bh2006-thm2/ 的陈述与 h1 , h2 ，再看指数变换 p=e^ y kobylanski 2000 ../../references/kobylanski-2000/ 证明依赖 有界终端时二次 bsde 的有界解存在与比较，用于截断问题 只需知道其适用范围；具体定理号待回查原文 him 2005 ../hu-imkeller-muller-2005/ 引言背景 / 应用来源 约束效用最大化的 bsde 生成元含 dist ^2 z+ / ,c t ；约束集闭但不必凸 读 him theorem 7 ../../results/him2005-thm7/ 与式 7 ，注意其生成元不满足本文凸性 pardoux–peng 1990 ../../references/pardoux-peng-1990/ 引言背景 / 对照基线 lipschitz 生成元 + l^2 终端的经典存在唯一性；本文超出其范围 知道结论适用条件即可 主结果比较 结果 对生成元的假设 对终端/ 的假设 结论 解类 --- --- --- --- --- bh2006 theorem 2 h1 ：连续， f + y + 2 z ^2 ，对 y 无单调要求 h2 ： e e^ e^ t < ； h3 更强 至少一个解 ，无唯一性 有双边先验估计；若 h3 则 z m^2 bh2008 proposition 3 / corollary 4 a.1 ：对 y 单调（ y f y -f 0 y ^2 ）， f + y + 2 z ^2 ，不要求 y lipschitz + 1 有指数矩，阶 e^ t 存在性 y 满足先验估计；若任意阶指数矩则 y e 、 z m^p bh2008 theorem 5 a.2 ： z f 凸，对 y lipschitz（ ），增长 f + y + 2 z ^2 两个解 y,y' e （各阶指数矩） 比较 ： ' 、 f f' y y' 解须在 e 中 bh2008 corollary 6 a.2 与 1 有 任意阶 指数矩 存在且 唯一 y e ， z m^p p 1 怎样比较、放宽了什么 ：相对 bh2006，bh2008 在 a.1 中保留了 y 方向单调性，却允许 y 任意增长（例如超线性），代价是增加 z 凸性才得到比较/唯一。不能简单把 a.1 与 h1 比大小：一个放宽 y 增长，另一个不要求 y 单调。 原文节录 theorem 5 comparison theorem . let y, z be a solution to 1 and y', z' be a solution to the bsde associated to the terminal condition ' and to the generator f' such that both y and y' belongs to e , namely, 0 , e e^ y^ +e^ y' ^ <+ . we assume that, p -a.s., ' , t,y,z 0,t r r^d , f t,y,z f' t,y,z . if f verifies a.2 , then p -a.s., for each t 0,t , y t y' t . if moreover, y 0=y' 0 , then p '- =0, 0^t f'-f t,y' t,z' t ,dt=0 0 . — briand–hu 2008 , pdf p. 9 corollary 6. let the assumption a.2 hold and let us assume moreover that the random variables and 1 have exponential moments of all order. then the bsde 1 has a unique solution y,z and the solution is such that y belongs to e and z belongs to m^p for all p 1 . — briand–hu 2008 , pdf p. 11 教学讲义：把证明压缩成一条链 1. 先看困难在哪里。 经典 pardoux–peng 需要生成元关于 y,z lipschitz；这里 f + y + 2 z ^2 关于 z 是二次的，指数变换可以把二次项变成对数的非线性项，从而在特殊的指数可积性下把问题拉回有界/可截断问题。bh2006 正是沿这条路给出了存在性，但没有比较定理，因此无法唯一性。 2. 存在性（prop 3 / cor 4）用截断 + kobylanski。 先把 截断为 n ，把生成元在停止时刻处截断，得到有界终端问题；对每个 n 调用 kobylanski 的有界解结果，再用单调性得到收敛。这里的关键控制是 的可积性和 的指数矩（阶至少 e^ t ）。 3. 比较定理（thm 5）用缩放差 u=y- y' 和凸性。 直接对 y-y' 做 itô 公式时，二次项 z-z' ^2 的系数没有小参数；改看 u=y- y' 后，由 z f t,y,z 的凸性，可以把 z 写成 z= z'+ 1- z- z' 1- ，把 f t,y', 用 jensen 上界，产生一个可被吸收的二次项，代价是出现因子 1 1- 。 4. 二次项用指数变换消掉。 在 10 式得到 f t 1- t +2 y' t + 2 1- v t ^2+ f t 后，令 c 足够大（ c 取 倍的依赖），对 p t=e^ c e^ a t u t 做 itô 公式；二次项被漂移中的 - c e^ a t 2 v t ^2 消去，于是 p 是有下界的超鞅。取条件期望并令 1 ， 1- 项消失，得到 y t y' t 。若还 y 0=y' 0 ，由 12 的正性得到严格等式情形。 5. 为什么要 e （任意阶指数矩）？ 上面的 1/ 1- 和 e^ a t / 1- 会随 1 发散；要对每个固定 都能做局部化并在最后取 1 的极限，需要 y,y' 的任意阶指数矩来压制这些常数。corollary 6 结合 corollary 4 给出 y e ，从而比较可迭代，得到唯一性。 6. 稳定性（prop 7）是附加奖励。 假设 f n f 、 n 且所有指数矩在任意阶一致有界，则 y^n y 在强指数范数下收敛， z^n z 在 m^p 中收敛；证明仍以 thm 5 的超鞅估计为核心，先证 y^n y ，再对 y^n-y 的指数变换做 itô 估计得到 z 的收敛。 读法建议 ：第一遍只抓 a.1 、 a.2 、cor 4、thm 5、cor 6 五个框；第二遍推 thm 5 的 10 与指数变换；prop 7 和 cor 4 中 z m^p 的证明留到需要稳定化或数值收敛时再读。 关键推导：为什么是 y- y' 、凸性给出什么、 1 为什么合法 设 y,z 、 y',z' 分别解 ,f 、 ',f' ，满足 ' 、 f f' ，且 f 满足 a.2 。固定 0,1 ，令 取可料过程 a 使 由 f 关于 y 的 -lipschitz 性， a t ，且 itô 公式给出 把 f t,y t,z t - f' t,y' t,z' t 拆成三项，并利用 f t,y, 的凸性： 代入增长假设 a.2 iii 并合并 9 ，得到 剩下的二次项 2 1- v t ^2 用指数变换吸收：取 c 2 / 1- （原文用 c 记号）并令 则 若 c 足够大且 a s 有界，则被积项的上界只剩可积项， p 成为有下界的局部超鞅；局部化后取条件期望，得 其中 = - ' 0 、 f 0 。两边取 1- / 倍的对数并令 1 ：左边趋于 y t-y' t ，右边的 1- + f 由于 , f 0 且 1- 放大，不会把正项留下；而 y,y' e 保证对 一致可积、可取极限。因此 y t y' t 。 y 0=y' 0 的情形在 12 中保留非零概率的等式项，给出 p =0, 0^t f=0 0 。 一句话记忆 ：凸性把 z t 拆成 z' t+ 1- w ， w 的二次项系数被 1/ 1- 放大；指数变换把二次项移进漂移并用 c 吸收；任意阶指数矩负责 1 的极限。 条件改变后会发生什么 改变 后果 机制/证据 --- --- --- 去掉 z f t,y,z 的凸性 theorem 5 的证明失效；本文不宣称比较/唯一性 8 的 jensen 上界直接依赖凸性；him 型生成元含 dist ^2 z+ / ,c t ，当约束集非凸时甚至不是凸函数。注意 him 仍能在其特殊结构下用 bmo+girsanov 得到唯一性，所以「不适用 cor 6」不等于「无解或无唯一性」。 把 a.2 ii 的 y 方向 lipschitz 改成仅单调 本文证明失效，可能失去比较 9 的 a t 有界性依赖 lipschitz；a.1 只给单调性时， a t 未必 ，指数变换前的漂移无法控制。 把 a.2 iv 的任意阶指数矩降为仅某一阶 e^ t 存在性仍可由 cor 4 得到，但本文未证比较/唯一 证明中 1 需要一致可积来交换极限；有限阶只够得到 y 的某一指数矩和 z m^2 。这是一个自然的开放问题：有限阶是否足够？本文没有回答。 终端 从无界改为有界 可由 kobylanski 直接得到有界解；指数矩条件自动满足 对应 prop 3 证明中不发生截断；比较仍可用 thm 5。 生成元不含二次项（ z lipschitz） 退化为经典 pardoux–peng 情形 lipschitz 增长下存在唯一且比较成立，无需凸性。 两解不在 e"
+    },
+    {
+      "id": "briand-hu-2006",
+      "kind": "paper",
+      "kindLabel": "论文",
+      "title": "BSDE with quadratic growth and unbounded terminal value",
+      "summary": "研究的问题 ：生成元关于 二次增长、关于 线性增长，终端 无界但只有指数矩时，BSDE 是否仍有解？ 主要结果 ： 在 (H1)+(H2) 下， 至少存在一个解 ，并给出由 表达的双边先验估计（Theorem 2）；没有唯一性结论。 若加强到 (H3)（某一阶 的指数矩），则 。 在额外有界性/单调性条件下给出扩展比较定理（Proposition 5），并推广到 方向超线性增长 (H1')+(H2')（Theorem 7）。 关键假设 ...",
+      "href": "/papers/briand-hu-2006/",
+      "tags": [
+        "二次 BSDE",
+        "无界终端",
+        "指数矩",
+        "比较定理",
+        "Philippe Briand",
+        "Ying Hu",
+        "Probability Theory and Related Fields 136 (2006), 604–618",
+        "10.1007/s00440-006-0497-0",
+        "math/0504002"
+      ],
+      "text": "bsde with quadratic growth and unbounded terminal value 研究的问题 ：生成元关于 二次增长、关于 线性增长，终端 无界但只有指数矩时，bsde 是否仍有解？ 主要结果 ： 在 h1 + h2 下， 至少存在一个解 ，并给出由 表达的双边先验估计（theorem 2）；没有唯一性结论。 若加强到 h3 （某一阶 的指数矩），则 。 在额外有界性/单调性条件下给出扩展比较定理（proposition 5），并推广到 方向超线性增长 h1' + h2' （theorem 7）。 关键假设 ... 快速导读 - 研究的问题 ：生成元关于 z 二次增长、关于 y 线性增长，终端 无界但只有指数矩时，bsde 是否仍有解？ - 主要结果 ： - 在 h1 + h2 下， 至少存在一个解 ，并给出由 t 表达的双边先验估计（theorem 2）；没有唯一性结论。 - 若加强到 h3 （某一阶 e^ t 的指数矩），则 z m^2 。 - 在额外有界性/单调性条件下给出扩展比较定理（proposition 5），并推广到 y 方向超线性增长 h1' + h2' （theorem 7）。 - 关键假设 ： f t,y,z + y + 2 z ^2 ； e e^ e^ t < 。 - 读完应能解释的一件事 ：为什么要先对 截断、把问题局部化到停时 k ，并在每个局部问题里用 t 的先验估计（独立于截断 n ）取极限。 前序工作与引用角色 前作 在本文中的角色 这里实际用到什么 最短补读入口 --- --- --- --- kobylanski 2000 ../../references/kobylanski-2000/ 证明依赖 有界终端、二次增长 bsde 的存在与比较；本文的 lemma 3 还转述了单调极限版本 只需知道有界终端时的存在/比较，具体定理号见原文 kob00 him 2005 ../hu-imkeller-muller-2005/ 对照/后续应用 同为二次 bsde，但 him 的生成元来自约束效用最大化，闭集距离平方不必凸，且用 bmo+girsanov 证唯一性 读 him theorem 7 ../../results/him2005-thm7/ ，对比生成元结构与假设 briand–hu 2008 ../briand-hu-2008/ 后续加强 在单调性 a.1 下允许 y 方向非线性增长，并在凸性 a.2 下补上比较与唯一性 读 bh2008 corollary 6 ../../results/bh2008-cor6/ 与本页 theorem 2 对比 主结果比较 结果 假设 结论 解类/备注 --- --- --- --- bh2006 theorem 2 h1 连续 + 线性 y 增长 + 二次 z 增长； h2 e e^ e^ t < 至少一个解 ，满足 - 1 e t - f t y t 1 e t f t 解的存在性不要求 y 单调或 z 凸；若再有 h3 ， z m^2 bh2006 proposition 5 f 关于 y 单调（常数 ）、关于 z lipschitz（常数 ）； y-y' ^+ s 若 ' 、 f f' ，则 y y' 扩展比较 ：不需要 y-y' 有界，只要正部属于 s bh2006 theorem 7 h1' f h y + 2 z ^2 ， h 非减凸、 ^ du/h u = 、 e^ - y h y < ； h2' 0 可积 至少一个解，满足双边 t 估计 允许 y 方向超线性增长，例如 h y = y+e y+e 原文节录 h1 there exist 0 , 0 and 0 such that p -a.s. t 0,t , y,z f t,y,z is continuous, t,y,z 0,t r r^d , f t,y,z + y + 2 z ^2 . h2 e e^ e^ t <+ . h3 e^ t , e e^ <+ . — briand–hu 2006 , pdf p. 4 theorem 2. let the assumptions h1 and h2 hold. then the bsde 1 has at least a solution y,z such that: if moreover, h3 holds, then z belongs to m^2 . — briand–hu 2006 , pdf p. 6 proposition 5. let y,z be a solution to bsde ,f and y',z' be a solution to bsde ',f' . we assume that ' and that f satisfies, for some constants and , p –a.s. y-y' f t,y,z -f t,y',z y-y' ^2 ; f t,y,z -f t,y,z' z-z' ; if y-y' ^+ belongs to s , then p –a.s. y t y' t . — briand–hu 2006 , pdf p. 11 theorem 7. let assumptions h1' and h2' hold. then the bsde 1 has at least a solution y,z such that: - 1 e t f t y t 1 e t f t . — briand–hu 2006 , pdf p. 14。 核对提示 ：arxiv 原文下界印作 t ，与全篇的对称性及 theorem 2 不一致，按应读作 t - 理解，待与期刊版核对。 教学讲义：存在性怎么被拆成可处理的几步 1. 问题形状 ：生成元在 z 方向二次增长，不能直接套 pardoux–peng；终端只需指数可积而不是有界。作者的办法不是一次性求解，而是「先粗后细」： - 第 1 层（有界终端） ：对 n 使用 kobylanski 的有界解定理，得到 y^n,z^n 。 - 第 2 层（先验界独立于 n ） ：通过指数变换 p=e^ y 和合适的凸函数 h ，证明 y^n 被 1 e t f t 上下夹住；这个界不依赖 n 。再用停止时间 k 把问题局部化到有界区间，使局部问题可解且一致有界。 - 第 3 层（单调极限） ： y^n 关于 n 单调；利用 lemma 3（kobylanski 的单调极限版本）得到局部极限，再令 k 拼回解 y,z 。 2. 为什么用指数变换 ： f + y + 2 z ^2 中的二次项在 p=e^ y , q= e^ y z 下变成 - q ^2 2p ，恰好能被增长上界中的 + 2 z ^2 抵消，于是 f s,p,q h p 与 q 无关。这一步就是全文最关键的技术骨架。 3. 为什么要先验界 ：有界终端时解的存在性来自 kobylanski，但常数依赖 n ，对 n 不收敛；先验界提供一个与 n 无关的箱子 -k,k ，局部化后才能紧。 4. 为什么没有唯一性 ：证明只建立了存在与双边估计；没有凸性/单调性来得到比较定理，所以 theorem 2 刻意只写「at least a solution」。唯一性要到 bh2008 corollary 6 ../../results/bh2008-cor6/ 才补上。 5. proposition 5 的用途 ：在证明 y^n u 这类上界时，需要比较两个解； y-y' ^+ s 比有界性弱，正好适用于截断后的解。证明用 tanaka 公式 + girsanov 换测度（密度由 s 决定，指数有任意阶矩，故换测度合法）。 6. theorem 7 的意义 ：允许 y 方向超线性增长 h y ，只要 h 非减凸、积分条件保证 ode 不爆、且 y e^ - y h y < ；代价是终端条件改为 0 可积。bh2008 的 a.1 也允许 y 方向非线性但不要求 h 的具体凸性，改以单调性控制。 关键推导：从二次增长到 t 的显式公式 由 p t=e^ y t 、 q t= e^ y t z t ，itô 公式给出 这里 p=e^ y 0 。把 h1 代入：令 y= p ，则 所以 h 在 0, 上凸（ p p 的二阶导为 1/p 0 ）。解常微分方程 对 z 0 可得显式解 =0 时为 e^ t-t e^ z 。由 t 的凸性/单调性，令 t= e t f t ，可直接验证 满足对应的线性 bsde；与 p 比较时，差值中出现 第一项由 jensen 不等式非负，第二项由 f h 非负。对局部有界版本应用比较定理即得 p t t ，从而 y t 1 e t f t ；对 -y 重复得到下界。 一句话记忆 ：指数变换把二次 z 项变成 q ^2/ 2p ，与增长项抵消，剩下只依赖 p 的凸 h ； 的 ode 给出与 n 无关的显式上界，再靠局部化和单调极限收回无界终端。 条件改变后会发生什么 改变 后果 机制/证据 --- --- --- 去掉 y 方向线性增长，允许超线性 h y 存在性仍成立，但需改用 h1' 与 h2' （ 0 可积） theorem 7；关键是构造新的凸函数 h 与 ode 解 t ，并要求 y e^ - y h y < 。 终端只有 l^p 而没有指数矩 theorem 2 的 t 可能无穷，本方法失效；第 6 节只对更特殊的数据（需额外单调/lipschitz 结构）另行处理 theorem 2 明确要求 h2 ；hs 或 l^1 数据需新方法。 终端有界 有界终端情形可直接由 kobylanski 得到有界解； h2 自动满足 theorem 2 证明中对 n 使用 kobylanski；有界时无需先验界/截断回收。 加上 h3 解仍存在，并额外得到 z m^2 theorem 2 后半句；证明利用 e^ y s p 、停时 n 和 u x = 1 ^2 e^ x -1- x 。 去掉 f 关于 z 的二次项（退化为 lipschitz） 回到经典 pardoux–peng 框架，存在唯一且比较成立 不需要指数变换与局部化。 想得到唯一性 本文不提供；需增加 z 凸性等结构 见 bh2008 corollary 6；本文与 him 对照：him 的特殊结构允许 bmo+girsanov 路线。 自测（先想再展开） <details class=\"self-test\" data-scroll <summary 1. 为什么指数变换能把二次项消掉？</summary <div class=\"self-test-body\" p=e^ y 0 , q= p z 。增长假设中的 2 z ^2 在变量替换后恰为 q ^2 2 p^2 ? 精确地： p 2 q p ^2= q ^2 2p ，正好与 f 中的 - q ^2 2p 抵消。因此只剩 p+ p p=h p ，与 q 无关。 </div </details <details class=\"self-test\" data-scroll <summary 2. 为什么先验估计必须独立于截断阶数？</summary <div class=\"self-test-body\" 有界问题 y^n,z^n 的存在性由 kobylanski 给出，但其界通常随 n 发散。若不能给出与 n 无关的箱 -k,k ，就不能在 n 时做紧性/单调极限，也无法在局部停时 k 后得到一致有界的解序列。 t 的显式公式正是提供这个独立界。 </div </details <details class=\"self-test\" data-scroll <summary 3. theorem 2 为什么不声称唯一性？bh2008 补上唯一性时加了什么？</summary <div class=\"self-"
+    },
+    {
+      "id": "hu-imkeller-muller-2005",
+      "kind": "paper",
+      "kindLabel": "论文",
+      "title": "Utility maximization in incomplete markets",
+      "summary": "研究的问题 ：不完全市场里，投资者交易策略被一个 闭但不一定凸 的集合约束时，指数效用最大化的值函数如何表示？最优策略存在吗？是否唯一？ 主要结果 ： 把值函数写成 ，其中 解一个二次增长 BSDE（Theorem 7）。 生成元为 。 最优策略由投影给出： ；若约束集不凸，最优策略可不唯一，但值函数仍由唯一的 给出。 技术支撑：Lemma 11（闭集投影的可测选择）与 Lemma 12（ 与 的随机积分是 BMO 鞅）。 关键假设 ：...",
+      "href": "/papers/hu-imkeller-muller-2005/",
+      "tags": [
+        "效用最大化",
+        "不完全市场",
+        "约束交易",
+        "二次 BSDE",
+        "非凸约束",
+        "BMO 鞅",
+        "Ying Hu",
+        "Peter Imkeller",
+        "Matthias Müller",
+        "The Annals of Applied Probability 15(3) (2005), 1691–1712",
+        "10.1214/105051605000000188",
+        "math/0508448"
+      ],
+      "text": "utility maximization in incomplete markets 研究的问题 ：不完全市场里，投资者交易策略被一个 闭但不一定凸 的集合约束时，指数效用最大化的值函数如何表示？最优策略存在吗？是否唯一？ 主要结果 ： 把值函数写成 ，其中 解一个二次增长 bsde（theorem 7）。 生成元为 。 最优策略由投影给出： ；若约束集不凸，最优策略可不唯一，但值函数仍由唯一的 给出。 技术支撑：lemma 11（闭集投影的可测选择）与 lemma 12（ 与 的随机积分是 bmo 鞅）。 关键假设 ：... 快速导读 - 研究的问题 ：不完全市场里，投资者交易策略被一个 闭但不一定凸 的集合约束时，指数效用最大化的值函数如何表示？最优策略存在吗？是否唯一？ - 主要结果 ： - 把值函数写成 v x =- - x-y 0 ，其中 y,z h^ r h^2 r^m 解一个二次增长 bsde（theorem 7）。 - 生成元为 f t,z =- 2 dist ^2 z+ 1 t,c t +z t+ 1 2 t ^2 。 - 最优策略由投影给出： p t^ c t z t+ 1 t ；若约束集不凸，最优策略可不唯一，但值函数仍由唯一的 y,z 给出。 - 技术支撑：lemma 11（闭集投影的可测选择）与 lemma 12（ z 与 p^ 的随机积分是 bmo 鞅）。 - 关键假设 ： 满秩且一致椭圆； = ^ tr ^ tr ^ -1 b 一致有界； c r^d 闭； 0 ；终端负债 f 有界。 - 读完应能解释的一件事 ：为什么「闭」保证距离可达、而「不凸」只影响投影唯一性，不妨碍用 bmo+girsanov 证明 bsde 的唯一性。 模型与记号 - w 是 r^m 值布朗运动； d 只股票，价格 ds t= diag s t b t ,dt+ t ,dw t ，其中 b 为 r^d 值、 为 d m 满秩且一致椭圆。 - 市场风险溢价 t= t^ tr t t^ tr ^ -1 b t ，一致有界； 0^t t ^2dt< 。 - 交易策略 p= p t 是 r^d 值可料过程，满足 0^t p t ^2dt< 等可允许条件；约束为 p t c t := c t ，其中 c r^d 闭（不必凸）。 - 财富方程（按原文记号）： dx t^p=p t dw t+ t ,dt （自融资，初值 x ）；终端目标为最大化 e - - x t^p-f ， f 有界 f t -可测。 - 投影算子： c a 表示闭集 c 中离 a 最近的点集； c 闭保证非空，凸时才唯一。 主结果比较 结果 假设/对象 结论 备注 --- --- --- --- theorem 7 一致椭圆、 有界、 c 闭、 f 有界 v x =- - x-y 0 ， y,z 是 bsde 7 的唯一解，且存在最优策略 p^ 满足 p t^ c t z t+ 1 t 约束集不必凸；不凸时 p^ 可能不唯一 remark 10 额外假设 c 是凸锥 与 sekine 2002 、el karoui–rouge 2000 的值函数和策略一致 说明本文结果在凸锥情形与已有文献兼容 lemma 11 a t 可料、 t 可料、 c 闭 a dist a t, c t 可料； b 存在可料过程 a t^ c t a t 直接构造性证明，补上可测选择的技术缺口 lemma 12 y,z h^ h^2 解 7 ， p^ 如引理 11 0^ z s ,dw s 与 0^ p s^ ,dw s 是 p -bmo 鞅 唯一性证明中用 bmo 做 girsanov 换测度 原文节录 theorem 7. the value function of the optimization problem 5 is given by v x =- - x-y 0 , where y 0 is defined by the unique solution y,z h^ r h^2 r^m of the bsde with f ,z =- 2 dist ^2 z+ 1 ,c +z + 1 2 ^2 . there exists an optimal trading strategy p^ a , with — hu–imkeller–müller 2005 , pdf p. 8–9 lemma 11 measurable selection . let a t t 0,t , t t 0,t be r^ 1 m -valued resp. r^ d m -valued predictable stochastic processes, c r^d a closed set and c t= c t , t 0,t . a the process d= dist a t, c t t 0,t is predictable. b there exists a predictable process a^ with a t^ c t a t for all t 0,t . — hu–imkeller–müller 2005 , pdf p. 12–13 lemma 12. let y,z h^ r h^2 r^m be a solution of the bsde 7 , and let p^ be given by lemma 11 for a=z+ 1 . then the processes 0^ z s ,dw s , 0^ p s^ ,dw s are p -bmo martingales. — hu–imkeller–müller 2005 , pdf p. 13–14 教学讲义：从效用最大化到距离平方生成元 1. 问题重写 ：最大化 e - - x t^p-f ，等价于最小化 e - x t^p-f ；值函数写成 v x =- - x-y 0 ：如果能找到 y 0 使 - x t^p-y t 对所有策略 p 都是上鞅、且对某个 p^ 是鞅，那么终端比较立即给出 p^ 最优且 v x =r 0^ p^ 。 2. 为什么生成元长这样 ：令 r t^p=- - x t^p-y t ，把它拆成指数鞅 m t^p 与一个衰减因子 a t^p 。直接计算得 a t^p=- 0^t v s,p s,z s ,ds ，其中 要让 a^p 对所有 p 非增，就要 v t,p,z t 0 对所有 p 成立；要让 p^ 对应常数，就要 v t,p t^ ,z t =0 。配方： 于是取 得到 等号恰好在 p c t z+ 1 t 时成立。这就是 f 与最优策略公式的来源。 3. 存在性 ：由 有界和 dist ^2 z+ / ,c t 2 z ^2+2 1 t +k 1 ^2 ，生成元满足 f t,z c 0+c 1 z ^2 ，调用 kobylanski 11 theorem 2.3 得 y,z h^ h^2 。 4. 唯一性（不依赖凸性的关键） ：设两解 y^1,z^1 、 y^2,z^2 。距离函数 lipschitz 给出 令 t= f t,z t^1 -f t,z t^2 z t^1-z t^2 （分母为 0 时取 0），则 t c 1+ z t^1 + z t^2 。由 lemma 12， z^i dw 是 bmo 鞅；bmo 空间对这类随机乘子封闭，故 ,dw 也是 bmo 鞅。于是 girsanov 密度 e - 0^t ,dw 一致可积、换测度 q 合法；在 q 下 y^1-y^2 是终端为 0 的鞅，故 y^1=y^2 ，进而 z^1=z^2 。 5. 技术引理为什么不可省 ：lemma 11 保证投影 p^ 可选、可料，从而 p^ 是合法交易策略；lemma 12 给出 z 与 p^ 的 bmo 性，用来证明 p^ 可允许、 r^ p^ 一致可积以及上面的 girsanov 换测度。没有它们，唯一性证明中「换测度后鞅性」不成立。 6. 约束集假设的分工 ：「闭」用于保证投影非空（距离可达）和 lemma 11 可测选择；「不凸」只意味着投影可能不唯一，最优策略不唯一，但值函数仍由唯一的 bsde 解决定。remark 10 说明若 c 恰是凸锥，则与 sekine、el karoui–rouge 的已有结果一致。 一句话记忆 ：把「指数效用上鞅」写成平方距离条件，得到生成元 f 与投影策略；存在性借 kobylanski，唯一性靠 z,p^ 的 bmo 性 + girsanov，不需要约束集凸。 条件改变后会发生什么 改变 后果 机制/证据 --- --- --- 把 c 从闭集改为任意集合 投影可能不存在， dist 仍可定义但最优策略无法取到；lemma 11 b 的核心「存在 a t^ c t 」需要闭性 原文 p. 8 明确提到闭性正是为了距离最小值由集合中某个元素实现；lemma 11 的紧逼近论证依赖闭集（截有界球后紧）。 把 c 从非凸改为凸 投影唯一，最优策略唯一；值函数与 bsde 不变 原文在定理前说明凸集时最小化点唯一；remark 10 说明凸锥情形与 sekine / el karoui–rouge 一致。 去掉 一致有界 式 9 的二次增长界失效； f 的 bmo/存在估计可能失败 证明 9 用到 dist ^2 z+ / ,c t 2 z ^2+2 1 t +k 1 ^2 ； 有界控制第二项。 不满秩或一致椭圆性失败 市场风险溢价 可能不可定义或爆炸；部分对冲/不完全市场结构改变 原文假设 满秩且一致椭圆；这保证 = ^ tr ^ tr ^ -1 b 存在且可积。 终端 f 无界（仅指数可积） h^ 空间不适用；需改用无界终端二次 bsde（如 bh2008）或额外先验估计 him 的 bsde 解在 h^ h^2 ；lemma 12 的 bmo 证明用 y 有界。 效用函数从指数效用改为幂效用 可做类似分析，但生成元改变：幂效用情形为 theorem 14 的 f t,z ，同样含距离平方项 原文第 3 节 theorems 14；策略 ^ 的投影点为 1 1- z+ 。 自测（先想再展开） <details class=\"self-test\" data-scroll <summary 1. 为什么约束集只需闭、不必凸？凸性会影响什么？</summary <div class=\"self-test-body\" 闭性保证任意点 a 到 c 的距离达到（投影集 c a ），并且 lemma 11 可在紧截断后用可测选择得到可料的最优投影过程 p^ 。凸性保证投影点唯一，于是最优交易策略唯一；即使不凸，值函数仍由唯一的 y,z 给出，只是 p^ 可能不唯一。 </div </details <details class=\"self-test\" data-scroll <summary 2. 唯一性证明中 bmo 性与 girsanov 各起什么作用？</summary <div class=\"self-test-body\" f t,z 1 -f t,z 2 c 1+ z 1 + z 2 z 1-z 2 把生成元差写成 t z t^1-z t^2 。lemma 12 保证 z^i dw 是 bmo 鞅，乘子 有界于 c 1+ z^1 + z^2 ，所以 ,dw 也是 bmo 鞅，其随机指数一致可积。girsanov 换测度后 y^1-y^2 的漂移被消掉，成为终端为 0 的鞅，只能恒等于 0。整套证明没有使用 c t 的凸性。 </div </details <details class=\"self-test\" data-scroll <summary 3. 为什么生成元里的距离平方恰好配出最优策略的投影？</summary <div class=\"self-test-body\" 把 1 v t,p,z 配方为 2 p- z+ /"
+    },
+    {
+      "id": "bh2006-prop5",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "扩展比较定理（Proposition 5）",
+      "summary": "若 f 关于 y 单调、关于 z Lipschitz，ξ≤ξ′、f≤f′，且 (Y−Y′)^+ 属于 S，则 Y≤Y′ a.s.。",
+      "href": "/results/bh2006-prop5/",
+      "tags": [
+        "二次 BSDE",
+        "无界终端",
+        "指数矩",
+        "比较定理",
+        "Briand–Hu 2006 命题 5，原文第 11–12 页",
+        "BSDE with quadratic growth and unbounded terminal value",
+        "命题"
+      ],
+      "text": "扩展比较定理（proposition 5） 若 f 关于 y 单调、关于 z lipschitz，ξ≤ξ′、f≤f′，且 y−y′ ^+ 属于 s，则 y≤y′ a.s.。 scalar 标量 scalar brownian 布朗噪声 brownian not required 不要求有界 not required process condition s 过程条件 s process condition monotone lipschitz monotone y y 单调 monotone comparison 比较定理 quadratic-bsde unbounded-terminal exponential-moments comparison-theorem 二次 bsde 无界终端 指数矩 比较定理 f 关于 y 单调 f 关于 z 满足利普希茨（lipschitz）条件 ξ≤ξ′ 且 f≤f′ y-y′ ^+ s "
+    },
+    {
+      "id": "bh2006-thm2",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "无界终端二次倒向随机微分方程（BSDE）的存在性（Theorem 2）",
+      "summary": "在 (H1) 与 (H2) 下，BSDE(1) 至少有一个解，并满足由 φ_t 给出的双边先验估计 (5)；若还有 (H3)，则 Z∈M²。",
+      "href": "/results/bh2006-thm2/",
+      "tags": [
+        "二次 BSDE",
+        "无界终端",
+        "指数矩",
+        "比较定理",
+        "Briand–Hu 2006 定理 2，原文第 6–7 页",
+        "BSDE with quadratic growth and unbounded terminal value",
+        "定理",
+        "存在性",
+        "先验估计"
+      ],
+      "text": "无界终端二次倒向随机微分方程（bsde）的存在性（theorem 2） 在 h1 与 h2 下，bsde 1 至少有一个解，并满足由 φ t 给出的双边先验估计 5 ；若还有 h3 ，则 z∈m²。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed single exponential moment 单指数矩 single exponential moment lipschitz quadratic growth lipschitz y y lipschitz existence a priori bound 存在性 先验估计 quadratic-bsde unbounded-terminal exponential-moments comparison-theorem 二次 bsde 无界终端 指数矩 比较定理 （h1） （h2） （h3，用于 z m^2 ）"
+    },
+    {
+      "id": "bh2006-thm7",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "y 超线性增长时的存在性（Theorem 7）",
+      "summary": "在 (H1′) 与 (H2′) 下，BSDE(1) 至少有一个解，且满足由凸化解 φ_t 给出的双边估计。",
+      "href": "/results/bh2006-thm7/",
+      "tags": [
+        "二次 BSDE",
+        "无界终端",
+        "指数矩",
+        "比较定理",
+        "Briand–Hu 2006 定理 7，原文第 13–14 页",
+        "BSDE with quadratic growth and unbounded terminal value",
+        "定理",
+        "存在性",
+        "先验估计"
+      ],
+      "text": "y 超线性增长时的存在性（theorem 7） 在 h1′ 与 h2′ 下，bsde 1 至少有一个解，且满足由凸化解 φ t 给出的双边估计。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed phi 0 moment phi 0 可积 phi 0 moment superlinear convex h envelope quadratic growth superlinear y y 超线性 superlinear existence a priori bound 存在性 先验估计 quadratic-bsde unbounded-terminal exponential-moments comparison-theorem 二次 bsde 无界终端 指数矩 比较定理 （h1′） （h2′） h 非减、凸、 c^1 ，且 0^ du/h u =+ "
+    },
+    {
+      "id": "bh2008-cor4",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "解的可积性：从 M² 到任意阶指数矩（Corollary 4）",
+      "summary": "在 (A.1) 下，若 |ξ|+|α|_1 有阶 λ>γe^{βT} 的指数矩，则解满足 (5) 且 Z∈M²；若具有任意阶指数矩，则 Y∈E 且 Z∈M^p（∀p≥1），并有显式指数矩估计 (6)。",
+      "href": "/results/bh2008-cor4/",
+      "tags": [
+        "二次 BSDE",
+        "凸生成元",
+        "无界终端",
+        "比较定理",
+        "唯一性",
+        "Briand–Hu 2008 推论 4，原文第 7 页",
+        "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "推论",
+        "可积性",
+        "先验估计"
+      ],
+      "text": "解的可积性：从 m² 到任意阶指数矩（corollary 4） 在 a.1 下，若 ξ + α 1 有阶 λ γe^ βt 的指数矩，则解满足 5 且 z∈m²；若具有任意阶指数矩，则 y∈e 且 z∈m^p（∀p≥1），并有显式指数矩估计 6 。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed exponential all orders 任意阶指数矩 arbitrary exponential moments monotone general phi growth quadratic growth monotone y y 单调 monotone integrability a priori bound 可积性 先验估计 quadratic-bsde convex-generator unbounded-terminal comparison-theorem uniqueness 二次 bsde 凸生成元 无界终端 比较定理 唯一性 （a.1） 阶 e^ t 的指数矩，或任意阶指数矩"
+    },
+    {
+      "id": "bh2008-cor6",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "存在唯一性（Corollary 6）",
+      "summary": "在 (A.2) 下，若 $|\\xi|$ 与 $\\int_0^T \\alpha_s\\,ds$（即 $|\\alpha|_1$）具有任意阶指数矩，则 BSDE(1) 有唯一解 $(Y,Z)$，且 $Y\\in\\mathcal E$、$Z\\in M^p$（$\\forall p\\ge1$）。",
+      "href": "/results/bh2008-cor6/",
+      "tags": [
+        "二次 BSDE",
+        "凸生成元",
+        "无界终端",
+        "比较定理",
+        "唯一性",
+        "Briand–Hu 2008 推论 6，原文第 11 页",
+        "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "推论",
+        "存在性"
+      ],
+      "text": "存在唯一性（corollary 6） 在 a.2 下，若 与 0^t s ,ds （即 1 ）具有任意阶指数矩，则 bsde 1 有唯一解 y,z ，且 y e 、 z m^p （ p 1 ）。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed exponential all orders 任意阶指数矩 arbitrary exponential moments lipschitz quadratic growth convex convex z lipschitz y z 凸性 convex convexity y lipschitz existence uniqueness 存在性 唯一性 quadratic-bsde convex-generator unbounded-terminal comparison-theorem uniqueness 二次 bsde 凸生成元 无界终端 比较定理 唯一性 （a.2） 任意阶指数矩"
+    },
+    {
+      "id": "bh2008-prop1",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "解的先验上界（Proposition 1）",
+      "summary": "在 (A.1) 下，若解满足一个可积性条件，则任意时刻 t 的 |Y_t| 被一个由终端 ξ 与 α 的指数条件期望给出的显式上界控制。",
+      "href": "/results/bh2008-prop1/",
+      "tags": [
+        "二次 BSDE",
+        "凸生成元",
+        "无界终端",
+        "比较定理",
+        "唯一性",
+        "Briand–Hu 2008 命题 1，原文第 3–5 页",
+        "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "命题",
+        "先验估计",
+        "可积性"
+      ],
+      "text": "解的先验上界（proposition 1） 在 a.1 下，若解满足一个可积性条件，则任意时刻 t 的 y t 被一个由终端 ξ 与 α 的指数条件期望给出的显式上界控制。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed class d exponential condition d 类指数条件 class d exponential condition monotone general phi growth quadratic growth monotone y y 单调 monotone a priori bound integrability 先验估计 可积性 quadratic-bsde convex-generator unbounded-terminal comparison-theorem uniqueness 二次 bsde 凸生成元 无界终端 比较定理 唯一性 （a.1） （d）类条件"
+    },
+    {
+      "id": "bh2008-prop3",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "有限阶指数矩下的存在性（Proposition 3）",
+      "summary": "在 (A.1) 下，若 |ξ|+|α|_1 具有阶 γe^{βT} 的指数矩，则 BSDE(1) 有解，且解满足与 Proposition 1 相同的上界 (5)。",
+      "href": "/results/bh2008-prop3/",
+      "tags": [
+        "二次 BSDE",
+        "凸生成元",
+        "无界终端",
+        "比较定理",
+        "唯一性",
+        "Briand–Hu 2008 命题 3，原文第 5–6 页",
+        "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "命题",
+        "存在性",
+        "先验估计"
+      ],
+      "text": "有限阶指数矩下的存在性（proposition 3） 在 a.1 下，若 ξ + α 1 具有阶 γe^ βt 的指数矩，则 bsde 1 有解，且解满足与 proposition 1 相同的上界 5 。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed single exponential moment 单指数矩 single exponential moment monotone general phi growth quadratic growth uniform continuity uniform continuity z monotone y z 一致连续 uniformly continuous y 单调 monotone existence a priori bound 存在性 先验估计 quadratic-bsde convex-generator unbounded-terminal comparison-theorem uniqueness 二次 bsde 凸生成元 无界终端 比较定理 唯一性 （a.1） （a.1）（iv）指数矩条件"
+    },
+    {
+      "id": "bh2008-prop7",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "解对生成元与终端的稳定性（Proposition 7）",
+      "summary": "在 (A.2) 与一致指数矩 (13) 下，若 ξ_n→ξ a.s. 且 f_n→f 逐点 m⊗P-a.e.，则对所有 p≥1，sup_t|Y^n_t−Y_t| 与 (∫|Z^n−Z|²ds)^{1/2} 的指数范数趋于 0。",
+      "href": "/results/bh2008-prop7/",
+      "tags": [
+        "二次 BSDE",
+        "凸生成元",
+        "无界终端",
+        "比较定理",
+        "唯一性",
+        "Briand–Hu 2008 命题 7，原文第 11–13 页",
+        "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "命题",
+        "稳定性"
+      ],
+      "text": "解对生成元与终端的稳定性（proposition 7） 在 a.2 与一致指数矩 13 下，若 ξ n→ξ a.s. 且 f n→f 逐点 m⊗p-a.e.，则对所有 p≥1，sup t y^n t−y t 与 ∫ z^n−z ²ds ^ 1/2 的指数范数趋于 0。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed exponential all orders uniform in n 一致任意阶指数矩 uniform exponential moments lipschitz quadratic growth convex convex z lipschitz y z 凸性 convex convexity y lipschitz stability 稳定性 quadratic-bsde convex-generator unbounded-terminal comparison-theorem uniqueness 二次 bsde 凸生成元 无界终端 比较定理 唯一性 对 f 与 f n 成立（a.2） （13）一致指数矩条件 ξ n→ξ 几乎处处， f n→f 几乎处处"
+    },
+    {
+      "id": "bh2008-thm5",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "比较定理（Theorem 5）",
+      "summary": "在 f 满足 (A.2) 且两个解都属于 E 时，若 ξ≤ξ′ 且 f≤f′，则 Y≤Y′；若还有 Y_0=Y′_0，则等号的等式情形以正概率发生。",
+      "href": "/results/bh2008-thm5/",
+      "tags": [
+        "二次 BSDE",
+        "凸生成元",
+        "无界终端",
+        "比较定理",
+        "唯一性",
+        "Briand–Hu 2008 定理 5，原文第 9–10 页",
+        "Quadratic BSDEs with convex generators and unbounded terminal conditions",
+        "定理"
+      ],
+      "text": "比较定理（theorem 5） 在 f 满足 a.2 且两个解都属于 e 时，若 ξ≤ξ′ 且 f≤f′，则 y≤y′；若还有 y 0=y′ 0，则等号的等式情形以正概率发生。 scalar 标量 scalar brownian 布朗噪声 brownian unbounded allowed 无界终端 unbounded unbound terminal allowed exponential all orders 任意阶指数矩 arbitrary exponential moments lipschitz quadratic growth convex convex z lipschitz y z 凸性 convex convexity y lipschitz comparison 比较定理 quadratic-bsde convex-generator unbounded-terminal comparison-theorem uniqueness 二次 bsde 凸生成元 无界终端 比较定理 唯一性 （a.2） y,y′ e "
+    },
+    {
+      "id": "him2005-lemma11",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "可测选择与投影的预测性（Lemma 11）",
+      "summary": "对闭集 C̃⊂R^d 与预测过程 a、σ，dist(a_t,C̃σ_t) 是预测过程，且存在预测过程 a^*_t∈Π_{C_t}(a_t) 对一切 (t,ω) 成立。",
+      "href": "/results/him2005-lemma11/",
+      "tags": [
+        "效用最大化",
+        "不完全市场",
+        "约束交易",
+        "二次 BSDE",
+        "非凸约束",
+        "BMO 鞅",
+        "Hu–Imkeller–Müller 2005 引理 11，原文第 12–14 页",
+        "Utility maximization in incomplete markets",
+        "引理",
+        "可测选择"
+      ],
+      "text": "可测选择与投影的预测性（lemma 11） 对闭集 c̃⊂r^d 与预测过程 a、σ，dist a t,c̃σ t 是预测过程，且存在预测过程 a^ t∈π c t a t 对一切 t,ω 成立。 scalar 标量 scalar brownian 布朗噪声 brownian not applicable 不适用 not applicable not applicable 不适用 not applicable not applicable not applicable measurable selection 可测选择 utility-maximization incomplete-markets constrained-trading quadratic-bsde nonconvex-constraints bmo-martingales 效用最大化 不完全市场 约束交易 二次 bsde 非凸约束 bmo 鞅 c 为闭集 a 、 σ 可预测"
+    },
+    {
+      "id": "him2005-lemma12",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "Z 与最优投影的有界均值振荡（BMO）性质（Lemma 12）",
+      "summary": "若 (Y,Z)∈H^∞×H^2 解 (7)，p^* 由 Lemma 11 取为 Z+θ/α 在 C_t 上的投影，则 ∫Z dW 与 ∫p^* dW 都是 P-BMO 鞅。",
+      "href": "/results/him2005-lemma12/",
+      "tags": [
+        "效用最大化",
+        "不完全市场",
+        "约束交易",
+        "二次 BSDE",
+        "非凸约束",
+        "BMO 鞅",
+        "Hu–Imkeller–Müller 2005 引理 12，原文第 14–15 页",
+        "Utility maximization in incomplete markets",
+        "引理",
+        "BMO"
+      ],
+      "text": "z 与最优投影的有界均值振荡（bmo）性质（lemma 12） 若 y,z ∈h^∞×h^2 解 7 ，p^ 由 lemma 11 取为 z+θ/α 在 c t 上的投影，则 ∫z dw 与 ∫p^ dw 都是 p-bmo 鞅。 scalar 标量 scalar brownian 布朗噪声 brownian bounded 有界 bounded bounded f f 有界 bounded f none quadratic growth bmo bmo utility-maximization incomplete-markets constrained-trading quadratic-bsde nonconvex-constraints bmo-martingales 效用最大化 不完全市场 约束交易 二次 bsde 非凸约束 bmo 鞅 y,z h^ h^2 解 7 p^ 来自引理 11"
+    },
+    {
+      "id": "him2005-thm7",
+      "kind": "result",
+      "kindLabel": "结果",
+      "title": "指数效用最大化与二次倒向随机微分方程（BSDE）解（Theorem 7）",
+      "summary": "在闭（不必凸）交易约束下，最优价值函数为 V(x)=−exp(−α(x−Y_0))，其中 (Y,Z)∈H^∞×H^2 唯一解二次 BSDE (7)；最优策略 p^*_t∈Π_{C_t}(Z_t+θ_t/α)。",
+      "href": "/results/him2005-thm7/",
+      "tags": [
+        "效用最大化",
+        "不完全市场",
+        "约束交易",
+        "二次 BSDE",
+        "非凸约束",
+        "BMO 鞅",
+        "Hu–Imkeller–Müller 2005 定理 7，原文第 8–9 页",
+        "Utility maximization in incomplete markets",
+        "定理",
+        "存在性",
+        "唯一性",
+        "应用"
+      ],
+      "text": "指数效用最大化与二次倒向随机微分方程（bsde）解（theorem 7） 在闭（不必凸）交易约束下，最优价值函数为 v x =−exp −α x−y 0 ，其中 y,z ∈h^∞×h^2 唯一解二次 bsde 7 ；最优策略 p^ t∈π c t z t+θ t/α 。 scalar 标量 scalar brownian 布朗噪声 brownian bounded 有界 bounded bounded f f 有界 bounded f none quadratic growth nonconvex distance square nonconvex 非凸 nonconvex existence uniqueness application 存在性 唯一性 应用 utility-maximization incomplete-markets constrained-trading quadratic-bsde nonconvex-constraints bmo-martingales 效用最大化 不完全市场 约束交易 二次 bsde 非凸约束 bmo 鞅 约束集 c t 闭（不必凸） σ 一致椭圆 θ 有界 f l^ "
+    },
+    {
+      "id": "kobylanski-2000",
+      "kind": "reference",
+      "kindLabel": "参考文献",
+      "title": "Backward stochastic differential equations and partial differential equations with quadratic growth",
+      "summary": "重点补读 Theorem 2.3（有界终端、二次增长 BSDE 的存在性与比较），以及有界解/单调极限的论证；HIM 的 Theorem 7 存在性与 BH2006 Theorem 2 的截断解都依赖它。",
+      "href": "/references/kobylanski-2000/",
+      "tags": [
+        "Magdalena Kobylanski",
+        "Annals of Probability",
+        "10.1214/aop/1019160253"
+      ],
+      "text": "backward stochastic differential equations and partial differential equations with quadratic growth 重点补读 theorem 2.3（有界终端、二次增长 bsde 的存在性与比较），以及有界解/单调极限的论证；him 的 theorem 7 存在性与 bh2006 theorem 2 的截断解都依赖它。"
+    },
+    {
+      "id": "pardoux-peng-1990",
+      "kind": "reference",
+      "kindLabel": "参考文献",
+      "title": "Adapted solution of a backward stochastic differential equation",
+      "summary": "补读原始框架：Lipschitz 生成元下适应解的存在唯一性（PB95 思想的前身）；HIM 引言用它定位 BSDE 方法进入效用最大化的起点。",
+      "href": "/references/pardoux-peng-1990/",
+      "tags": [
+        "Étienne Pardoux",
+        "Shige Peng",
+        "Systems & Control Letters",
+        "10.1016/0167-6911(90)90082-6"
+      ],
+      "text": "adapted solution of a backward stochastic differential equation 补读原始框架：lipschitz 生成元下适应解的存在唯一性（pb95 思想的前身）；him 引言用它定位 bsde 方法进入效用最大化的起点。"
+    },
+    {
+      "id": "bmo-girsanov",
+      "kind": "technique",
+      "kindLabel": "技术",
+      "title": "BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线",
+      "summary": "把两个解之差写成线性 BSDE，差商系数由解的线性增长控制；证明相关随机积分是 BMO 鞅，从而其随机指数可用于 Girsanov 换测度，消去漂移得唯一性。",
+      "href": "/techniques/bmo-girsanov/",
+      "tags": [
+        "BMO 鞅",
+        "Girsanov 变换",
+        "唯一性",
+        "二次 BSDE",
+        "非凸约束"
+      ],
+      "text": "bmo 鞅与 girsanov：非凸二次生成元的唯一性路线 把两个解之差写成线性 bsde，差商系数由解的线性增长控制；证明相关随机积分是 bmo 鞅，从而其随机指数可用于 girsanov 换测度，消去漂移得唯一性。 背景 him2005 的生成元 中的 z - dist ^2 z+ / ,c t 在约束集 c t 非凸时不必是凸函数，因此不能套用 bh2008 的凸性比较/唯一性定理。him 改用 bmo 鞅 + girsanov。 证明结构 1. 线性化差 ：设 y^1,z^1 、 y^2,z^2 为两解，则 2. 差商与线性增长 ：由距离函数 1-lipschitz， 于是差方程成为带随机系数 s 的线性 bsde；关键是 s 只由 z^1,z^2 线性控制，而 z^i h^2 。 3. bmo 性 ：lemma 12 先用 y-k ^2 的 itô 公式与 f t,z z + θ ^2/ 2α 证明 z^i dw 是 bmo 鞅；再对任意停时 ， 得 p^ 的 bmo 性。 4. girsanov ：因 z^i 的 bmo 控制， ,dw 也是 bmo 鞅，其随机指数 e ,dw 是严格正一致可积鞅。令 d q= e ,dw t ,d p ，则 y^1-y^2 在 q 下是有界终端 0 的局部鞅（因 y 有界，为鞅），故 y^1=y^2 ，再由 itô 等距 z^1=z^2 。 为什么不用凸性 凸性让差方程中的 f z 1 -f z 2 具有单调性，可直接用比较定理；非凸时没有单调性，只能把 z 方向的差「线性化」为随机系数 s ，再用 bmo 保证 girsanov 密度足够好。这条路线的代价是需要 f 有界（从而 y 有界、 z h^2 、bmo 可控）。 与其它条目的连接 - 应用： results/him2005-thm7 - 技术前提： results/him2005-lemma11 （可测投影）、 results/him2005-lemma12 （bmo） - 对照路线： results/bh2008-cor6 （凸性 + 比较 + 唯一性） bmo-martingales girsanov uniqueness quadratic-bsde nonconvex-constraints bmo 鞅 girsanov 变换 唯一性 二次 bsde 非凸约束"
+    },
+    {
+      "id": "exponential-transform",
+      "kind": "technique",
+      "kindLabel": "技术",
+      "title": "指数变换与凸化：把二次增长变成线性漂移",
+      "summary": "用 P=e^{γY} 或 U=e^{γψ(t,|Y|)} 把二次 z 项 |Z|² 吸收进凸函数 H(P) 或线性 PDE，再以比较原理和 ODE 解得到显式先验界。",
+      "href": "/techniques/exponential-transform/",
+      "tags": [
+        "二次 BSDE",
+        "指数变换",
+        "凸性",
+        "先验估计"
+      ],
+      "text": "指数变换与凸化：把二次增长变成线性漂移 用 p=e^ γy 或 u=e^ γψ t, y 把二次 z 项 z ² 吸收进凸函数 h p 或线性 pde，再以比较原理和 ode 解得到显式先验界。 要解决的问题 二次 bsde 的生成元含 2 z ^2 。直接对 y 做 itô 估计时， z 的二次项与未知的 z 混在一起，无法取期望控制；而对 y 用 tanaka 又会遇到 f 的符号问题。指数变换把「 z 的二次」变成「变换后过程的线性/凸漂移」，从而能使用比较定理与一维 ode。 两条具体路线 1. 无界终端、线性 y 增长（bh2006 theorem 2） 令 p t=e^ y t 、 q t= p t z t 。itô 公式给出 二次项 - q ^2 2p 与 f 的增长上界 2 z ^2 正好抵消，剩下凸函数 h p 。若 有界，比较定理给 p t e t f t ，其中 解 ode 对 -y 做同样处理得到下界，于是有双边先验估计 5 。无界终端通过截断 n 与局部化停时 k 取极限。 2. 有界/一般增长、含 t （bh2008 proposition 1） 对 y 用 tanaka，取 u t,x =e^ t,x ，其中 满足线性 pde t-h x=0 ， h t,x = t + x 。 x 1 、 xx 0 正好吸收符号项与二次项，得到 这条路线不要求 z f 凸，但要求解本身满足一个 d 类可积性条件；在 a.1 与单个指数矩下可通过截断逼近（proposition 3）得到解。 3. y 超线性增长（bh2006 theorem 7） 把 h p = p h p/ 在 p<p 0 处用常数 c 压平，得到凸函数 h 且 h 0 =0 ；解 t=e^ ^ -1 t-t+ z ，其中 x = - ^x du/ u 。这保留了同一套比较论证，只是 ode 的解由显式指数换成 ^ -1 。 什么时候想到它 - 生成元关于 z 二次增长，且想得到 y 的逐点/指数上界或比较定理。 - 终端无界但有指数矩：先用截断把终端变有界，再靠先验界让截断参数消失。 - 注意：凸性可以省（bh2008 prop 1），但代价是要求解的可积性条件或 y 单调性；不同路线不能混用条件。 关联条目 - 存在性： results/bh2006-thm2 、 results/bh2006-thm7 、 results/bh2008-prop3 - 先验界与可积性： results/bh2008-prop1 、 results/bh2008-cor4 - 比较/唯一性： results/bh2008-thm5 、 results/bh2008-cor6 - 非凸生成元的另类路线： results/him2005-thm7 quadratic-bsde exponential-transform convexity a-priori-bound 二次 bsde 指数变换 凸性 先验估计"
+    },
+    {
+      "id": "truncation-localization",
+      "kind": "technique",
+      "kindLabel": "技术",
+      "title": "截断—局部化—单调极限：从有界终端回收无界终端",
+      "summary": "先把终端与生成元截断成有界问题，用 Kobylanski 有界理论取最小解；再用独立于截断的先验界与停时局部化，通过单调极限拼回无界问题的解。",
+      "href": "/techniques/truncation-localization/",
+      "tags": [
+        "二次 BSDE",
+        "无界终端",
+        "局部化",
+        "单调极限"
+      ],
+      "text": "截断—局部化—单调极限：从有界终端回收无界终端 先把终端与生成元截断成有界问题，用 kobylanski 有界理论取最小解；再用独立于截断的先验界与停时局部化，通过单调极限拼回无界问题的解。 为什么不能直接取极限 无界终端 时，二次 bsde 的标准有界终端理论（kobylanski 2000，theorem 2.3）不能直接用。把 换成 n 后每个 n 都有有界解 y^n,z^n ，但需要回答两件事： 1. y^n 是否随 n 单调、是否有与 n 无关的上界； 2. 取 n 时 z^n 的收敛与解类能否保住。 三步配方 第一步：截断与有界解 - 终端： ^n= n （bh2006）或用 本身配合截断生成元与停时（bh2008 prop 3）。 - 生成元：把 或 h 截断，保留 2 z ^2 的二次增长；验证满足 kobylanski 11, thm 2.3 的条件（连续、二次增长，终端有界）。 - 得最小有界解 y^n,z^n 。 第二步：先验界提供一致控制 bh2006 theorem 2 用指数变换得到 x t 不依赖 n ，且由 h2 可积。于是可令停时 k= t:x t k t ，在 0, k 上 y^n 一致有界，单调性成立。 bh2008 prop 3 的对应物是 5 中的指数条件期望上界： x t= 1 e e^ t-t + t^t r e^ r-t dr f t ，在单个指数矩条件下可积。 第三步：单调极限与拼接 - 对固定 k ，用 kob00 的单调极限版本令 n 得 0, k 上的解； - 再令 k ，用 x< a.s. 拼出 0,t 上的解； - 解类 y e 、 z m^p 需要额外指数矩（corollary 4）或 e^ y s^p （bh2006 theorem 2 的 h3 给出 z m^2 ）。 常见陷阱 - 先验界必须 独立于截断参数 n ，否则第二步无法给出一致控制。 - 单调性方向要对： ^n 递增时取最小解，才能用单调收敛；若用 ^n= -n 要同时处理下界。 - 局部化停时 k 之后的拼接需要 k k=t 满测度，即 x t< a.s.，这正由终端/驱动项的指数矩提供。 - bh2008 的截断是作用在 与停时 n= 0^t n t 上，不是简单截断 ；因为 a.1 允许 y 方向一般增长 ，单纯截断 不足以控制 。 quadratic-bsde unbounded-terminal localization monotone-limit 二次 bsde 无界终端 局部化 单调极限"
+    },
+    {
+      "id": "exponential-utility-constrained-trading",
+      "kind": "application",
+      "kindLabel": "应用",
+      "title": "指数效用最大化与闭（非凸）交易约束",
+      "summary": "HIM2005：不完全市场、策略取值于闭但不一定凸的集合时，用 R_t^p=−exp(−α(X_t^p−Y_t)) 的上鞅/鞅性质构造最优策略，值函数由唯一的二次 BSDE 解决定。",
+      "href": "/applications/exponential-utility-constrained-trading/",
+      "tags": [
+        "效用最大化",
+        "指数效用",
+        "不完全市场",
+        "约束交易"
+      ],
+      "text": "指数效用最大化与闭（非凸）交易约束 him2005：不完全市场、策略取值于闭但不一定凸的集合时，用 r t^p=−exp −α x t^p−y t 的上鞅/鞅性质构造最优策略，值函数由唯一的二次 bsde 解决定。 问题怎么变成 bsde - 市场： ds t/s t= t dw t+ tdt ，无风险利率 0， 一致椭圆； 为有界市场价格风险。 - 策略： p t= t t c t:= c t ，其中 c 是 闭 集（不要求凸）。 - 目标： v x = p a e - - x+ 0^t p t dw t+ tdt -f 。 - 负债 f 有界； 0 。 核心构造 取 bsde 其中 对任意 p a 令 r^p t=- - x^p t-y t 。itô 公式 + 配方给出 （ u t=z t+ t/ ），括号内因子是 p-u ^2- dist ^2 u,c 0 。由于 r^p<0 ，漂移 0 ，故 r^p 为超鞅；当 p^ t c t u t 时括号为 0， r^ p^ 为鞅。于是 为什么闭而不凸也能做 - 闭性保证距离 dist u,c t 在 c t 中可达，所以 c t u 非空； - 非凸时 c t u 可能多值，最优策略可能不唯一，但值函数只依赖 y 0 ，bsde 解唯一； - 可测选择（lemma 11）把逐点投影拼成可预测策略 p^ ；bmo（lemma 12）支持唯一性与允许性。 与 bh2008 的分工 him 的生成元当 c t 非凸时不满足 bh2008 的 a.2 i （关于 z 的凸性）。两条路线对照： him2005 bh2008 --- --- --- 终端 有界 f 无界，需指数矩 生成元 特殊形式（距离平方） 一般凸二次增长 唯一性工具 bmo + girsanov 凸性 + 比较定理 约束/应用 闭集（可非凸） 一般理论 什么时候想到它 - 不完全市场、策略约束不是凸锥（如禁止卖空 + 持仓上限、非凸可交易集合）； - 指数效用 + 有界负债，且想把值函数/最优策略刻画成 bsde； - 注意：若负债无界或约束随机且不可测，需要重新检查 him 的有界性/可测性前提。 utility-maximization exponential-utility incomplete-markets constrained-trading 效用最大化 指数效用 不完全市场 约束交易"
+    },
+    {
+      "id": "unbounded-terminal-quadratic-bsde",
+      "kind": "application",
+      "kindLabel": "应用",
+      "title": "无界终端二次 BSDE：指数效用的负债与风险敏感控制",
+      "summary": "BH2006/2008 的无界终端二次 BSDE 适用于指数效用下负债仅具指数矩、或风险敏感控制的场景；BH2008 凸性条件给出比较与唯一性，便于做稳健性/单调比较。",
+      "href": "/applications/unbounded-terminal-quadratic-bsde/",
+      "tags": [
+        "二次 BSDE",
+        "无界终端",
+        "指数效用",
+        "风险敏感控制"
+      ],
+      "text": "无界终端二次 bsde：指数效用的负债与风险敏感控制 bh2006/2008 的无界终端二次 bsde 适用于指数效用下负债仅具指数矩、或风险敏感控制的场景；bh2008 凸性条件给出比较与唯一性，便于做稳健性/单调比较。 金融对应（方法相似，部分为待探索联系） 指数效用 e - - 的随机控制/效用最大化常导出二次 bsde 或指数变换后的线性 bsde。him2005 处理有界负债 f 的约束交易；当负债 f 本身无界（如无界赔付、重尾风险），但具有指数矩时，就需要 bh2006/bh2008 的无界终端二次 bsde。 已核对 ：him2005 的 theorem 7 使用有界 f ，并调用 kobylanski 有界终端理论。 待探索 ：把 him 的金融模型与 bh2008 的 a.2 唯一性结合，需先检查生成元凸性；him 的 - dist ^2 在非凸约束下不满足 a.2 i ，因此不能直接替换。 条件—结论对照 场景 适用结果 需要什么 --- --- --- 终端无界但只有一阶指数矩，先证存在 bh2006 theorem 2 h1 + h2 ；若还要 z m^2 加 h3 终端无界、要比较与唯一 bh2008 corollary 6 生成元关于 z 凸、关于 y lipschitz、任意阶指数矩 终端无界、 y 方向非 lipschitz 但单调 bh2008 proposition 3 a.1 + 单个指数矩；只给存在 模型参数/终端扰动下的稳定性 bh2008 proposition 7 a.2 + 一致任意阶指数矩 13 + 逐点收敛 典型使用步骤 1. 判断终端 （负债、控制问题的终端代价）是否有指数矩：一阶 e e^ < 还是有任意阶？ 2. 判断生成元对 y,z 的结构：关于 y 是 lipschitz 还是仅单调 + 一般增长 y ？关于 z 是否凸？ 3. 选结果并核对全局条件（系数的指数矩条件、 s 的可积性、维数——本文结果均为一维 y ）。 4. 若需要最优策略或数值计算，再补 z 的可积性/稳定性；若只做定价或比较，先看 y 的界与比较结论。 与 him 的对照提醒 - 正负号约定：him 的 bsde 写成 y t=f- t^t z s dw s- t^t f s,z s ds ；bh2006/2008 写成 y t= + t^t f s,y s,z s ds- t^t z s db s 。合并阅读时注意 f 的符号。 - him 的 f 含 dist ^2 ,c t 的负项， c t 非凸时不凸；bh2008 的比较/唯一性不能直接套，需改用 bmo+girsanov。 quadratic-bsde unbounded-terminal exponential-utility risk-sensitive-control 二次 bsde 无界终端 指数效用 风险敏感控制"
+    }
+  ]
+}

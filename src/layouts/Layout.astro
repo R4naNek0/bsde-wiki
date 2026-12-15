@@ -1,0 +1,63 @@
+---
+import { withBase } from '../lib/url';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  active?: string;
+  wide?: boolean;
+}
+const { title, description = 'BSDE Wiki：倒向随机微分方程的结构化知识站点', active = '', wide = false } = Astro.props;
+const nav = [
+  { href: withBase('/papers/'), label: '论文', key: 'papers' },
+  { href: withBase('/results/'), label: '结果', key: 'results' },
+  { href: withBase('/references/'), label: '参考文献', key: 'references' },
+  { href: withBase('/techniques/'), label: '技术', key: 'techniques' },
+  { href: withBase('/applications/'), label: '应用', key: 'applications' },
+  { href: withBase('/search/'), label: '搜索', key: 'search' },
+];
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <title>{title} · BSDE Wiki</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={withBase('/')} aria-label="BSDE Wiki 首页">
+          <span class="brand-mark">∂</span>
+          <span class="brand-text">BSDE <strong>Wiki</strong></span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          {nav.map((item) => (
+            <a href={item.href} class:list={['nav-link', active === item.key && 'active']} aria-current={active === item.key ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+        <form class="nav-search" action={withBase('/search/')} method="get" role="search">
+          <input name="q" type="search" placeholder="搜索定理、论文、概念…" aria-label="站内搜索" />
+          <button type="submit" aria-label="搜索">⌕</button>
+        </form>
+      </div>
+    </header>
+    <main id="main" class:list={['page', wide && 'page-wide']}>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>BSDE Wiki · 倒向随机微分方程结构化知识库</p>
+        <p class="muted small">内容以 Markdown 为准；仅同步 <code>publish: true</code> 的条目。<a href={withBase('/about/')}>关于本站</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

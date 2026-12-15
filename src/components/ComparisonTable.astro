@@ -1,0 +1,71 @@
+---
+import { generated } from '../lib/data';
+import MathText from './MathText.astro';
+import {
+  boundednessLabels,
+  driverYLabels,
+  driverZLabels,
+  goalLabel,
+  integrabilityLabels,
+  labelOf,
+  resultTypeLabels,
+  solutionText,
+  verificationLabels,
+} from '../lib/labels';
+
+interface Props {
+  rows?: typeof generated.comparisonRows;
+  caption?: string;
+}
+const { rows = generated.comparisonRows, caption = '结果横向对比' } = Astro.props;
+
+function terminalText(row: any): string {
+  const rawParts = String(row.terminal || '').split(' / ');
+  const bounded = row.terminalBoundedness || rawParts[0] || '';
+  const integrability = row.terminalIntegrability || rawParts[1] || '';
+  const parts = [
+    bounded ? labelOf(boundednessLabels, bounded, '') : '',
+    integrability ? labelOf(integrabilityLabels, integrability, '') : '',
+  ].filter(Boolean);
+  return parts.join('；') || '—';
+}
+---
+<div class="table-wrap comparison-wrap">
+  <table class="comparison-table">
+    <caption>{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">结果</th>
+        <th scope="col">论文</th>
+        <th scope="col">类型 / 问题</th>
+        <th scope="col">y 方向</th>
+        <th scope="col">z 方向</th>
+        <th scope="col">终端</th>
+        <th scope="col">假设</th>
+        <th scope="col">存在 / 唯一</th>
+        <th scope="col">验证</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row"><a href={row.href}>{row.title}</a><span class="cell-sub">{row.location}</span></th>
+          <td>{row.paperTitleZh || row.paperTitle}</td>
+          <td>
+            <span class="cell-type">{labelOf(resultTypeLabels, row.resultType)}</span>
+            <span class="cell-sub">{row.goals ? row.goals.split(', ').map(goalLabel).join('、') : '—'}</span>
+          </td>
+          <td>{row.driverY ? row.driverY.split(' / ').map((v) => labelOf(driverYLabels, v)).join('、') : '—'}</td>
+          <td>{row.driverZ ? row.driverZ.split(' / ').map((v) => labelOf(driverZLabels, v)).join('、') : '—'}</td>
+          <td>{terminalText(row)}</td>
+          <td><MathText text={row.assumptions || '—'} /></td>
+          <td>
+            <div><span class="cell-k">存在</span> <MathText text={solutionText(row.existence)} /></div>
+            <div><span class="cell-k">唯一</span> <MathText text={solutionText(row.uniqueness)} /></div>
+          </td>
+          <td>{labelOf(verificationLabels, row.verification)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,208 @@
+---
+import { withBase } from '../../lib/url';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import MathText from '../../components/MathText.astro';
+import Backlinks from '../../components/Backlinks.astro';
+import { generated, resolveRef } from '../../lib/data';
+import {
+  boundednessLabels,
+  dimensionLabels,
+  driverYLabels,
+  driverZLabels,
+  goalLabel,
+  integrabilityLabels,
+  labelOf,
+  noiseLabels,
+  proofLinkLabel,
+  relationLabel,
+  resultTypeLabels,
+  solutionText,
+  statusLabels,
+  structureLabels,
+  topicLabel,
+  verificationLabels,
+} from '../../lib/labels';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('results');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const data: any = entry.data;
+const { Content } = await render(entry);
+const paper = generated.papers.find((p) => p.id === data.paper);
+const paperResults = paper?.resultIds || [];
+const pos = paperResults.indexOf(entry.id);
+const prevId = pos > 0 ? paperResults[pos - 1] : null;
+const nextId = pos >= 0 && pos < paperResults.length - 1 ? paperResults[pos + 1] : null;
+const prev = prevId ? generated.results.find((r) => r.id === prevId) : null;
+const next = nextId ? generated.results.find((r) => r.id === nextId) : null;
+const relations = data.relations || [];
+const terminal = data.terminal || {};
+const driver = data.driver || {};
+const solution = data.solution || {};
+const hasBody = Boolean((entry.body || '').trim());
+const gen: any = generated.results.find((r: any) => r.id === entry.id) || {};
+const structure = Array.isArray(gen.structure) ? gen.structure : [];
+const topics = Array.isArray(data.topics) ? data.topics : [];
+
+---
+<Layout title={data.title} description={data.statement} active="results" wide>
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href={withBase('/')}>首页</a><span aria-hidden="true">/</span><a href={withBase('/results/')}>结果</a><span aria-hidden="true">/</span>
+    {paper && <><a href={paper.href}>{paper.titleZh || paper.title}</a><span aria-hidden="true">/</span></>}
+    <span>{data.title}</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Result · {labelOf(resultTypeLabels, generated.results.find((r) => r.id === entry.id)?.resultType)}</p>
+    <h1>{data.title}</h1>
+    <div class="meta-line">
+      {paper && <a href={paper.href}>{paper.titleZh || paper.title}</a>}
+      <span><MathText text={data.location} /></span>
+      {data.source_url && <a href={data.source_url} target="_blank" rel="noreferrer">原文定位 ↗</a>}
+    </div>
+    <div class="badge-row">
+      {data.verification && <Badge text={labelOf(verificationLabels, data.verification)} tone="green" />}
+      {data.status && <Badge text={labelOf(statusLabels, data.status)} tone="teal" />}
+      {(data.goals || []).map((g: string) => <Badge text={goalLabel(g)} tone="amber" />)}
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2>命题陈述</h2>
+    <div class="statement-box"><MathText text={data.statement} /></div>
+    {data.precise_statement && (
+      <>
+        <h3>精确陈述</h3>
+        <div class="math-block"><MathText text={data.precise_statement} /></div>
+      </>
+    )}
+    {Array.isArray(data.hypotheses) && data.hypotheses.length > 0 && (
+      <>
+        <h3>假设</h3>
+        <ul class="clean-list">
+          {data.hypotheses.map((h: string) => <li><MathText text={h} /></li>)}
+        </ul>
+      </>
+    )}
+    {data.hypotheses_detail && (
+      <>
+        <h3>假设说明</h3>
+        <p class="math-block"><MathText text={data.hypotheses_detail} /></p>
+      </>
+    )}
+    {data.conclusion && (
+      <>
+        <h3>结论</h3>
+        <p class="math-block"><MathText text={data.conclusion} /></p>
+      </>
+    )}
+  </section>
+
+  <section class="panel">
+    <h2>证明思路与关键步骤</h2>
+    {data.proof_idea && <p class="math-block"><MathText text={data.proof_idea} /></p>}
+    {data.proof_sketch && <p class="math-block"><MathText text={data.proof_sketch} /></p>}
+    {data.key_step && (
+      <div class="key-step">
+        <strong>关键一步：</strong><MathText text={data.key_step} />
+      </div>
+    )}
+    {Array.isArray(data.proof_steps) && data.proof_steps.length > 0 && (
+      <>
+        <h3>证明步骤</h3>
+        <ol class="clean-list">
+          {data.proof_steps.map((step: any, i: number) => (
+            <li class="proof-step">
+              {step.source && <div class="step-source">定位：<MathText text={step.source} /></div>}
+              <div><MathText text={typeof step === 'string' ? step : step.detail || ''} /></div>
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+    {Array.isArray(data.sources_of_steps) && data.sources_of_steps.length > 0 && (
+      <>
+        <h3>步骤来源</h3>
+        <ul class="clean-list">
+          {data.sources_of_steps.map((s: string) => <li><MathText text={s} /></li>)}
+        </ul>
+      </>
+    )}
+    {Array.isArray(data.proof_links) && data.proof_links.length > 0 && (
+      <div class="tag-cloud" style="margin-top:0.7rem">
+        {data.proof_links.map((p: string) => <span class="badge badge-purple">{proofLinkLabel(p)}</span>)}
+      </div>
+    )}
+  </section>
+
+  <section class="panel">
+    <h2>条件与解的结构</h2>
+    <dl class="kv-grid">
+      <div class="kv"><dt>终端有界性</dt><dd>{labelOf(boundednessLabels, terminal.boundedness)}</dd></div>
+      <div class="kv"><dt>终端可积性</dt><dd>{labelOf(integrabilityLabels, terminal.integrability)}</dd></div>
+      <div class="kv"><dt>y 方向条件</dt><dd>{Array.isArray(driver.y) ? driver.y.map((v: string) => labelOf(driverYLabels, v)).join('、') : labelOf(driverYLabels, driver.y)}</dd></div>
+      <div class="kv"><dt>z 方向条件</dt><dd>{Array.isArray(driver.z) ? driver.z.map((v: string) => labelOf(driverZLabels, v)).join('、') : labelOf(driverZLabels, driver.z)}</dd></div>
+      <div class="kv"><dt>Y 的维数</dt><dd>{labelOf(dimensionLabels, data.dimension_y)}</dd></div>
+      <div class="kv"><dt>噪声</dt><dd>{labelOf(noiseLabels, data.noise)}</dd></div>
+      <div class="kv"><dt>结构条件</dt><dd>{structure.length ? structure.map((v: string) => labelOf(structureLabels, v)).join('、') : '未限定 / 不适用'}</dd></div>
+      <div class="kv"><dt>存在性结论</dt><dd><MathText text={solutionText(solution.existence)} /></dd></div>
+      <div class="kv"><dt>唯一性结论</dt><dd><MathText text={solutionText(solution.uniqueness)} /></dd></div>
+      <div class="kv"><dt>唯一性解类</dt><dd><MathText text={solutionText(gen.uniquenessClass)} /></dd></div>
+    </dl>
+    {Array.isArray(data.assumptions) && data.assumptions.length > 0 && (
+      <>
+        <h3>关键假设</h3>
+        <ul class="clean-list">
+          {data.assumptions.map((a: string) => <li><MathText text={a} /></li>)}
+        </ul>
+      </>
+    )}
+    {topics.length > 0 && (
+      <div class="tag-cloud" style="margin:0.6rem 0">
+        {topics.map((t: string) => <a class="badge badge-neutral" href={withBase(`/results/?topic=${encodeURIComponent(t)}`)}>{topicLabel(t)}</a>)}
+      </div>
+    )}
+    <div class="meta-line">
+      <span>验证：{labelOf(verificationLabels, data.verification)}</span>
+      {data.status && <span>状态：{labelOf(statusLabels, data.status)}</span>}
+      {data.location && <span>定位：<MathText text={data.location} /></span>}
+    </div>
+  </section>
+
+  {relations.length > 0 && (
+    <section class="panel">
+      <h2>与其它条目的关系</h2>
+      {relations.map((rel: any) => {
+        const ref = resolveRef(rel.target);
+        return (
+          <div class="relation-item">
+            <div class="rel-head">
+              <Badge text={rel.type ? relationLabel(rel.type) : '关系'} tone="teal" />
+              {ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{rel.target}</span>}
+            </div>
+            {rel.note && <p><MathText text={rel.note} /></p>}
+          </div>
+        );
+      })}
+    </section>
+  )}
+
+  {hasBody && (
+    <section class="panel">
+      <h2>详细笔记</h2>
+      <div class="prose"><Content /></div>
+    </section>
+  )}
+
+  <Backlinks id={entry.id} />
+
+  <nav class="meta-line" style="justify-content:space-between;margin-top:1.5rem" aria-label="同论文条目导航">
+    <span>{prev ? <a href={prev.href}>← {prev.title}</a> : <span class="muted">已是本篇第一条</span>}</span>
+    <span>{next ? <a href={next.href}>{next.title} →</a> : <span class="muted">已是本篇最后一条</span>}</span>
+  </nav>
+</Layout>

@@ -1,0 +1,158 @@
+---
+import { withBase } from '../lib/url';
+import Layout from '../layouts/Layout.astro';
+import { generated } from '../lib/data';
+
+const kinds = [
+  { key: 'all', label: '全部' },
+  { key: 'paper', label: '论文' },
+  { key: 'result', label: '结果' },
+  { key: 'reference', label: '参考文献' },
+  { key: 'technique', label: '技术' },
+  { key: 'application', label: '应用' },
+];
+
+---
+<Layout title="搜索" active="search" wide>
+  <header class="page-header">
+    <p class="eyebrow">Search</p>
+    <h1>站内搜索</h1>
+    <p class="lede">同时搜索标题、摘要、条件、证明路线与标签。支持中文关键词与多词「与」匹配；结果只包含已发布条目（<code>publish: true</code>）。</p>
+  </header>
+
+  <div class="search-shell">
+    <form class="search-box" id="search-form" role="search" action={withBase('/search/')} method="get">
+      <input id="search-input" name="q" type="search" placeholder="输入关键词，例如：比较定理、无界终端、BMO、稳定性…" autocomplete="off" />
+      <button type="submit">搜索</button>
+    </form>
+    <div class="search-filters" id="search-kinds" role="group" aria-label="按条目类型筛选">
+      {kinds.map((k) => (
+        <button class="search-kind active" type="button" data-kind={k.key}>{k.label}</button>
+      ))}
+    </div>
+    <p class="search-meta" id="search-meta">正在加载索引…</p>
+    <div id="search-results"></div>
+    <p class="empty-state" id="search-empty">没有匹配的条目。可以尝试更短的关键词，或切换到「全部」类型。</p>
+  </div>
+
+  <script is:inline type="application/json" id="search-index" set:html={JSON.stringify(generated.searchIndex)}></script>
+  <script is:inline>
+    (function () {
+      const indexEl = document.getElementById('search-index');
+      const items = indexEl ? JSON.parse(indexEl.textContent || '[]') : [];
+      const input = document.getElementById('search-input');
+      const form = document.getElementById('search-form');
+      const meta = document.getElementById('search-meta');
+      const resultsEl = document.getElementById('search-results');
+      const emptyEl = document.getElementById('search-empty');
+      const kindButtons = Array.from(document.querySelectorAll('.search-kind'));
+      const kindOrder = { paper: 0, result: 1, reference: 2, technique: 3, application: 4 };
+      const state = { q: '', kind: 'all' };
+      let timer = null;
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function escapeRegExp(s) {
+        return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+      function highlight(text, terms) {
+        let html = escapeHtml(text || '');
+        for (const term of terms) {
+          if (!term) continue;
+          const re = new RegExp(escapeRegExp(term), 'gi');
+          html = html.replace(re, (m) => `<mark>${m}</mark>`);
+        }
+        return html;
+      }
+      function snippet(text, max) {
+        const t = String(text || '').replace(/\s+/g, ' ').trim();
+        return t.length > max ? `${t.slice(0, max)}…` : t;
+      }
+      function normalizeKindLabel(kind) {
+        return { paper: '论文', result: '结果', reference: '参考文献', technique: '技术', application: '应用' }[kind] || kind;
+      }
+      function updateUrl() {
+        const url = new URL(location.href);
+        if (state.q) url.searchParams.set('q', state.q); else url.searchParams.delete('q');
+        if (state.kind !== 'all') url.searchParams.set('kind', state.kind); else url.searchParams.delete('kind');
+        history.replaceState(null, '', url);
+      }
+      function render() {
+        const q = state.q.trim().toLowerCase();
+        const terms = q.split(/\s+/).filter(Boolean);
+        const matches = [];
+        for (const item of items) {
+          if (state.kind !== 'all' && item.kind !== state.kind) continue;
+          const haystack = `${item.title} ${item.summary} ${(item.tags || []).join(' ')} ${item.text || ''}`.toLowerCase();
+          if (!terms.every((t) => haystack.includes(t))) continue;
+          let score = 0;
+          const titleLower = String(item.title || '').toLowerCase();
+          for (const t of terms) {
+            if (titleLower.includes(t)) score += 4;
+            if (String(item.summary || '').toLowerCase().includes(t)) score += 2;
+            score += 1;
+          }
+          matches.push({ item, score });
+        }
+        matches.sort((a, b) => b.score - a.score || (kindOrder[a.item.kind] ?? 9) - (kindOrder[b.item.kind] ?? 9) || a.item.title.localeCompare(b.item.title));
+        if (meta) {
+          meta.textContent = terms.length
+            ? `关键词「${state.q.trim()}」找到 ${matches.length} 条已发布条目${state.kind !== 'all' ? `（限定：${normalizeKindLabel(state.kind)}）` : ''}`
+            : `共 ${matches.length} 条已发布条目${state.kind !== 'all' ? `（限定：${normalizeKindLabel(state.kind)}）` : ''}；输入关键词开始筛选`;
+        }
+        if (emptyEl) emptyEl.classList.toggle('is-visible', matches.length === 0);
+        if (!resultsEl) return;
+        if (matches.length === 0) {
+          resultsEl.innerHTML = '';
+          return;
+        }
+        resultsEl.innerHTML = matches.map(({ item }) => {
+          const tags = (item.tags || []).slice(0, 5).map((t) => `<span class="badge badge-neutral">${escapeHtml(t)}</span>`).join('');
+          return `<article class="search-result">
+            <div class="badge-row" style="margin-bottom:0.25rem">
+              <span class="badge badge-teal">${escapeHtml(item.kindLabel || normalizeKindLabel(item.kind))}</span>
+              ${tags}
+            </div>
+            <h3><a href="${escapeHtml(item.href)}">${highlight(item.title, terms)}</a></h3>
+            <p>${highlight(snippet(item.summary, 260), terms)}</p>
+          </article>`;
+        }).join('');
+      }
+      function setKind(kind) {
+        state.kind = kind;
+        for (const btn of kindButtons) btn.classList.toggle('active', btn.dataset.kind === kind);
+        updateUrl();
+        render();
+      }
+      for (const btn of kindButtons) {
+        btn.addEventListener('click', () => setKind(btn.dataset.kind || 'all'));
+      }
+      input?.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          state.q = input.value;
+          updateUrl();
+          render();
+        }, 90);
+      });
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.q = input?.value || '';
+        updateUrl();
+        render();
+      });
+      const params = new URLSearchParams(location.search);
+      state.q = params.get('q') || '';
+      state.kind = params.get('kind') || 'all';
+      if (input) input.value = state.q;
+      for (const btn of kindButtons) btn.classList.toggle('active', btn.dataset.kind === state.kind);
+      render();
+    })();
+  </script>
+</Layout>

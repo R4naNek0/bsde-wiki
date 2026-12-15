@@ -1,0 +1,34 @@
+---
+import { generated } from '../lib/data';
+import { relationLabel } from '../lib/labels';
+
+interface Props {
+  id: string;
+  title?: string;
+}
+const { id, title = '反向链接' } = Astro.props;
+const links = generated.backlinks[id] || [];
+const kindName: Record<string, string> = {
+  paper: '论文',
+  result: '结果',
+  reference: '参考文献',
+  technique: '技术',
+  application: '应用',
+};
+---
+<section class="panel backlinks">
+  <h2>{title}</h2>
+  {links.length === 0 ? (
+    <p class="muted">暂无反向链接。该条目可能尚未被其他已发布条目引用。</p>
+  ) : (
+    <ul class="link-list">
+      {links.map((link) => (
+        <li>
+          <a href={link.fromHref}>{link.fromTitle}</a>
+          <span class="badge badge-neutral">{kindName[link.fromKind] || link.fromKind}</span>
+          <span class="muted small">关系：{relationLabel(link.type)}</span>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>

@@ -1,0 +1,88 @@
+---
+import { withBase } from '../../lib/url';
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Badge from '../../components/Badge.astro';
+import Backlinks from '../../components/Backlinks.astro';
+import MathText from '../../components/MathText.astro';
+import { generated, resolveRef } from '../../lib/data';
+import { evidenceLabels, labelOf, statusLabels, verificationLabels } from '../../lib/labels';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('references');
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const data: any = entry.data;
+const { Content } = await render(entry);
+const refData = generated.references.find((r) => r.id === entry.id);
+const hasBody = Boolean((entry.body || '').trim());
+const verifiedAgainst = Array.isArray(data.verified_against) ? data.verified_against.join('；') : (data.verified_against || '');
+
+---
+<Layout title={data.title} active="references" wide>
+  <nav class="breadcrumbs" aria-label="面包屑">
+    <a href={withBase('/')}>首页</a><span aria-hidden="true">/</span><a href={withBase('/references/')}>参考文献</a><span aria-hidden="true">/</span><span>{data.title}</span>
+  </nav>
+
+  <header class="page-header">
+    <p class="eyebrow">Reference · {data.year}</p>
+    <h1>{data.title}</h1>
+    <div class="meta-line">
+      <span>{data.authors?.join('、')}</span>
+      <span>{data.venue}{data.volume ? ` ${data.volume}` : ''}{data.issue ? `(${data.issue})` : ''}{data.pages ? `, ${data.pages}` : ''}</span>
+    </div>
+    <div class="meta-line">
+      {data.doi && <span>DOI: <a href={`https://doi.org/${data.doi}`} target="_blank" rel="noreferrer">{data.doi}</a></span>}
+      {data.url && <a href={data.url} target="_blank" rel="noreferrer">出版页 ↗</a>}
+      {data.arxiv && <span>arXiv: <a href={`https://arxiv.org/abs/${data.arxiv}`} target="_blank" rel="noreferrer">{data.arxiv}</a></span>}
+    </div>
+    <div class="badge-row">
+      <Badge text={labelOf(verificationLabels, data.verification || 'cited_only')} tone={data.verification === 'verified_original' ? 'green' : 'neutral'} />
+      {data.evidence && <Badge text={labelOf(evidenceLabels, data.evidence)} tone="blue" />}
+      {data.status && <Badge text={labelOf(statusLabels, data.status)} tone="neutral" />}
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2>条目信息</h2>
+    <dl class="kv-grid">
+      <div class="kv"><dt>作者</dt><dd>{data.authors?.join('、')}</dd></div>
+      <div class="kv"><dt>年份</dt><dd>{data.year}</dd></div>
+      <div class="kv"><dt>出处</dt><dd>{data.venue || '—'}</dd></div>
+      <div class="kv"><dt>卷 / 期 / 页</dt><dd>{[data.volume, data.issue, data.pages].filter(Boolean).join(' / ') || '—'}</dd></div>
+      <div class="kv"><dt>DOI</dt><dd>{data.doi || '—'}</dd></div>
+      <div class="kv"><dt>核对依据</dt><dd>{verifiedAgainst || '尚未核对原文献'}</dd></div>
+    </dl>
+    {data.next_read && (
+      <>
+        <h3>下一步怎么读</h3>
+        <p><MathText text={data.next_read} /></p>
+      </>
+    )}
+    {Array.isArray(data.cited_by) && data.cited_by.length > 0 && (
+      <>
+        <h3>被哪些工作引用</h3>
+        <ul class="link-list">
+          {data.cited_by.map((id: string) => {
+            const ref = resolveRef(id);
+            return <li>{ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{id}</span>}</li>;
+          })}
+        </ul>
+      </>
+    )}
+    {refData?.summary && refData.summary !== data.title && (
+      <p class="muted small" style="margin-top:0.7rem">摘要：{refData.summary}</p>
+    )}
+  </section>
+
+  {hasBody && (
+    <section class="panel">
+      <h2>阅读笔记</h2>
+      <div class="prose"><Content /></div>
+    </section>
+  )}
+
+  <Backlinks id={entry.id} />
+</Layout>
