@@ -119,8 +119,8 @@ const kinds = [
               <span class="badge badge-teal">${escapeHtml(item.kindLabel || normalizeKindLabel(item.kind))}</span>
               ${tags}
             </div>
-            <h3><a href="${escapeHtml(item.href)}">${highlight(item.title, terms)}</a></h3>
-            <p>${highlight(snippet(item.summary, 260), terms)}</p>
+            <h3><a href="${escapeHtml(item.href)}">${highlight(item.titleText || item.title, terms)}</a></h3>
+            <p>${highlight(snippet(item.summaryText || item.summary, 260), terms)}</p>
           </article>`;
         }).join('');
       }

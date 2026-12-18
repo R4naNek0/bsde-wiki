@@ -1,13 +1,23 @@
 ---
 id: bmo-girsanov
 kind: technique
-title: 'BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线'
-summary: '把两个解之差写成线性 BSDE，差商系数由解的线性增长控制；证明相关随机积分是 BMO 鞅，从而其随机指数可用于 Girsanov 换测度，消去漂移得唯一性。'
-topics: ['bmo-martingales', 'girsanov', 'uniqueness', 'quadratic-bsde', 'nonconvex-constraints']
-related_papers: ['hu-imkeller-muller-2005']
-related_results: ['him2005-thm7', 'him2005-lemma11', 'him2005-lemma12']
+title: BMO 鞅与 Girsanov：非凸二次生成元的唯一性路线
+summary: 把两个解之差写成线性 BSDE，差商系数由解的线性增长控制；证明相关随机积分是 BMO 鞅，从而其随机指数可用于 Girsanov 换测度，消去漂移得唯一性。
+topics:
+  - bmo-martingales
+  - girsanov
+  - uniqueness
+  - quadratic-bsde
+  - nonconvex-constraints
+related_papers:
+  - hu-imkeller-muller-2005
+related_results:
+  - him2005-thm7
+  - him2005-lemma11
+  - him2005-lemma12
 publish: true
 ---
+
 ## 背景
 
 HIM2005 的生成元

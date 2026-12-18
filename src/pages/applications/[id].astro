@@ -41,7 +41,7 @@ const relatedResults = data.related_results || [];
       <ul class="link-list">
         {relatedResults.map((id: string) => {
           const ref = resolveRef(id);
-          return <li>{ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{id}</span>}</li>;
+          return <li>{ref ? <a href={ref.href}><MathText text={ref.title} /></a> : <span class="muted">{id}</span>}</li>;
         })}
       </ul>
     </section>

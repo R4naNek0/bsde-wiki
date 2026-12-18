@@ -1,38 +1,49 @@
 ---
-
 id: hu-imkeller-muller-2005
 kind: paper
-title: 'Utility maximization in incomplete markets'
-title_zh: '不完全市场中的效用最大化'
-short_title: 'Hu–Imkeller–Müller 2005'
-authors: ['Ying Hu', 'Peter Imkeller', 'Matthias Müller']
+title: Utility maximization in incomplete markets
+title_zh: 不完全市场中的效用最大化
+short_title: Hu–Imkeller–Müller 2005
+authors:
+  - Ying Hu
+  - Peter Imkeller
+  - Matthias Müller
 year: 2005
-doi: '10.1214/105051605000000188'
-arxiv: 'math/0508448'
-version: 'arXiv:math/0508448v1 (2005-08-24); 期刊版 The Annals of Applied Probability 15(3) (2005) 1691–1712。页码按 arXiv 稿，期刊版未逐处比对。'
-venue: 'The Annals of Applied Probability 15(3) (2005), 1691–1712'
-source_url: 'https://arxiv.org/pdf/math/0508448'
-topics: ['utility-maximization', 'incomplete-markets', 'constrained-trading', 'quadratic-bsde', 'nonconvex-constraints', 'bmo-martingales']
-results: ['him2005-thm7', 'him2005-lemma11', 'him2005-lemma12']
+doi: 10.1214/105051605000000188
+arxiv: math/0508448
+version: arXiv:math/0508448v1 (2005-08-24)；期刊版 The Annals of Applied Probability 15(3) (2005) 1691–1712。
+venue: The Annals of Applied Probability 15(3) (2005), 1691–1712
+source_url: https://arxiv.org/pdf/math/0508448
+topics:
+  - utility-maximization
+  - incomplete-markets
+  - constrained-trading
+  - quadratic-bsde
+  - nonconvex-constraints
+  - bmo-martingales
+results:
+  - him2005-thm7
+  - him2005-lemma11
+  - him2005-lemma12
 relations:
   - target_paper: kobylanski-2000
-    target_result: null
     role: proof
-    cited_at: 'Theorem 7 证明（PDF p. 9，引用 [11] Theorem 2.3）'
-    target_location: 'Kobylanski (2000) Theorem 2.3（HIM PDF p. 9 引用为 [11]；原文页码未核对）'
+    cited_at: Theorem 7 证明（引用 [11] Theorem 2.3）
+    target_location: Kobylanski (2000) Theorem 2.3（HIM 引用为 [11]；原文未核对）
     evidence: citing_paper
-    explanation: 'HIM 先验证生成元 f(t,z) 满足二次增长界 (9)，再调用 Kobylanski 的 Theorem 2.3 得到 BSDE 的存在解 (Y,Z)∈H∞×H²；随后用 BMO+Girsanov 自行证明唯一性。'
-    next_read: '知道 Kobylanski 给出有界解存在即可；HIM 的真正贡献在金融建模、可测选择与唯一性路线。'
+    explanation: HIM 先验证生成元 f(t,z) 满足二次增长界 (9)，再调用 Kobylanski 的 Theorem 2.3 得到 BSDE 的存在解 (Y,Z)∈H∞×H²；随后用 BMO+Girsanov 自行证明唯一性。
+    next_read: 知道 Kobylanski 给出有界解存在即可；HIM 的真正贡献在金融建模、可测选择与唯一性路线。
   - target_paper: briand-hu-2008
     target_result: bh2008-cor6
     role: comparison
-    cited_at: 'BH2008 引言（PDF p. 1–2）将 HIM 的生成元列为非凸约束例子'
-    target_location: 'BH2008 (A.2) 与 Corollary 6（arXiv:math/0703423v1, PDF p. 8, 11）'
+    cited_at: BH2008 引言将 HIM 的生成元列为非凸约束例子
+    target_location: BH2008 (A.2) 与 Corollary 6（arXiv:math/0703423v1）
     evidence: original
-    explanation: 'BH2008 假设 z↦f(t,y,z) 凸并以此证明比较/唯一；HIM 的生成元含闭集距离平方，约束集不必凸，故不满足 BH2008 (A.2)(i)。但 HIM 在其特殊结构下用 BMO+Girsanov 仍得到唯一解，说明凸性只是充分条件而非唯一路线。'
-    next_read: '读完 HIM Theorem 7 后看 BH2008 Corollary 6 与 (A.2)(i)，对照两条唯一性路线各自依赖什么结构。'
+    explanation: BH2008 假设 z↦f(t,y,z) 凸并以此证明比较/唯一；HIM 的生成元含闭集距离平方，约束集不必凸，故不满足 BH2008 (A.2)(i)。但 HIM 在其特殊结构下用 BMO+Girsanov 仍得到唯一解，说明凸性只是充分条件而非唯一路线。
+    next_read: 读完 HIM Theorem 7 后看 BH2008 Corollary 6 与 (A.2)(i)，对照两条唯一性路线各自依赖什么结构。
 publish: true
 ---
+
 ## 快速导读
 
 - **研究的问题**：不完全市场里，投资者交易策略被一个**闭但不一定凸**的集合约束时，指数效用最大化的值函数如何表示？最优策略存在吗？是否唯一？
@@ -75,15 +86,15 @@ publish: true
 > p_t^*\in\Pi_{C_t(\omega)}\Big(Z_t+\frac1\alpha\theta_t\Big),\qquad t\in[0,T],\ \mathbb P\text{-a.s.}\tag{8}
 > $$
 >
-> — Hu–Imkeller–Müller (2005), PDF p. 8–9
+> — Hu–Imkeller–Müller (2005)
 
 > **Lemma 11 (Measurable selection).** Let $(a_t)_{t\in[0,T]}$, $(\sigma_t)_{t\in[0,T]}$ be $\mathbb R^{1\times m}$-valued (resp. $\mathbb R^{d\times m}$-valued) predictable stochastic processes, $\tilde C\subset\mathbb R^d$ a closed set and $C_t=\tilde C\sigma_t$, $t\in[0,T]$. (a) The process $d=(\operatorname{dist}(a_t,\tilde C\sigma_t))_{t\in[0,T]}$ is predictable. (b) There exists a predictable process $a^*$ with $a_t^*\in\Pi_{C_t}(a_t)$ for all $t\in[0,T]$.
 >
-> — Hu–Imkeller–Müller (2005), PDF p. 12–13
+> — Hu–Imkeller–Müller (2005)
 
 > **Lemma 12.** Let $(Y,Z)\in H^\infty(\mathbb R)\times H^2(\mathbb R^m)$ be a solution of the BSDE (7), and let $p^*$ be given by Lemma 11 for $a=Z+\frac1\alpha\theta$. Then the processes $\int_0^\cdot Z_s\,dW_s$, $\int_0^\cdot p_s^*\,dW_s$ are $\mathbb P$-BMO martingales.
 >
-> — Hu–Imkeller–Müller (2005), PDF p. 13–14
+> — Hu–Imkeller–Müller (2005)
 
 ## 教学讲义：从效用最大化到距离平方生成元
 
@@ -120,7 +131,7 @@ $$
 
 | 改变 | 后果 | 机制/证据 |
 | --- | --- | --- |
-| 把 $\tilde C$ 从闭集改为任意集合 | 投影可能不存在，$\operatorname{dist}$ 仍可定义但最优策略无法取到；Lemma 11(b) 的核心「存在 $a_t^*\in\Pi_{C_t}$」需要闭性 | 原文 p. 8 明确提到闭性正是为了距离最小值由集合中某个元素实现；Lemma 11 的紧逼近论证依赖闭集（截有界球后紧）。 |
+| 把 $\tilde C$ 从闭集改为任意集合 | 投影可能不存在，$\operatorname{dist}$ 仍可定义但最优策略无法取到；Lemma 11(b) 的核心「存在 $a_t^*\in\Pi_{C_t}$」需要闭性 | 原文明确提到闭性正是为了距离最小值由集合中某个元素实现；Lemma 11 的紧逼近论证依赖闭集（截有界球后紧）。 |
 | 把 $\tilde C$ 从非凸改为凸 | 投影唯一，最优策略唯一；值函数与 BSDE 不变 | 原文在定理前说明凸集时最小化点唯一；Remark 10 说明凸锥情形与 Sekine / El Karoui–Rouge 一致。 |
 | 去掉 $\theta$ 一致有界 | 式 (9) 的二次增长界失效；$f$ 的 BMO/存在估计可能失败 | 证明 (9) 用到 $\operatorname{dist}^2(z+\theta/\alpha,C_t)\le2\vert z\vert ^2+2(\frac1\alpha\vert \theta_t\vert +k_1)^2$；$\theta$ 有界控制第二项。 |
 | $\sigma$ 不满秩或一致椭圆性失败 | 市场风险溢价 $\theta$ 可能不可定义或爆炸；部分对冲/不完全市场结构改变 | 原文假设 $\sigma$ 满秩且一致椭圆；这保证 $\theta=\sigma^{\mathrm{tr}}(\sigma\sigma^{\mathrm{tr}})^{-1}b$ 存在且可积。 |
@@ -155,6 +166,6 @@ $|f(t,z_1)-f(t,z_2)|\le c(1+|z_1|+|z_2|)|z_1-z_2|$ 把生成元差写成 $\beta_
 </details>
 ## 下一步与待核对
 
-- **接着读**：[BH2008 Corollary 6](../../results/bh2008-cor6/) 与 BH2008 的 (A.2)（PDF p. 8）：对照「凸性 + 比较定理」与「BMO + Girsanov」两条唯一性路线。
-- **待核对**：arXiv 稿的 PDF 页码与期刊版 AAP 15(3) 1691–1712 的页码存在固定偏移（arXiv 第 13 页对应期刊版约第 1703 页）；本页全部按 arXiv PDF 1-based 页码标注。Lemma 11 起点在 PDF p. 13、Lemma 12 在 PDF p. 14，已按原文重核。
+- **接着读**：[BH2008 Corollary 6](../../results/bh2008-cor6/) 与 BH2008 的 (A.2)：对照「凸性 + 比较定理」与「BMO + Girsanov」两条唯一性路线。
+- **待核对**：arXiv 稿与期刊版 AAP 15(3) 1691–1712 的编号可能存在偏移，尚未逐处比对；本页按 arXiv 稿的定理与引理编号定位。
 - **应用延伸**：若把约束从闭集改为随机闭集且要求策略可料，需要检查 $C_t=\tilde C\sigma_t$ 的可测性与 Lemma 11 的前提；若负债 $F$ 无界，需把 $H^\infty$ 换成指数可积类，并结合无界终端二次 BSDE 的结果。

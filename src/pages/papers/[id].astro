@@ -71,7 +71,7 @@ const relations = entry.data.relations || [];
             </div>
             <a href={r.href}>打开条目 →</a>
           </div>
-          <h3><a href={r.href}>{r.title}</a></h3>
+          <h3><a href={r.href}><MathText text={r.title} /></a></h3>
           <div class="statement-preview"><MathText text={r.statement} /></div>
           <div class="badge-row">
             {(r.goals || []).map((g) => <Badge text={goalLabel(g)} tone="neutral" />)}
@@ -100,12 +100,12 @@ const relations = entry.data.relations || [];
               <Badge text={rel.role ? roleLabel(rel.role) : '关系'} tone="teal" />
               {targetIds.length === 0 ? <span class="muted">未指定目标</span> : targetIds.map((tid: string) => {
                 const ref = resolveRef(tid);
-                return ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{tid}</span>;
+                return ref ? <a href={ref.href}><MathText text={ref.title} /></a> : <span class="muted">{tid}</span>;
               })}
               {rel.evidence && <Badge text={labelOf(evidenceLabels, rel.evidence)} tone="neutral" />}
             </div>
             {(rel.cited_at || rel.target_location) && (
-              <p class="muted small">{[rel.cited_at, rel.target_location].filter(Boolean).join(' · ')}</p>
+              <p class="muted small"><MathText text={[rel.cited_at, rel.target_location].filter(Boolean).join(' · ')} /></p>
             )}
             {rel.explanation && <p><MathText text={rel.explanation} /></p>}
             {rel.next_read && <p class="small muted">下一步：<MathText text={rel.next_read} /></p>}

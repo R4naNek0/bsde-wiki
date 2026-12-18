@@ -1,5 +1,6 @@
 ---
 import { generated } from '../lib/data';
+import MathText from './MathText.astro';
 import { relationLabel } from '../lib/labels';
 
 interface Props {
@@ -24,7 +25,7 @@ const kindName: Record<string, string> = {
     <ul class="link-list">
       {links.map((link) => (
         <li>
-          <a href={link.fromHref}>{link.fromTitle}</a>
+          <a href={link.fromHref}><MathText text={link.fromTitle} /></a>
           <span class="badge badge-neutral">{kindName[link.fromKind] || link.fromKind}</span>
           <span class="muted small">关系：{relationLabel(link.type)}</span>
         </li>

@@ -54,12 +54,12 @@ const topics = Array.isArray(data.topics) ? data.topics : [];
   <nav class="breadcrumbs" aria-label="面包屑">
     <a href={withBase('/')}>首页</a><span aria-hidden="true">/</span><a href={withBase('/results/')}>结果</a><span aria-hidden="true">/</span>
     {paper && <><a href={paper.href}>{paper.titleZh || paper.title}</a><span aria-hidden="true">/</span></>}
-    <span>{data.title}</span>
+    <span><MathText text={data.title} /></span>
   </nav>
 
   <header class="page-header">
     <p class="eyebrow">Result · {labelOf(resultTypeLabels, generated.results.find((r) => r.id === entry.id)?.resultType)}</p>
-    <h1>{data.title}</h1>
+    <h1><MathText text={data.title} /></h1>
     <div class="meta-line">
       {paper && <a href={paper.href}>{paper.titleZh || paper.title}</a>}
       <span><MathText text={data.location} /></span>
@@ -183,7 +183,7 @@ const topics = Array.isArray(data.topics) ? data.topics : [];
           <div class="relation-item">
             <div class="rel-head">
               <Badge text={rel.type ? relationLabel(rel.type) : '关系'} tone="teal" />
-              {ref ? <a href={ref.href}>{ref.title}</a> : <span class="muted">{rel.target}</span>}
+              {ref ? <a href={ref.href}><MathText text={ref.title} /></a> : <span class="muted">{rel.target}</span>}
             </div>
             {rel.note && <p><MathText text={rel.note} /></p>}
           </div>
@@ -202,7 +202,7 @@ const topics = Array.isArray(data.topics) ? data.topics : [];
   <Backlinks id={entry.id} />
 
   <nav class="meta-line" style="justify-content:space-between;margin-top:1.5rem" aria-label="同论文条目导航">
-    <span>{prev ? <a href={prev.href}>← {prev.title}</a> : <span class="muted">已是本篇第一条</span>}</span>
-    <span>{next ? <a href={next.href}>{next.title} →</a> : <span class="muted">已是本篇最后一条</span>}</span>
+    <span>{prev ? <a href={prev.href}>← <MathText text={prev.title} /></a> : <span class="muted">已是本篇第一条</span>}</span>
+    <span>{next ? <a href={next.href}><MathText text={next.title} /> →</a> : <span class="muted">已是本篇最后一条</span>}</span>
   </nav>
 </Layout>

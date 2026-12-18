@@ -1,13 +1,26 @@
 ---
 id: exponential-transform
 kind: technique
-title: '指数变换与凸化：把二次增长变成线性漂移'
-summary: '用 P=e^{γY} 或 U=e^{γψ(t,|Y|)} 把二次 z 项 |Z|² 吸收进凸函数 H(P) 或线性 PDE，再以比较原理和 ODE 解得到显式先验界。'
-topics: ['quadratic-bsde', 'exponential-transform', 'convexity', 'a-priori-bound']
-related_papers: ['briand-hu-2006', 'briand-hu-2008', 'hu-imkeller-muller-2005']
-related_results: ['bh2006-thm2', 'bh2006-thm7', 'bh2008-prop1', 'bh2008-cor4', 'bh2008-thm5']
+title: 指数变换与凸化：把二次增长变成线性漂移
+summary: 用 P=e^{γY} 或 U=e^{γψ(t,|Y|)} 把二次 z 项 |Z|² 吸收进凸函数 H(P) 或线性 PDE，再以比较原理和 ODE 解得到显式先验界。
+topics:
+  - quadratic-bsde
+  - exponential-transform
+  - convexity
+  - a-priori-bound
+related_papers:
+  - briand-hu-2006
+  - briand-hu-2008
+  - hu-imkeller-muller-2005
+related_results:
+  - bh2006-thm2
+  - bh2006-thm7
+  - bh2008-prop1
+  - bh2008-cor4
+  - bh2008-thm5
 publish: true
 ---
+
 ## 要解决的问题
 
 二次 BSDE 的生成元含 $\frac\gamma2|z|^2$。直接对 $Y$ 做 Itô 估计时，$Z$ 的二次项与未知的 $Z$ 混在一起，无法取期望控制；而对 $|Y|$ 用 Tanaka 又会遇到 $f$ 的符号问题。指数变换把「$z$ 的二次」变成「变换后过程的线性/凸漂移」，从而能使用比较定理与一维 ODE。

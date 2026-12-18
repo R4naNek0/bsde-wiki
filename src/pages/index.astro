@@ -32,7 +32,7 @@ const latestResults = featured.slice(0, 4);
     <h1>BSDE 的结构化知识库</h1>
     <p class="lede">
       把论文中的定义、条件、定理、证明路线与相互关系拆成可检索、可比较、可追溯的知识条目。
-      当前已收录 {stats.papers} 篇论文与 {stats.results} 条结构化结果；每条结果都与原文页码和核对状态绑定，
+      当前已收录 {stats.papers} 篇论文与 {stats.results} 条结构化结果；每条结果都与论文定位和核对状态绑定，
       便于从「问题」而不是从「论文顺序」进入。
     </p>
     <form class="home-search" action={withBase('/search/')} method="get" role="search">
@@ -72,7 +72,7 @@ const latestResults = featured.slice(0, 4);
             <Badge text={r.paperShortTitle || r.paperTitle} tone="teal" />
             <span class="card-meta">{r.location}</span>
           </div>
-          <h3>{r.title}</h3>
+          <h3><MathText text={r.title} /></h3>
           <p class="statement-preview"><MathText text={r.statement} /></p>
         </a>
       ))}

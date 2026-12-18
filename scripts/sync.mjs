@@ -2,7 +2,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
+import { sanitizePublicEntry } from './public-content.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -217,6 +218,15 @@ for (const entry of entries) {
 }
 
 const published = entries.filter((e) => e.publish && e.data.id && publishListSet.has(e.data.id));
+// Entries flagged redact_pages are published without page-number locators or internal source paths.
+for (const entry of published) {
+  if (entry.data.redact_pages === true) {
+    const clean = sanitizePublicEntry(entry);
+    entry.data = clean.data;
+    entry.body = clean.body;
+    entry.redacted = true;
+  }
+}
 const publishedById = new Map(published.map((e) => [e.data.id, e]));
 const publishedSet = new Set(publishedById.keys());
 
@@ -303,8 +313,15 @@ for (const collection of collections) {
 }
 for (const entry of published) {
   const dest = path.join(contentRoot, entry.collection, `${entry.data.id}.md`);
-  const fm = fs.readFileSync(path.join(sourceRoot, entry.collection, entry.file), 'utf8');
-  fs.writeFileSync(dest, stripBom(fm), 'utf8');
+  if (entry.redacted) {
+    const frontmatter = stringify(entry.data, { lineWidth: 0 }).trimEnd();
+    const body = entry.body.replace(/\r\n/g, '\n').trimEnd();
+    const content = body ? `---\n${frontmatter}\n---\n\n${body}\n` : `---\n${frontmatter}\n---\n`;
+    fs.writeFileSync(dest, content, 'utf8');
+  } else {
+    const raw = stripBom(fs.readFileSync(path.join(sourceRoot, entry.collection, entry.file), 'utf8'));
+    fs.writeFileSync(dest, raw, 'utf8');
+  }
   copiedFiles.push(`content/${entry.collection}/${entry.data.id}.md`);
 }
 
@@ -647,6 +664,28 @@ function makeSearchText(item, entry) {
   ];
   return stripForSearch(parts.filter(Boolean).join(' '));
 }
+
+const PLAIN_MATH_WORDS = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η',
+  theta: 'θ', vartheta: 'ϑ', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ',
+  sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω',
+  infty: '∞', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', in: '∈', notin: '∉', subset: '⊂', subseteq: '⊆',
+  cup: '∪', cap: '∩', times: '×', cdot: '·', pm: '±', to: '→', mapsto: '↦', partial: '∂', nabla: '∇', sum: '∑', int: '∫',
+  mathbb: '', mathcal: '', mathrm: '', mathbf: '', text: '', operatorname: '',
+};
+// Plain text for client-rendered search results (no raw TeX delimiters or commands).
+function plainDisplayText(value) {
+  return String(value ?? '')
+    .replace(/\$\$([\s\S]+?)\$\$/g, ' $1 ')
+    .replace(/\$([^$\n]+?)\$/g, ' $1 ')
+    .replace(/\\([A-Za-z]+)/g, (_, name) => (name in PLAIN_MATH_WORDS ? PLAIN_MATH_WORDS[name] + ' ' : ' '))
+    .replace(/[\\{}]/g, ' ')
+    .replace(/[_^]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 const searchIndex = allPublishedViews.map((item) => {
   const entry = publishedById.get(item.id);
   const kindLabel = {
@@ -668,12 +707,15 @@ const searchIndex = allPublishedViews.map((item) => {
   if (item.arxiv) tags.push(item.arxiv);
   if (item.alias) tags.push(item.alias);
   const text = makeSearchText(item, entry);
+  const summary = summaryFor(entry);
   return {
     id: item.id,
     kind: entry.kind,
     kindLabel,
     title: item.title,
-    summary: summaryFor(entry),
+    titleText: plainDisplayText(item.title),
+    summary,
+    summaryText: plainDisplayText(summary),
     href: item.href,
     tags: Array.from(new Set(tags.filter(Boolean))),
     text,
@@ -713,7 +755,8 @@ const report = {
   generatedAt: generated.generatedAt,
   stats,
   errors,
-  warnings,
+  // The public report never identifies draft files or paths.
+  warnings: warnings.map(({ message }) => ({ message })),
   // Only the private workspace report may identify unpublished drafts.
   skippedDrafts: skippedDrafts.map(({ kind, reason }) => ({ kind, reason })),
   copiedFiles,
@@ -723,7 +766,7 @@ const report = {
 fs.mkdirSync(reportDir, { recursive: true });
 const privateReports = path.join(repoRoot, 'workspace', 'reports');
 fs.mkdirSync(privateReports, { recursive: true });
-fs.writeFileSync(path.join(privateReports, 'sync-report.json'), JSON.stringify({ ...report, skippedDrafts }, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(privateReports, 'sync-report.json'), JSON.stringify({ ...report, warnings, skippedDrafts }, null, 2) + '\n', 'utf8');
 fs.writeFileSync(path.join(reportDir, 'sync-report.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
 console.log(`Synced ${published.length} published entries (${stats.papers} papers, ${stats.results} results, ${stats.references} references, ${stats.techniques} techniques, ${stats.applications} applications).`);

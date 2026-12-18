@@ -1,13 +1,25 @@
 ---
 id: unbounded-terminal-quadratic-bsde
 kind: application
-title: '无界终端二次 BSDE：指数效用的负债与风险敏感控制'
-summary: 'BH2006/2008 的无界终端二次 BSDE 适用于指数效用下负债仅具指数矩、或风险敏感控制的场景；BH2008 凸性条件给出比较与唯一性，便于做稳健性/单调比较。'
-topics: ['quadratic-bsde', 'unbounded-terminal', 'exponential-utility', 'risk-sensitive-control']
-related_papers: ['briand-hu-2006', 'briand-hu-2008', 'hu-imkeller-muller-2005']
-related_results: ['bh2006-thm2', 'bh2008-cor6', 'bh2008-prop3', 'bh2008-prop7']
+title: 无界终端二次 BSDE：指数效用的负债与风险敏感控制
+summary: BH2006/2008 的无界终端二次 BSDE 适用于指数效用下负债仅具指数矩、或风险敏感控制的场景；BH2008 凸性条件给出比较与唯一性，便于做稳健性/单调比较。
+topics:
+  - quadratic-bsde
+  - unbounded-terminal
+  - exponential-utility
+  - risk-sensitive-control
+related_papers:
+  - briand-hu-2006
+  - briand-hu-2008
+  - hu-imkeller-muller-2005
+related_results:
+  - bh2006-thm2
+  - bh2008-cor6
+  - bh2008-prop3
+  - bh2008-prop7
 publish: true
 ---
+
 ## 金融对应（方法相似，部分为待探索联系）
 
 指数效用 $\mathbb E[-\exp(-\alpha(\cdot))]$ 的随机控制/效用最大化常导出二次 BSDE 或指数变换后的线性 BSDE。HIM2005 处理有界负债 $F$ 的约束交易；当负债 $F$ 本身无界（如无界赔付、重尾风险），但具有指数矩时，就需要 BH2006/BH2008 的无界终端二次 BSDE。

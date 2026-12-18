@@ -11,6 +11,7 @@ const wsRoot = resolve(root, '..');
 const dist = join(root, 'dist');
 const hasWorkspace = existsSync(join(wsRoot, 'workspace', 'draft'));
 const baseEnv = (process.env.BASE_PATH || '/').replace(/\/+$/, '');
+const EXPECTED = { papers: 11, results: 91, references: 11, techniques: 8, applications: 7, total: 128, htmlPages: 137 };
 function stripBase(pathOnly) {
   if (!baseEnv) return pathOnly;
   if (pathOnly === baseEnv) return '/';
@@ -107,7 +108,7 @@ function parseMd(path) {
 // ---------- 1. Build outputs and required routes ----------
 
 const htmlFiles = walk(dist).filter((f) => f.endsWith('.html'));
-assert(htmlFiles.length === 31, 'dist 包含 31 个 HTML 页面（实际 ' + htmlFiles.length + '）');
+assert(htmlFiles.length === EXPECTED.htmlPages, 'dist 包含 ' + EXPECTED.htmlPages + ' 个 HTML 页面（实际 ' + htmlFiles.length + '）');
 
 const requiredRoutes = [
   'index.html',
@@ -129,16 +130,22 @@ const requiredRoutes = [
   'techniques/exponential-transform/index.html',
   'applications/index.html',
   'applications/exponential-utility-constrained-trading/index.html',
+  'papers/ferrari-laeven-rosazza-gianin-zullino-2026/index.html',
+  'results/flrgz2026-cor3-13/index.html',
+  'results/fht2026u-thm3-13/index.html',
+  'references/bensaid-dumitrescu-matoussi-sabbagh-2026/index.html',
+  'techniques/infimal-cocycle-minimax/index.html',
+  'applications/bsde-ambiguous-discounting-control/index.html',
 ];
 for (const route of requiredRoutes) {
   assert(existsSync(join(dist, route)), '页面存在：/' + route.replace(/index\.html$/, ''));
 }
 
 const generated = JSON.parse(readFileSync(join(root, 'src', 'data', 'generated.json'), 'utf8'));
-assert(generated.stats.totalPublished === 22, 'generated.stats.totalPublished = 22');
-assert(generated.stats.papers === 3 && generated.stats.results === 12, '3 篇论文、12 条结果');
-assert(generated.stats.references === 2 && generated.stats.techniques === 3 && generated.stats.applications === 2, '2 文献、3 方法、2 应用');
-assert(generated.papers.length === 3 && generated.results.length === 12, 'generated 列表长度正确');
+assert(generated.stats.totalPublished === EXPECTED.total, 'generated.stats.totalPublished = ' + EXPECTED.total);
+assert(generated.stats.papers === EXPECTED.papers && generated.stats.results === EXPECTED.results, EXPECTED.papers + ' 篇论文、' + EXPECTED.results + ' 条结果');
+assert(generated.stats.references === EXPECTED.references && generated.stats.techniques === EXPECTED.techniques && generated.stats.applications === EXPECTED.applications, EXPECTED.references + ' 文献、' + EXPECTED.techniques + ' 方法、' + EXPECTED.applications + ' 应用');
+assert(generated.papers.length === EXPECTED.papers && generated.results.length === EXPECTED.results, 'generated 列表长度正确');
 
 for (const [collection, items] of [
   ['papers', generated.papers],
@@ -194,7 +201,12 @@ for (const dir of publishedDirs) {
     contentFiles.push({ dir, file, data: parseMd(join(root, 'content', dir, file)) });
   }
 }
-assert(contentFiles.length === 22, 'site/content 共 22 篇发布源文件');
+assert(contentFiles.length === EXPECTED.total, 'site/content 共 ' + EXPECTED.total + ' 篇发布源文件');
+const pageLeakPattern = /(?:原文)?第\s*\d+(?:[–\-—~,，、]\s*\d+)*\s*页|PDF\s*p\.?\s*\d+|#page=\d+|workspace\/|redact_pages|页码/;
+const contentLeaks = walk(join(root, 'content')).filter((f) => f.endsWith('.md') && pageLeakPattern.test(readFileSync(f, 'utf8')));
+assert(contentLeaks.length === 0, '公开发布副本不含页码、#page 锚点、内部路径或 redact_pages 标记' + (contentLeaks.length ? '：' + contentLeaks.slice(0, 8).join(', ') : ''));
+const metaLeakBlob = readFileSync(join(root, 'src', 'data', 'generated.json'), 'utf8') + readFileSync(join(root, 'reports', 'sync-report.json'), 'utf8');
+assert(!pageLeakPattern.test(metaLeakBlob), '公开索引与同步报告不含页码、内部路径或 redact_pages 标记');
 
 const bh2008Results = generated.results.filter((r) => r.paper === 'briand-hu-2008').map((r) => r.id).sort();
 assert(JSON.stringify(bh2008Results) === JSON.stringify(['bh2008-cor4', 'bh2008-cor6', 'bh2008-prop1', 'bh2008-prop3', 'bh2008-prop7', 'bh2008-thm5']), 'BH2008 的 6 条结果完整');
@@ -202,6 +214,12 @@ const bh2006Results = generated.results.filter((r) => r.paper === 'briand-hu-200
 assert(JSON.stringify(bh2006Results) === JSON.stringify(['bh2006-prop5', 'bh2006-thm2', 'bh2006-thm7']), 'BH2006 的 3 条结果完整且均存在');
 const himResults = generated.results.filter((r) => r.paper === 'hu-imkeller-muller-2005').map((r) => r.id).sort();
 assert(JSON.stringify(himResults) === JSON.stringify(['him2005-lemma11', 'him2005-lemma12', 'him2005-thm7']), 'HIM 的 3 条结果完整');
+const legacyPaperIds = ['briand-hu-2008', 'briand-hu-2006', 'hu-imkeller-muller-2005'];
+assert(generated.results.filter((r) => !legacyPaperIds.includes(r.paper)).length === 79, '新增 8 篇论文共 79 条结果');
+for (const paper of generated.papers) {
+  const ownIds = generated.results.filter((r) => r.paper === paper.id).map((r) => r.id).sort();
+  assert(ownIds.length > 0 && JSON.stringify([...paper.resultIds].sort()) === JSON.stringify(ownIds), '论文页结果列表与结果卡一致：' + paper.id);
+}
 
 for (const id of ['bh2006-thm2', 'bh2006-thm7']) {
   const card = generated.results.find((r) => r.id === id);
@@ -316,7 +334,7 @@ const resultsHtml = readDist('results/index.html');
 for (const id of ['result-search', 'result-paper', 'result-type', 'result-dimension', 'result-noise', 'result-bounded', 'result-integrability', 'result-driver-z', 'result-driver-y', 'result-structure', 'result-goal', 'result-topic', 'result-verification', 'condition-checks', 'check-list', 'result-empty', 'result-empty-clear', 'result-reset', 'result-count']) {
   assert(resultsHtml.includes('id="' + id + '"'), '结果页含控件 #' + id);
 }
-assert((resultsHtml.match(/class="result-item"/g) || []).length === 12, '结果页静态渲染 12 张卡片');
+assert((resultsHtml.match(/class="result-item"/g) || []).length === EXPECTED.results, '结果页静态渲染 ' + EXPECTED.results + ' 张卡片');
 
 const searchHtml = readDist('search/index.html');
 const indexMatch = searchHtml.match(/<script[^>]*id="search-index"[^>]*>([\s\S]*?)<\/script>/);
@@ -330,9 +348,10 @@ if (indexMatch) {
     assert(false, 'search-index JSON 可解析：' + err.message);
   }
 }
-assert(searchIndex.length === 22, 'search-index 含 22 条发布条目（实际 ' + searchIndex.length + '）');
-assert(new Set(searchIndex.map((x) => x.id)).size === 22, 'search-index ID 无重复');
+assert(searchIndex.length === EXPECTED.total, 'search-index 含 ' + EXPECTED.total + ' 条发布条目（实际 ' + searchIndex.length + '）');
+assert(new Set(searchIndex.map((x) => x.id)).size === EXPECTED.total, 'search-index ID 无重复');
 assert(searchIndex.every((x) => x.title && x.summary && x.href), 'search-index 每条含 title/summary/href');
+assert(searchIndex.every((x) => x.titleText && x.summaryText && !/[\\$]/.test(x.titleText + ' ' + x.summaryText)), 'search-index 提供无原始 TeX 的纯文本标题与摘要');
 const missingSearchTargets = searchIndex.filter((x) => {
   const path = stripBase(x.href.split('?')[0]);
   const rel = path.replace(/^\/+/, '').replace(/\/$/, '');
@@ -449,8 +468,8 @@ function createHarness(html, initialSearch = '') {
 }
 
 const h = createHarness(resultsHtml);
-assert(h.items.length === 12, 'DOM 模拟：结果页初始化 12 张卡片');
-assert(h.visibleIds().length === 12, 'DOM 模拟：初始显示全部 12 条');
+assert(h.items.length === EXPECTED.results, 'DOM 模拟：结果页初始化 ' + EXPECTED.results + ' 张卡片');
+assert(h.visibleIds().length === EXPECTED.results, 'DOM 模拟：初始显示全部 ' + EXPECTED.results + ' 条');
 assert(h.presets.length === 4, 'DOM 模拟：存在 4 个快捷反查按钮');
 const presetNames = h.presets.map((p) => p._preset).sort();
 assert(JSON.stringify(presetNames) === JSON.stringify(['clear', 'quadratic-scalar', 'unbounded-unique', 'utility-incomplete']), '快捷按钮名称完整');
@@ -471,12 +490,13 @@ for (const frag of ['终端指数矩', '凸性或其它结构条件', '维数与
 
 h.dispatch(h.presets.find((p) => p._preset === 'unbounded-unique'), 'click');
 vis = h.visibleIds();
-assert(JSON.stringify(vis) === JSON.stringify(['bh2008-cor6']), '预设「无界终端 + 唯一性」精确得到 bh2008-cor6（实际 ' + JSON.stringify(vis) + '）');
+assert(vis.includes('bh2008-cor6'), '预设「无界终端 + 唯一性」包含 bh2008-cor6');
+assert(vis.length > 0 && vis.every((id) => h.byId.get(id).dataset.bounded === 'unbounded_allowed' && (' ' + (h.byId.get(id).dataset.goals || '') + ' ').includes(' uniqueness ')), '预设「无界终端 + 唯一性」所有可见结果均满足筛选条件');
 assert(h.getLastUrl().includes('bounded=unbounded_allowed') && h.getLastUrl().includes('goal=uniqueness'), '预设操作同步 URL 查询参数');
-assert(h.getEl('result-count').textContent.includes('显示 1 / 12'), '结果计数更新为 显示 1 / 12');
+assert(h.getEl('result-count').textContent.includes('显示 ' + vis.length + ' / ' + EXPECTED.results), '结果计数更新为 显示 ' + vis.length + ' / ' + EXPECTED.results);
 
 h.dispatch(h.getEl('result-reset'), 'click');
-assert(h.visibleIds().length === 12 && qEl.value === '', '重置按钮清空条件并恢复 12 条');
+assert(h.visibleIds().length === EXPECTED.results && qEl.value === '', '重置按钮清空条件并恢复 ' + EXPECTED.results + ' 条');
 assert(h.getLastUrl() === baseEnv + '/results/', '重置后 URL 清除查询参数');
 
 qEl.value = '不存在的条件组合xyz';
@@ -484,7 +504,7 @@ h.dispatch(qEl, 'input');
 assert(h.visibleIds().length === 0, '无匹配查询显示 0 条');
 assert(h.getEl('result-empty').classList.contains('is-visible'), '无匹配时显示空状态');
 h.dispatch(h.getEl('result-empty-clear'), 'click');
-assert(h.visibleIds().length === 12 && qEl.value === '', '空状态「清除条件」恢复全部结果');
+assert(h.visibleIds().length === EXPECTED.results && qEl.value === '', '空状态「清除条件」恢复全部结果');
 assert(!h.getEl('result-empty').classList.contains('is-visible'), '清除后隐藏空状态');
 
 h.dispatch(h.presets.find((p) => p._preset === 'utility-incomplete'), 'click');
@@ -501,7 +521,8 @@ assert(vis.length > 0 && vis.every((id) => h.byId.get(id).dataset.bounded === 'u
 
 const h2 = createHarness(resultsHtml, '?bounded=unbounded_allowed&goal=uniqueness');
 const vis2 = h2.visibleIds();
-assert(JSON.stringify(vis2) === JSON.stringify(['bh2008-cor6']), '从 URL 初始加载时自动还原筛选条件得到 bh2008-cor6');
+assert(vis2.includes('bh2008-cor6'), '从 URL 初始加载时自动还原筛选条件包含 bh2008-cor6');
+assert(vis2.length > 0 && vis2.every((id) => h2.byId.get(id).dataset.bounded === 'unbounded_allowed' && (' ' + (h2.byId.get(id).dataset.goals || '') + ' ').includes(' uniqueness ')), 'URL 初始筛选结果均满足条件');
 assert(h2.getEl('result-bounded').value === 'unbounded_allowed' && h2.getEl('result-goal').value === 'uniqueness', 'URL 参数回填至少两个下拉框');
 
 // ---------- 7. 同步脚本：幂等、稳定、发布清单 ----------
@@ -517,7 +538,7 @@ function snapshotContent() {
 if (hasWorkspace) {
   const beforeSync = snapshotContent();
   const syncOut = execFileSync(process.execPath, ['scripts/sync.mjs'], { cwd: root, encoding: 'utf8' });
-  assert(syncOut.includes('Synced 22 published entries'), 'sync 报告同步 22 篇发布条目');
+  assert(syncOut.includes('Synced ' + EXPECTED.total + ' published entries'), 'sync 报告同步 ' + EXPECTED.total + ' 篇发布条目');
   const allowed = YAML.parse(readFileSync(join(wsRoot, 'workspace', 'publish-list.yml'), 'utf8'));
   const excluded = ['papers', 'results', 'references', 'techniques', 'applications'].flatMap((collection) => {
     const dir = join(wsRoot, 'workspace', 'draft', collection);
@@ -532,7 +553,9 @@ if (hasWorkspace) {
   const report = JSON.parse(readFileSync(join(root, 'reports', 'sync-report.json'), 'utf8'));
   assert(report.errors && report.errors.length === 0, 'sync-report.json 无校验错误');
   const localReport = JSON.parse(readFileSync(join(wsRoot, 'workspace', 'reports', 'sync-report.json'), 'utf8'));
-  assert(report.stats?.totalPublished === 22 && report.stats.draftsSkipped === excluded.length, '同步报告的跳过数与工作区相符');
+  assert(report.stats?.totalPublished === EXPECTED.total && report.stats.draftsSkipped === excluded.length, '同步报告的跳过数与工作区相符');
+  assert(Array.isArray(report.warnings) && report.warnings.every((x) => !x.file && !String(x.message || '').includes('workspace/')), '公开报告警告不记录草稿路径');
+  assert(Array.isArray(report.publishes) && report.publishes.length === EXPECTED.total, '公开报告记录 ' + EXPECTED.total + ' 条发布条目');
   assert(JSON.stringify(localReport.skippedDrafts.map((x) => x.id).sort()) === JSON.stringify(excluded), '本地报告逐项匹配未发布条目');
   assert(report.skippedDrafts.every((x) => !x.id && !x.file), '公开报告不记录草稿编号或路径');
   assert(excluded.every((id) => !generated.searchIndex.some((item) => item.id === id)), '所有未发布条目均排除在检索索引外');
@@ -555,10 +578,11 @@ assert(homeVisible.includes(generated.stats.papers + ' 篇论文'), '首页论�
 assert(homeVisible.includes(generated.stats.results + ' 条结构化结果'), '首页结果数量来自数据统计（' + generated.stats.results + ' 条）');
 assert(homeVisible.includes('当前已收录 ' + generated.stats.papers + ' 篇论文与 ' + generated.stats.results + ' 条结构化结果'), '首页导语统计与 generated.stats 一致');
 
-assert(generated.comparisonRows.length === 12, '核心结果对比表含 12 行');
+assert(generated.comparisonRows.length === EXPECTED.results, '核心结果对比表含 ' + EXPECTED.results + ' 行');
 for (const row of generated.comparisonRows) {
   assert(/[\u4e00-\u9fff]/.test(row.paperTitleZh || ''), '对比表行含中文论文标题：' + row.id);
-  assert(/[\u4e00-\u9fff]/.test(row.location || '') && (row.location || '').includes('原文第'), '对比表行为中文定位：' + row.id);
+  assert(/[\u4e00-\u9fff]/.test(row.location || ''), '对比表行为中文定位：' + row.id);
+  assert(!/(?:原文)?第\s*\d+(?:[–\-—~]\s*\d+)?\s*页|PDF\s*p\.?\s*\d+|#page=\d+/.test(row.location || ''), '对比表行定位不含页码：' + row.id);
   assert(/[\u4e00-\u9fff]/.test(row.title || ''), '对比表行标题中文优先：' + row.id);
 }
 const tableMatch = homeHtml.match(/<table[\s\S]*?<\/table>/);
@@ -584,6 +608,7 @@ for (const collection of ['results', 'papers', 'techniques', 'applications']) {
     assert(html.includes('class="katex"'), '详情页公式已渲染：/' + collection + '/' + item.id + '/');
     assert(!text.includes('$'), '详情页无外露 $ 数学定界符：/' + collection + '/' + item.id + '/');
     assert(!/([A-Za-z0-9])\*|\\[a-zA-Z]+|[A-Za-z]_[A-Za-z0-9]/.test(text), '详情页无外露原始数学标记：/' + collection + '/' + item.id + '/');
+    assert(!/(?:原文)?第\s*\d+(?:[–\-—~]\s*\d+)?\s*页|PDF\s*p\.?\s*\d+|#page=\d+|workspace\/|页码/.test(text), '详情页可读文本不含页码或内部路径：/' + collection + '/' + item.id + '/');
   }
 }
 assert(!JSON.stringify(generated.applications).includes('\\frac{\\alpha}{1}'), '应用公式笔误已修正（alpha^2/2）');

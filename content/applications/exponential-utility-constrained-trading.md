@@ -1,13 +1,23 @@
 ---
 id: exponential-utility-constrained-trading
 kind: application
-title: '指数效用最大化与闭（非凸）交易约束'
-summary: 'HIM2005：不完全市场、策略取值于闭但不一定凸的集合时，用 R_t^p=−exp(−α(X_t^p−Y_t)) 的上鞅/鞅性质构造最优策略，值函数由唯一的二次 BSDE 解决定。'
-topics: ['utility-maximization', 'exponential-utility', 'incomplete-markets', 'constrained-trading']
-related_papers: ['hu-imkeller-muller-2005', 'briand-hu-2008']
-related_results: ['him2005-thm7', 'him2005-lemma11', 'him2005-lemma12']
+title: 指数效用最大化与闭（非凸）交易约束
+summary: HIM2005：不完全市场、策略取值于闭但不一定凸的集合时，用 R_t^p=−exp(−α(X_t^p−Y_t)) 的上鞅/鞅性质构造最优策略，值函数由唯一的二次 BSDE 解决定。
+topics:
+  - utility-maximization
+  - exponential-utility
+  - incomplete-markets
+  - constrained-trading
+related_papers:
+  - hu-imkeller-muller-2005
+  - briand-hu-2008
+related_results:
+  - him2005-thm7
+  - him2005-lemma11
+  - him2005-lemma12
 publish: true
 ---
+
 ## 问题怎么变成 BSDE
 
 - 市场：$dS_t/S_t=\sigma_t(dW_t+\theta_tdt)$，无风险利率 0，$\sigma$ 一致椭圆；$\theta$ 为有界市场价格风险。

@@ -18,9 +18,9 @@ import { generated } from '../lib/data';
     </ol>
 
     <h2>核对状态与发布边界</h2>
-    <p>每个结果带有 <code>verification</code> 与页码定位（<code>location</code> + 原文 PDF 链接）。只有 <code>publish: true</code> 的条目会进入 <code>site/content/</code>、对比表和搜索索引；未发布草稿保留在 <code>workspace/draft/</code> 中，不随站点发布。</p>
+    <p>每个结果带有 <code>verification</code> 与定位（<code>location</code> + 原文链接）；定位以定理、命题、公式或节号为准，不依赖页码。标记 <code>redact_pages: true</code> 的新条目在同步为公开副本时，会自动移除页码定位、<code>#page=</code> 锚点与本地源文件路径。只有 <code>publish: true</code> 且列入发布清单的条目会进入 <code>site/content/</code>、对比表和搜索索引；未发布草稿保留在工作区，不随站点发布。</p>
     <ul>
-      <li><strong>已核对原文</strong>（<code>verified_original</code>）：已对照论文原文（PDF 页码）核对。</li>
+      <li><strong>已核对原文</strong>（<code>verified_original</code>）：已对照论文原文或作者源稿核对陈述与证明步骤，以定理、命题、公式等编号定位。</li>
       <li><strong>仅转述待核对</strong>（<code>cited_only</code>）：仅由引用论文转述，尚未核对原文献。</li>
     </ul>
 
@@ -30,6 +30,6 @@ import { generated } from '../lib/data';
 npm run test     # 运行结构、发布边界与链接检查
 npm run build    # 生成静态站点到 dist/
 npm run preview  # 本地预览构建结果</code></pre>
-    <p>公开推送与部署尚未配置；当前仅支持本地构建和预览。</p>
+    <p>站点通过 GitHub Actions 构建并部署到 GitHub Pages：<a href="https://r4nanek0.github.io/bsde-wiki/" target="_blank" rel="noreferrer">https://r4nanek0.github.io/bsde-wiki/</a>。</p>
   </section>
 </Layout>

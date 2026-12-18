@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/url';
+import { plainMathText } from '../lib/math';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 
@@ -10,6 +11,9 @@ interface Props {
   wide?: boolean;
 }
 const { title, description = 'BSDE Wiki：倒向随机微分方程的结构化知识站点', active = '', wide = false } = Astro.props;
+const safePlain = (value: string, fallback: string) => plainMathText(value).replace(/</g, '＜').replace(/>/g, '＞') || fallback;
+const plainTitle = safePlain(title, 'BSDE Wiki');
+const plainDescription = safePlain(description, 'BSDE Wiki：倒向随机微分方程的结构化知识站点');
 const nav = [
   { href: withBase('/papers/'), label: '论文', key: 'papers' },
   { href: withBase('/results/'), label: '结果', key: 'results' },
@@ -24,10 +28,10 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={plainDescription} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <title>{title} · BSDE Wiki</title>
+    <title>{plainTitle} · BSDE Wiki</title>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>

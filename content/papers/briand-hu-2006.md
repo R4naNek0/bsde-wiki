@@ -1,38 +1,46 @@
 ---
-
 id: briand-hu-2006
 kind: paper
-title: 'BSDE with quadratic growth and unbounded terminal value'
-title_zh: '具有二次增长与无界终端值的倒向随机微分方程（BSDE）'
-short_title: 'Briand–Hu 2006'
-authors: ['Philippe Briand', 'Ying Hu']
+title: BSDE with quadratic growth and unbounded terminal value
+title_zh: 具有二次增长与无界终端值的倒向随机微分方程（BSDE）
+short_title: Briand–Hu 2006
+authors:
+  - Philippe Briand
+  - Ying Hu
 year: 2006
-doi: '10.1007/s00440-006-0497-0'
-arxiv: 'math/0504002'
-version: 'arXiv:math/0504002v1 (2005-04-01); 期刊版 PTRF 136 (2006) 604–618。本页编号与页码按 arXiv 稿，期刊版未逐处比对。'
-venue: 'Probability Theory and Related Fields 136 (2006), 604–618'
-source_url: 'https://arxiv.org/pdf/math/0504002'
-topics: ['quadratic-bsde', 'unbounded-terminal', 'exponential-moments', 'comparison-theorem']
-results: ['bh2006-thm2', 'bh2006-prop5', 'bh2006-thm7']
+doi: 10.1007/s00440-006-0497-0
+arxiv: math/0504002
+version: arXiv:math/0504002v1 (2005-04-01)；期刊版 PTRF 136 (2006) 604–618。
+venue: Probability Theory and Related Fields 136 (2006), 604–618
+source_url: https://arxiv.org/pdf/math/0504002
+topics:
+  - quadratic-bsde
+  - unbounded-terminal
+  - exponential-moments
+  - comparison-theorem
+results:
+  - bh2006-thm2
+  - bh2006-prop5
+  - bh2006-thm7
 relations:
   - target_paper: hu-imkeller-muller-2005
     target_result: him2005-thm7
     role: comparison
-    cited_at: '本页分析；两文都处理二次 BSDE，但生成元结构与假设不同'
-    target_location: 'HIM2005 Theorem 7（arXiv:math/0508448v1, PDF p. 8–9）'
+    cited_at: 本页分析；两文都处理二次 BSDE，但生成元结构与假设不同
+    target_location: HIM2005 Theorem 7（arXiv:math/0508448v1）
     evidence: analysis
-    explanation: 'HIM 的生成元是闭集距离平方加线性项，本文是线性 y 增长 + 一般二次 z 增长；HIM 用 BMO+Girsanov 证唯一性，本文只证存在且不给唯一性。两者是互补的证明路线。'
-    next_read: '对照读 HIM Theorem 7 的生成元 (7) 与本文 (H1)，看「一般二次生成元」和「特殊非凸生成元」各自能拿到什么。'
+    explanation: HIM 的生成元是闭集距离平方加线性项，本文是线性 y 增长 + 一般二次 z 增长；HIM 用 BMO+Girsanov 证唯一性，本文只证存在且不给唯一性。两者是互补的证明路线。
+    next_read: 对照读 HIM Theorem 7 的生成元 (7) 与本文 (H1)，看「一般二次生成元」和「特殊非凸生成元」各自能拿到什么。
   - target_paper: kobylanski-2000
-    target_result: null
     role: proof
-    cited_at: 'Theorem 2 证明（PDF p. 6–7）与 Lemma 3'
-    target_location: 'Kobylanski (2000) Theorem 2.3（本文以 [Kob00] 引用，未核对原书页码）'
+    cited_at: Theorem 2 证明与 Lemma 3
+    target_location: Kobylanski (2000) Theorem 2.3（本文以 [Kob00] 引用，未核对原书）
     evidence: citing_paper
-    explanation: '本文在终端截断后，对每个有界问题调用 Kobylanski 的有界终端二次 BSDE 结果，再通过单调极限和先验估计收回无界终端。'
-    next_read: '只需知道 Kobylanski 给出有界终端的存在与比较；本文真正新增的是先验估计与截断回收。'
+    explanation: 本文在终端截断后，对每个有界问题调用 Kobylanski 的有界终端二次 BSDE 结果，再通过单调极限和先验估计收回无界终端。
+    next_read: 只需知道 Kobylanski 给出有界终端的存在与比较；本文真正新增的是先验估计与截断回收。
 publish: true
 ---
+
 ## 快速导读
 
 - **研究的问题**：生成元关于 $z$ 二次增长、关于 $y$ 线性增长，终端 $\xi$ 无界但只有指数矩时，BSDE 是否仍有解？
@@ -59,7 +67,6 @@ publish: true
 | BH2006 Proposition 5 | $f$ 关于 $y$ 单调（常数 $\mu$）、关于 $z$ Lipschitz（常数 $\lambda$）；$(Y-Y')^+\in\mathcal S$ | 若 $\xi\le\xi'$、$f\le f'$，则 $Y\le Y'$ | **扩展比较**：不需要 $(Y-Y')$ 有界，只要正部属于 $\mathcal S$ |
 | BH2006 Theorem 7 | (H1') $\vert f\vert \le h(\vert y\vert )+\frac\gamma2\vert z\vert ^2$，$h$ 非减凸、$\int^\infty du/h(u)=\infty$、$\sup e^{-\gamma y}h(y)<\infty$；(H2') $\varphi_0(\vert \xi\vert )$ 可积 | 至少一个解，满足双边 $\varphi_t$ 估计 | 允许 $y$ 方向超线性增长，例如 $h(y)=\alpha(y+e)\ln(y+e)$ |
 
-
 ## 原文节录
 
 > **(H1)** There exist $\alpha\ge0$, $\beta\ge0$ and $\gamma>0$ such that $\mathbb P$-a.s. $\forall t\in[0,T]$, $(y,z)\mapsto f(t,y,z)$ is continuous, $\forall(t,y,z)\in[0,T]\times\mathbb R\times\mathbb R^d$, $|f(t,y,z)|\le\alpha+\beta|y|+\frac\gamma2|z|^2$.
@@ -68,7 +75,7 @@ publish: true
 >
 > **(H3)** $\exists\lambda>\gamma e^{\beta T}$, $\mathbb E\big[e^{\lambda|\xi|}\big]<+\infty$.
 >
-> — Briand–Hu (2006), PDF p. 4
+> — Briand–Hu (2006)
 
 > **Theorem 2.** Let the assumptions (H1) and (H2) hold. Then the BSDE (1) has at least a solution $(Y,Z)$ such that:
 >
@@ -78,15 +85,15 @@ publish: true
 >
 > If moreover, (H3) holds, then $Z$ belongs to $M^2$.
 >
-> — Briand–Hu (2006), PDF p. 6
+> — Briand–Hu (2006)
 
 > **Proposition 5.** Let $(Y,Z)$ be a solution to BSDE$(\xi,f)$ and $(Y',Z')$ be a solution to BSDE$(\xi',f')$. We assume that $\xi\le\xi'$ and that $f$ satisfies, for some constants $\mu$ and $\lambda$, $\mathbb P$–a.s. $(y-y')\cdot(f(t,y,z)-f(t,y',z))\le\mu|y-y'|^2$; $|f(t,y,z)-f(t,y,z')|\le\lambda|z-z'|$; If $(Y-Y')^+$ belongs to $\mathcal S$, then $\mathbb P$–a.s. $Y_t\le Y'_t$.
 >
-> — Briand–Hu (2006), PDF p. 11
+> — Briand–Hu (2006)
 
 > **Theorem 7.** Let assumptions (H1') and (H2') hold. Then the BSDE (1) has at least a solution $(Y,Z)$ such that: $-\frac1\gamma\ln\mathbb E(\varphi_t(\xi)\mid\mathcal F_t)\le Y_t\le\frac1\gamma\ln\mathbb E(\varphi_t(\xi)\mid\mathcal F_t)$.
 >
-> — Briand–Hu (2006), PDF p. 14。**核对提示**：arXiv 原文下界印作 $\varphi_t(\xi)$，与全篇的对称性及 Theorem 2 不一致，按应读作 $\varphi_t(-\xi)$ 理解，待与期刊版核对。
+> — Briand–Hu (2006)。**核对提示**：arXiv 原文下界印作 $\varphi_t(\xi)$，与全篇的对称性及 Theorem 2 不一致，按应读作 $\varphi_t(-\xi)$ 理解，待与期刊版核对。
 
 ## 教学讲义：存在性怎么被拆成可处理的几步
 
@@ -173,5 +180,5 @@ Theorem 2 的证明只构造了一个解（截断解的单调整极限），没�
 ## 下一步与待核对
 
 - **接着读**：[BH2008 Theorem 5](../../results/bh2008-thm5/) 与 [Corollary 6](../../results/bh2008-cor6/)：看凸性如何把「存在」升级为「比较 + 唯一」；[HIM Theorem 7](../../results/him2005-thm7/)：看非凸约束生成元如何另走 BMO+Girsanov。
-- **待核对**：Theorem 7 的下界在 arXiv 文本中印作 $\varphi_t(\xi)$，疑为笔误（应为 $\varphi_t(-\xi)$）；期刊版 PTRF 136 (2006) 604–618 的编号与页码是否与 arXiv v1 相同，尚未逐处比对。
+- **待核对**：Theorem 7 的下界在 arXiv 文本中印作 $\varphi_t(\xi)$，疑为笔误（应为 $\varphi_t(-\xi)$）；期刊版 PTRF 136 (2006) 604–618 的编号是否与 arXiv v1 相同，尚未逐处比对。
 - **可做的扩展**：把 (H3) 的单个 $\lambda$ 与 Theorem 2 的 $Z\in M^2$ 结合，检查 $Z$ 在更高 $M^p$ 中的可积性；本文没有给出任意阶 $p$ 的结论，BH2008 Corollary 4 在单调性假设下给出了 $Z\in M^p$。

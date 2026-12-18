@@ -1,13 +1,24 @@
 ---
 id: truncation-localization
 kind: technique
-title: '截断—局部化—单调极限：从有界终端回收无界终端'
-summary: '先把终端与生成元截断成有界问题，用 Kobylanski 有界理论取最小解；再用独立于截断的先验界与停时局部化，通过单调极限拼回无界问题的解。'
-topics: ['quadratic-bsde', 'unbounded-terminal', 'localization', 'monotone-limit']
-related_papers: ['briand-hu-2006', 'briand-hu-2008']
-related_results: ['bh2006-thm2', 'bh2006-thm7', 'bh2008-prop3', 'bh2008-prop7']
+title: 截断—局部化—单调极限：从有界终端回收无界终端
+summary: 先把终端与生成元截断成有界问题，用 Kobylanski 有界理论取最小解；再用独立于截断的先验界与停时局部化，通过单调极限拼回无界问题的解。
+topics:
+  - quadratic-bsde
+  - unbounded-terminal
+  - localization
+  - monotone-limit
+related_papers:
+  - briand-hu-2006
+  - briand-hu-2008
+related_results:
+  - bh2006-thm2
+  - bh2006-thm7
+  - bh2008-prop3
+  - bh2008-prop7
 publish: true
 ---
+
 ## 为什么不能直接取极限
 
 无界终端 $\xi$ 时，二次 BSDE 的标准有界终端理论（Kobylanski 2000，Theorem 2.3）不能直接用。把 $\xi$ 换成 $\xi\wedge n$ 后每个 $n$ 都有有界解 $(Y^n,Z^n)$，但需要回答两件事：

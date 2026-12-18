@@ -1,54 +1,65 @@
 ---
-
 id: briand-hu-2008
 kind: paper
-title: 'Quadratic BSDEs with convex generators and unbounded terminal conditions'
-title_zh: '凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）'
-short_title: 'Briand–Hu 2008'
-authors: ['Philippe Briand', 'Ying Hu']
+title: Quadratic BSDEs with convex generators and unbounded terminal conditions
+title_zh: 凸生成元与无界终端条件下的二次倒向随机微分方程（BSDE）
+short_title: Briand–Hu 2008
+authors:
+  - Philippe Briand
+  - Ying Hu
 year: 2008
-doi: '10.1007/s00440-007-0093-y'
-arxiv: 'math/0703423'
-version: 'arXiv:math/0703423v1 (2007-03-14); 期刊版 PTRF 141 (2008) 543–567。本页编号与页码均按 arXiv 稿，期刊版未逐处比对。'
-venue: 'Probability Theory and Related Fields 141 (2008), 543–567'
-source_url: 'https://arxiv.org/pdf/math/0703423'
-topics: ['quadratic-bsde', 'convex-generator', 'unbounded-terminal', 'comparison-theorem', 'uniqueness']
-results: ['bh2008-prop1', 'bh2008-prop3', 'bh2008-cor4', 'bh2008-thm5', 'bh2008-cor6', 'bh2008-prop7']
+doi: 10.1007/s00440-007-0093-y
+arxiv: math/0703423
+version: arXiv:math/0703423v1 (2007-03-14)；期刊版 PTRF 141 (2008) 543–567。
+venue: Probability Theory and Related Fields 141 (2008), 543–567
+source_url: https://arxiv.org/pdf/math/0703423
+topics:
+  - quadratic-bsde
+  - convex-generator
+  - unbounded-terminal
+  - comparison-theorem
+  - uniqueness
+results:
+  - bh2008-prop1
+  - bh2008-prop3
+  - bh2008-cor4
+  - bh2008-thm5
+  - bh2008-cor6
+  - bh2008-prop7
 relations:
   - target_paper: briand-hu-2006
     target_result: bh2006-thm2
     role: background
-    cited_at: '引言（PDF p. 2）；参考文献 [3]'
-    target_location: 'BH2006 Theorem 2（arXiv:math/0504002v1, PDF p. 6）'
+    cited_at: 引言；参考文献 [3]
+    target_location: BH2006 Theorem 2（arXiv:math/0504002v1）
     evidence: original
-    explanation: '2006 年论文在 (H1),(H2) 下证明二次增长 BSDE 至少有一个解，但没有唯一性结论，且对 y 只允许线性增长。本文用凸性换得比较与唯一性，并在 (A.1) 下允许 y 方向非 Lipschitz 增长（仍需单调性）。'
-    next_read: '读 BH2006 的 (H1),(H2) 与 Theorem 2 的陈述即可接上本文；若只想抓核心，先看那里「存在但未证唯一」的空缺。'
+    explanation: 2006 年论文在 (H1),(H2) 下证明二次增长 BSDE 至少有一个解，但没有唯一性结论，且对 y 只允许线性增长。本文用凸性换得比较与唯一性，并在 (A.1) 下允许 y 方向非 Lipschitz 增长（仍需单调性）。
+    next_read: 读 BH2006 的 (H1),(H2) 与 Theorem 2 的陈述即可接上本文；若只想抓核心，先看那里「存在但未证唯一」的空缺。
   - target_paper: kobylanski-2000
-    target_result: null
     role: proof
-    cited_at: 'Proposition 3 / Corollary 4 的证明（PDF p. 5–7）'
-    target_location: 'Kobylanski (2000) 的经典有界终端二次 BSDE 结果（本文经 Lemma 2 转述，具体定理号未在原文核对）'
+    cited_at: Proposition 3 / Corollary 4 的证明
+    target_location: Kobylanski (2000) 的经典有界终端二次 BSDE 结果（本文经 Lemma 2 转述，具体定理号未在原文核对）
     evidence: citing_paper
-    explanation: '本文处理截断后的有界终端问题时，直接调用 Kobylanski 关于有界解存在与比较的结论；这是无界终端逼近的桥墩。'
-    next_read: '只需先知道它的适用范围：有界终端、连续且关于 z 二次增长的生成元，能给出有界解；精确定理号待补录时回查。'
+    explanation: 本文处理截断后的有界终端问题时，直接调用 Kobylanski 关于有界解存在与比较的结论；这是无界终端逼近的桥墩。
+    next_read: 只需先知道它的适用范围：有界终端、连续且关于 z 二次增长的生成元，能给出有界解；精确定理号待补录时回查。
   - target_paper: hu-imkeller-muller-2005
     target_result: him2005-thm7
     role: background
-    cited_at: '引言（PDF p. 1–2）；参考文献 [8]'
-    target_location: 'HIM2005 Theorem 7 与式 (7)（arXiv:math/0508448v1, PDF p. 8）'
+    cited_at: 引言；参考文献 [8]
+    target_location: HIM2005 Theorem 7 与式 (7)（arXiv:math/0508448v1）
     evidence: original
-    explanation: '引言将金融约束下的效用最大化列为二次 BSDE 的应用来源；HIM 的生成元含到闭集的距离平方，约束集不必凸，因此 HIM 情形并不满足本文 (A.2)(i) 的凸性，不能直接套用本文唯一性定理。'
-    next_read: '若从金融进入，读 HIM 的式 (7)、(9) 与 Theorem 7；注意正负号约定不同，且其唯一性走 BMO+Girsanov 而非凸性比较。'
+    explanation: 引言将金融约束下的效用最大化列为二次 BSDE 的应用来源；HIM 的生成元含到闭集的距离平方，约束集不必凸，因此 HIM 情形并不满足本文 (A.2)(i) 的凸性，不能直接套用本文唯一性定理。
+    next_read: 若从金融进入，读 HIM 的式 (7)、(9) 与 Theorem 7；注意正负号约定不同，且其唯一性走 BMO+Girsanov 而非凸性比较。
   - target_paper: pardoux-peng-1990
-    target_result: null
     role: background
-    cited_at: '引言（PDF p. 1）'
-    target_location: 'Pardoux–Peng (1990) 的 L² 存在唯一性框架（书目据本文与 HIM 参考文献，未核对原文）'
+    cited_at: 引言
+    target_location: Pardoux–Peng (1990) 的 L² 存在唯一性框架（书目据本文与 HIM 参考文献，未核对原文）
     evidence: citing_paper
-    explanation: 'Pardoux–Peng 的经典结果要求生成元关于 (y,z) Lipschitz、终端 L²；本文研究的二次 z 增长与无界终端都超出该范围，这正是问题所在。'
-    next_read: '记住对照基线即可：Lipschitz 生成元 + L² 终端 ⇒ 唯一解；不必先通读全文。'
+    explanation: Pardoux–Peng 的经典结果要求生成元关于 (y,z) Lipschitz、终端 L²；本文研究的二次 z 增长与无界终端都超出该范围，这正是问题所在。
+    next_read: 记住对照基线即可：Lipschitz 生成元 + L² 终端 ⇒ 唯一解；不必先通读全文。
 publish: true
 ---
+
 ## 快速导读
 
 - **研究的问题**：当生成元关于 $z$ 至多二次增长、终端值 $\xi$ 可能无界时，二次 BSDE 什么时候有解、解是否唯一、能否比较？
@@ -83,11 +94,11 @@ publish: true
 
 > **Theorem 5 (Comparison theorem).** Let $(Y, Z)$ be a solution to (1) and $(Y', Z')$ be a solution to the BSDE associated to the terminal condition $\xi'$ and to the generator $f'$ such that both $Y$ and $Y'$ belongs to $\mathcal E$, namely, $\forall \lambda>0$, $\mathbb E[e^{\lambda Y^*}+e^{\lambda {Y'}^*}]<+\infty$. We assume that, $\mathbb P$-a.s., $\xi\le\xi'$, $\forall (t,y,z)\in[0,T]\times\mathbb R\times\mathbb R^d$, $f(t,y,z)\le f'(t,y,z)$. If $f$ verifies (A.2), then $\mathbb P$-a.s., for each $t\in[0,T]$, $Y_t\le Y'_t$. If moreover, $Y_0=Y'_0$, then $\mathbb P(\xi'-\xi=0,\ \int_0^T(f'-f)(t,Y'_t,Z'_t)\,dt=0)>0$.
 >
-> — Briand–Hu (2008), PDF p. 9
+> — Briand–Hu (2008)
 
 > **Corollary 6.** Let the assumption (A.2) hold and let us assume moreover that the random variables $|\xi|$ and $|\alpha|_1$ have exponential moments of all order. Then the BSDE (1) has a unique solution $(Y,Z)$ and the solution is such that $Y$ belongs to $\mathcal E$ and $Z$ belongs to $M^p$ for all $p\ge1$.
 >
-> — Briand–Hu (2008), PDF p. 11
+> — Briand–Hu (2008)
 
 ## 教学讲义：把证明压缩成一条链
 
@@ -185,5 +196,5 @@ $$
 
 - **前置阅读**：若想看存在性但不要求单调性的版本，回到 [BH2006 Theorem 2](../../results/bh2006-thm2/)；若想看凸性缺失时如何另证唯一性，读 [HIM Theorem 7](../../results/him2005-thm7/)。
 - **开放问题**：把 (A.2)(iv) 的任意阶指数矩减弱为有限阶，比较/唯一性是否仍成立？本文没有给出答案。
-- **待核对**：期刊版 PTRF 141 (2008) 543–567 与 arXiv v1 的编号、页码是否一致；正文中部分交叉引用（Lemma 2、Proposition 3 的截断细节）以 PDF 原文 p. 5–7 为准。
+- **待核对**：期刊版 PTRF 141 (2008) 543–567 与 arXiv v1 的编号是否一致；正文中部分交叉引用（Lemma 2、Proposition 3 的截断细节）以 PDF 原文为准。
 - **应用延伸**：把 Cor 6 用于风险敏感效用或约束效用最大化时，需要检查生成元的凸性；HIM 的约束集非凸情形应使用 HIM 自己的定理。

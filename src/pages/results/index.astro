@@ -212,7 +212,7 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
             </div>
             <span class="card-meta">{r.location}</span>
           </div>
-          <h3><a href={r.href}>{r.title}</a></h3>
+          <h3><a href={r.href}><MathText text={r.title} /></a></h3>
           <p class="card-meta"><a href={withBase(`/papers/${r.paper}/`)}>{r.paperTitleZh || r.paperTitle}</a></p>
           <div class="statement-preview"><MathText text={r.statement} /></div>
           <div class="evidence-row">

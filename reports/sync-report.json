@@ -1,452 +1,43 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-18T06:26:02.470Z",
+  "generatedAt": "2026-12-18T06:43:11.641Z",
   "stats": {
-    "papers": 3,
-    "results": 12,
-    "references": 2,
-    "techniques": 3,
-    "applications": 2,
-    "totalPublished": 22,
-    "draftsSkipped": 107,
-    "linkCount": 118
+    "papers": 11,
+    "results": 91,
+    "references": 11,
+    "techniques": 8,
+    "applications": 7,
+    "totalPublished": 128,
+    "draftsSkipped": 1,
+    "linkCount": 631
   },
   "errors": [],
-  "warnings": [],
+  "warnings": [
+    {
+      "message": "paper has no doi/arxiv/url"
+    },
+    {
+      "message": "paper has no doi/arxiv/url"
+    }
+  ],
   "skippedDrafts": [
     {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "paper",
-      "reason": "publish:false"
-    },
-    {
       "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "result",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "reference",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "technique",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "technique",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "technique",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "technique",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "technique",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "application",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "application",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "application",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "application",
-      "reason": "publish:false"
-    },
-    {
-      "kind": "application",
       "reason": "publish:false"
     }
   ],
   "copiedFiles": [
     "content/papers/briand-hu-2006.md",
     "content/papers/briand-hu-2008.md",
+    "content/papers/fan-hu-tang-2026-unified.md",
+    "content/papers/fan-hu-tang-2026.md",
+    "content/papers/fan-wang-yong-2025.md",
+    "content/papers/ferrari-laeven-rosazza-gianin-zullino-2026-cocycle.md",
+    "content/papers/ferrari-laeven-rosazza-gianin-zullino-2026.md",
+    "content/papers/han-wang-wang-xia-2026.md",
     "content/papers/hu-imkeller-muller-2005.md",
+    "content/papers/wang-li-gu-fan-2024.md",
+    "content/papers/zhou-zhang-fan-2026.md",
     "content/results/bh2006-prop5.md",
     "content/results/bh2006-thm2.md",
     "content/results/bh2006-thm7.md",
@@ -456,21 +47,127 @@
     "content/results/bh2008-prop3.md",
     "content/results/bh2008-prop7.md",
     "content/results/bh2008-thm5.md",
+    "content/results/fht2026-prop2-3.md",
+    "content/results/fht2026-prop4-3.md",
+    "content/results/fht2026-thm3-2-i.md",
+    "content/results/fht2026-thm3-2-ii.md",
+    "content/results/fht2026-thm3-2-iii.md",
+    "content/results/fht2026-thm3-2-iv.md",
+    "content/results/fht2026u-prop2-7.md",
+    "content/results/fht2026u-thm2-2.md",
+    "content/results/fht2026u-thm2-3.md",
+    "content/results/fht2026u-thm2-8.md",
+    "content/results/fht2026u-thm3-10.md",
+    "content/results/fht2026u-thm3-13.md",
+    "content/results/fht2026u-thm3-15.md",
+    "content/results/fht2026u-thm3-3.md",
+    "content/results/fht2026u-thm4-10.md",
+    "content/results/flrgz2026-cor3-13.md",
+    "content/results/flrgz2026-cor4-8-closure.md",
+    "content/results/flrgz2026-cor4-8.md",
+    "content/results/flrgz2026-cor5-1.md",
+    "content/results/flrgz2026-cor5-2-q.md",
+    "content/results/flrgz2026-cor5-2.md",
+    "content/results/flrgz2026-lemma2-6.md",
+    "content/results/flrgz2026-lemma3-1.md",
+    "content/results/flrgz2026-lemma3-10-b.md",
+    "content/results/flrgz2026-lemma3-10.md",
+    "content/results/flrgz2026-lemma3-14.md",
+    "content/results/flrgz2026-lemma3-15.md",
+    "content/results/flrgz2026-lemma3-2.md",
+    "content/results/flrgz2026-lemma3-3.md",
+    "content/results/flrgz2026-lemma4-1.md",
+    "content/results/flrgz2026-lemma4-2-dual.md",
+    "content/results/flrgz2026-lemma4-2.md",
+    "content/results/flrgz2026-lemma4-3.md",
+    "content/results/flrgz2026-lemma4-5.md",
+    "content/results/flrgz2026-lemma4-9.md",
+    "content/results/flrgz2026-lemmab-1.md",
+    "content/results/flrgz2026-prop3-4-c.md",
+    "content/results/flrgz2026-prop3-4.md",
+    "content/results/flrgz2026-prop4-4.md",
+    "content/results/flrgz2026-prop5-4-cvar.md",
+    "content/results/flrgz2026-prop5-4.md",
+    "content/results/flrgz2026-thm3-12-limit.md",
+    "content/results/flrgz2026-thm3-12-properties.md",
+    "content/results/flrgz2026-thm3-12.md",
+    "content/results/flrgz2026-thm4-10.md",
+    "content/results/flrgz2026-thm4-7-dual.md",
+    "content/results/flrgz2026-thm4-7-reverse.md",
+    "content/results/flrgz2026-thm4-7.md",
+    "content/results/flrgz2026-thm5-5.md",
+    "content/results/flrgz2026c-lemma3-5.md",
+    "content/results/flrgz2026c-lemma3-7.md",
+    "content/results/flrgz2026c-prop3-13.md",
+    "content/results/flrgz2026c-prop3-4.md",
+    "content/results/flrgz2026c-prop4-1.md",
+    "content/results/flrgz2026c-thm3-10.md",
+    "content/results/flrgz2026c-thm3-14.md",
+    "content/results/fwy2025-lemma2-7.md",
+    "content/results/fwy2025-prop3-1.md",
+    "content/results/fwy2025-thm3-3.md",
+    "content/results/fwy2025-thm3-7.md",
+    "content/results/fwy2025-thm3-9.md",
+    "content/results/fwy2025-thm4-2.md",
+    "content/results/fwy2025-thm5-3-4.md",
     "content/results/him2005-lemma11.md",
     "content/results/him2005-lemma12.md",
     "content/results/him2005-thm7.md",
+    "content/results/hwwx2026-prop3-2.md",
+    "content/results/hwwx2026-prop4-1.md",
+    "content/results/hwwx2026-thm3-1.md",
+    "content/results/hwwx2026-thm4-1.md",
+    "content/results/hwwx2026-thm5-1.md",
+    "content/results/hwwx2026-thm5-2.md",
+    "content/results/wlgf2024-prop2-1.md",
+    "content/results/wlgf2024-prop3-4.md",
+    "content/results/wlgf2024-thm3-1-i.md",
+    "content/results/wlgf2024-thm3-1-ii.md",
+    "content/results/wlgf2024-thm3-1-iii.md",
+    "content/results/wlgf2024-thm4-1.md",
+    "content/results/wlgf2024-thm5-2.md",
+    "content/results/zzf2026-prop3.md",
+    "content/results/zzf2026-thm1-1.md",
+    "content/results/zzf2026-thm1-2.md",
+    "content/references/bensaid-dumitrescu-matoussi-sabbagh-2026.md",
+    "content/references/delbaen-hu-bao-2011.md",
+    "content/references/delbaen-hu-richou-2011.md",
+    "content/references/delbaen-peng-rosazza-gianin-2010.md",
+    "content/references/el-karoui-ravanelli-2009.md",
+    "content/references/fan-hu-tang-2020.md",
+    "content/references/jiang-2008.md",
     "content/references/kobylanski-2000.md",
     "content/references/pardoux-peng-1990.md",
+    "content/references/peng-2005.md",
+    "content/references/wang-zhang-fan-2024.md",
     "content/techniques/bmo-girsanov.md",
+    "content/techniques/entropic-penalty-duality.md",
     "content/techniques/exponential-transform.md",
+    "content/techniques/infimal-cocycle-minimax.md",
+    "content/techniques/legendre-fenchel-girsanov-uniqueness.md",
+    "content/techniques/short-time-driver-recovery.md",
+    "content/techniques/test-function-a-priori.md",
     "content/techniques/truncation-localization.md",
+    "content/applications/benchmark-switching.md",
+    "content/applications/bsde-ambiguous-discounting-control.md",
     "content/applications/exponential-utility-constrained-trading.md",
+    "content/applications/generalized-entropic-bsvie.md",
+    "content/applications/interest-rate-corridor.md",
+    "content/applications/unbounded-dynamic-concave-utility.md",
     "content/applications/unbounded-terminal-quadratic-bsde.md"
   ],
   "publishList": [
     "papers/briand-hu-2006",
     "papers/briand-hu-2008",
+    "papers/fan-hu-tang-2026",
+    "papers/fan-hu-tang-2026-unified",
+    "papers/fan-wang-yong-2025",
+    "papers/ferrari-laeven-rosazza-gianin-zullino-2026",
+    "papers/ferrari-laeven-rosazza-gianin-zullino-2026-cocycle",
+    "papers/han-wang-wang-xia-2026",
     "papers/hu-imkeller-muller-2005",
+    "papers/wang-li-gu-fan-2024",
+    "papers/zhou-zhang-fan-2026",
     "results/bh2006-prop5",
     "results/bh2006-thm2",
     "results/bh2006-thm7",
@@ -480,21 +177,127 @@
     "results/bh2008-prop3",
     "results/bh2008-prop7",
     "results/bh2008-thm5",
+    "results/fht2026-prop2-3",
+    "results/fht2026-prop4-3",
+    "results/fht2026-thm3-2-i",
+    "results/fht2026-thm3-2-ii",
+    "results/fht2026-thm3-2-iii",
+    "results/fht2026-thm3-2-iv",
+    "results/fht2026u-prop2-7",
+    "results/fht2026u-thm2-2",
+    "results/fht2026u-thm2-3",
+    "results/fht2026u-thm2-8",
+    "results/fht2026u-thm3-10",
+    "results/fht2026u-thm3-13",
+    "results/fht2026u-thm3-15",
+    "results/fht2026u-thm3-3",
+    "results/fht2026u-thm4-10",
+    "results/flrgz2026-cor3-13",
+    "results/flrgz2026-cor4-8",
+    "results/flrgz2026-cor4-8-closure",
+    "results/flrgz2026-cor5-1",
+    "results/flrgz2026-cor5-2",
+    "results/flrgz2026-cor5-2-q",
+    "results/flrgz2026-lemma2-6",
+    "results/flrgz2026-lemma3-1",
+    "results/flrgz2026-lemma3-10",
+    "results/flrgz2026-lemma3-10-b",
+    "results/flrgz2026-lemma3-14",
+    "results/flrgz2026-lemma3-15",
+    "results/flrgz2026-lemma3-2",
+    "results/flrgz2026-lemma3-3",
+    "results/flrgz2026-lemma4-1",
+    "results/flrgz2026-lemma4-2",
+    "results/flrgz2026-lemma4-2-dual",
+    "results/flrgz2026-lemma4-3",
+    "results/flrgz2026-lemma4-5",
+    "results/flrgz2026-lemma4-9",
+    "results/flrgz2026-lemmab-1",
+    "results/flrgz2026-prop3-4",
+    "results/flrgz2026-prop3-4-c",
+    "results/flrgz2026-prop4-4",
+    "results/flrgz2026-prop5-4",
+    "results/flrgz2026-prop5-4-cvar",
+    "results/flrgz2026-thm3-12",
+    "results/flrgz2026-thm3-12-limit",
+    "results/flrgz2026-thm3-12-properties",
+    "results/flrgz2026-thm4-10",
+    "results/flrgz2026-thm4-7",
+    "results/flrgz2026-thm4-7-dual",
+    "results/flrgz2026-thm4-7-reverse",
+    "results/flrgz2026-thm5-5",
+    "results/flrgz2026c-lemma3-5",
+    "results/flrgz2026c-lemma3-7",
+    "results/flrgz2026c-prop3-13",
+    "results/flrgz2026c-prop3-4",
+    "results/flrgz2026c-prop4-1",
+    "results/flrgz2026c-thm3-10",
+    "results/flrgz2026c-thm3-14",
+    "results/fwy2025-lemma2-7",
+    "results/fwy2025-prop3-1",
+    "results/fwy2025-thm3-3",
+    "results/fwy2025-thm3-7",
+    "results/fwy2025-thm3-9",
+    "results/fwy2025-thm4-2",
+    "results/fwy2025-thm5-3-4",
     "results/him2005-lemma11",
     "results/him2005-lemma12",
     "results/him2005-thm7",
+    "results/hwwx2026-prop3-2",
+    "results/hwwx2026-prop4-1",
+    "results/hwwx2026-thm3-1",
+    "results/hwwx2026-thm4-1",
+    "results/hwwx2026-thm5-1",
+    "results/hwwx2026-thm5-2",
+    "results/wlgf2024-prop2-1",
+    "results/wlgf2024-prop3-4",
+    "results/wlgf2024-thm3-1-i",
+    "results/wlgf2024-thm3-1-ii",
+    "results/wlgf2024-thm3-1-iii",
+    "results/wlgf2024-thm4-1",
+    "results/wlgf2024-thm5-2",
+    "results/zzf2026-prop3",
+    "results/zzf2026-thm1-1",
+    "results/zzf2026-thm1-2",
+    "references/bensaid-dumitrescu-matoussi-sabbagh-2026",
+    "references/delbaen-hu-bao-2011",
+    "references/delbaen-hu-richou-2011",
+    "references/delbaen-peng-rosazza-gianin-2010",
+    "references/el-karoui-ravanelli-2009",
+    "references/fan-hu-tang-2020",
+    "references/jiang-2008",
     "references/kobylanski-2000",
     "references/pardoux-peng-1990",
+    "references/peng-2005",
+    "references/wang-zhang-fan-2024",
     "techniques/bmo-girsanov",
+    "techniques/entropic-penalty-duality",
     "techniques/exponential-transform",
+    "techniques/infimal-cocycle-minimax",
+    "techniques/legendre-fenchel-girsanov-uniqueness",
+    "techniques/short-time-driver-recovery",
+    "techniques/test-function-a-priori",
     "techniques/truncation-localization",
+    "applications/benchmark-switching",
+    "applications/bsde-ambiguous-discounting-control",
     "applications/exponential-utility-constrained-trading",
+    "applications/generalized-entropic-bsvie",
+    "applications/interest-rate-corridor",
+    "applications/unbounded-dynamic-concave-utility",
     "applications/unbounded-terminal-quadratic-bsde"
   ],
   "publishes": [
     "papers/briand-hu-2006",
     "papers/briand-hu-2008",
+    "papers/fan-hu-tang-2026-unified",
+    "papers/fan-hu-tang-2026",
+    "papers/fan-wang-yong-2025",
+    "papers/ferrari-laeven-rosazza-gianin-zullino-2026-cocycle",
+    "papers/ferrari-laeven-rosazza-gianin-zullino-2026",
+    "papers/han-wang-wang-xia-2026",
     "papers/hu-imkeller-muller-2005",
+    "papers/wang-li-gu-fan-2024",
+    "papers/zhou-zhang-fan-2026",
     "results/bh2006-prop5",
     "results/bh2006-thm2",
     "results/bh2006-thm7",
@@ -504,15 +307,113 @@
     "results/bh2008-prop3",
     "results/bh2008-prop7",
     "results/bh2008-thm5",
+    "results/fht2026-prop2-3",
+    "results/fht2026-prop4-3",
+    "results/fht2026-thm3-2-i",
+    "results/fht2026-thm3-2-ii",
+    "results/fht2026-thm3-2-iii",
+    "results/fht2026-thm3-2-iv",
+    "results/fht2026u-prop2-7",
+    "results/fht2026u-thm2-2",
+    "results/fht2026u-thm2-3",
+    "results/fht2026u-thm2-8",
+    "results/fht2026u-thm3-10",
+    "results/fht2026u-thm3-13",
+    "results/fht2026u-thm3-15",
+    "results/fht2026u-thm3-3",
+    "results/fht2026u-thm4-10",
+    "results/flrgz2026-cor3-13",
+    "results/flrgz2026-cor4-8-closure",
+    "results/flrgz2026-cor4-8",
+    "results/flrgz2026-cor5-1",
+    "results/flrgz2026-cor5-2-q",
+    "results/flrgz2026-cor5-2",
+    "results/flrgz2026-lemma2-6",
+    "results/flrgz2026-lemma3-1",
+    "results/flrgz2026-lemma3-10-b",
+    "results/flrgz2026-lemma3-10",
+    "results/flrgz2026-lemma3-14",
+    "results/flrgz2026-lemma3-15",
+    "results/flrgz2026-lemma3-2",
+    "results/flrgz2026-lemma3-3",
+    "results/flrgz2026-lemma4-1",
+    "results/flrgz2026-lemma4-2-dual",
+    "results/flrgz2026-lemma4-2",
+    "results/flrgz2026-lemma4-3",
+    "results/flrgz2026-lemma4-5",
+    "results/flrgz2026-lemma4-9",
+    "results/flrgz2026-lemmab-1",
+    "results/flrgz2026-prop3-4-c",
+    "results/flrgz2026-prop3-4",
+    "results/flrgz2026-prop4-4",
+    "results/flrgz2026-prop5-4-cvar",
+    "results/flrgz2026-prop5-4",
+    "results/flrgz2026-thm3-12-limit",
+    "results/flrgz2026-thm3-12-properties",
+    "results/flrgz2026-thm3-12",
+    "results/flrgz2026-thm4-10",
+    "results/flrgz2026-thm4-7-dual",
+    "results/flrgz2026-thm4-7-reverse",
+    "results/flrgz2026-thm4-7",
+    "results/flrgz2026-thm5-5",
+    "results/flrgz2026c-lemma3-5",
+    "results/flrgz2026c-lemma3-7",
+    "results/flrgz2026c-prop3-13",
+    "results/flrgz2026c-prop3-4",
+    "results/flrgz2026c-prop4-1",
+    "results/flrgz2026c-thm3-10",
+    "results/flrgz2026c-thm3-14",
+    "results/fwy2025-lemma2-7",
+    "results/fwy2025-prop3-1",
+    "results/fwy2025-thm3-3",
+    "results/fwy2025-thm3-7",
+    "results/fwy2025-thm3-9",
+    "results/fwy2025-thm4-2",
+    "results/fwy2025-thm5-3-4",
     "results/him2005-lemma11",
     "results/him2005-lemma12",
     "results/him2005-thm7",
+    "results/hwwx2026-prop3-2",
+    "results/hwwx2026-prop4-1",
+    "results/hwwx2026-thm3-1",
+    "results/hwwx2026-thm4-1",
+    "results/hwwx2026-thm5-1",
+    "results/hwwx2026-thm5-2",
+    "results/wlgf2024-prop2-1",
+    "results/wlgf2024-prop3-4",
+    "results/wlgf2024-thm3-1-i",
+    "results/wlgf2024-thm3-1-ii",
+    "results/wlgf2024-thm3-1-iii",
+    "results/wlgf2024-thm4-1",
+    "results/wlgf2024-thm5-2",
+    "results/zzf2026-prop3",
+    "results/zzf2026-thm1-1",
+    "results/zzf2026-thm1-2",
+    "references/bensaid-dumitrescu-matoussi-sabbagh-2026",
+    "references/delbaen-hu-bao-2011",
+    "references/delbaen-hu-richou-2011",
+    "references/delbaen-peng-rosazza-gianin-2010",
+    "references/el-karoui-ravanelli-2009",
+    "references/fan-hu-tang-2020",
+    "references/jiang-2008",
     "references/kobylanski-2000",
     "references/pardoux-peng-1990",
+    "references/peng-2005",
+    "references/wang-zhang-fan-2024",
     "techniques/bmo-girsanov",
+    "techniques/entropic-penalty-duality",
     "techniques/exponential-transform",
+    "techniques/infimal-cocycle-minimax",
+    "techniques/legendre-fenchel-girsanov-uniqueness",
+    "techniques/short-time-driver-recovery",
+    "techniques/test-function-a-priori",
     "techniques/truncation-localization",
+    "applications/benchmark-switching",
+    "applications/bsde-ambiguous-discounting-control",
     "applications/exponential-utility-constrained-trading",
+    "applications/generalized-entropic-bsvie",
+    "applications/interest-rate-corridor",
+    "applications/unbounded-dynamic-concave-utility",
     "applications/unbounded-terminal-quadratic-bsde"
   ]
 }

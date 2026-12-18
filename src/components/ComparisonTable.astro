@@ -49,7 +49,7 @@ function terminalText(row: any): string {
     <tbody>
       {rows.map((row) => (
         <tr>
-          <th scope="row"><a href={row.href}>{row.title}</a><span class="cell-sub">{row.location}</span></th>
+          <th scope="row"><a href={row.href}><MathText text={row.title} /></a><span class="cell-sub">{row.location}</span></th>
           <td>{row.paperTitleZh || row.paperTitle}</td>
           <td>
             <span class="cell-type">{labelOf(resultTypeLabels, row.resultType)}</span>
