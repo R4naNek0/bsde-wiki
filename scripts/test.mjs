@@ -518,12 +518,24 @@ if (hasWorkspace) {
   const beforeSync = snapshotContent();
   const syncOut = execFileSync(process.execPath, ['scripts/sync.mjs'], { cwd: root, encoding: 'utf8' });
   assert(syncOut.includes('Synced 22 published entries'), 'sync 报告同步 22 篇发布条目');
-  assert(syncOut.includes('Skipped 1 draft/non-published entry'), 'sync 跳过 1 篇草稿（sentinel）');
+  const allowed = YAML.parse(readFileSync(join(wsRoot, 'workspace', 'publish-list.yml'), 'utf8'));
+  const excluded = ['papers', 'results', 'references', 'techniques', 'applications'].flatMap((collection) => {
+    const dir = join(wsRoot, 'workspace', 'draft', collection);
+    return readdirSync(dir).filter((name) => name.endsWith('.md'))
+      .map((name) => parseMd(join(dir, name)).front)
+      .filter((entry) => entry.publish !== true || !allowed[collection]?.includes(entry.id))
+      .map((entry) => entry.id);
+  }).sort();
+  assert(syncOut.includes('Skipped ' + excluded.length + ' draft/non-published'), 'sync 跳过全部未发布条目');
   const afterSync = snapshotContent();
   assert(JSON.stringify(beforeSync) === JSON.stringify(afterSync), '重复 sync 输出内容稳定（幂等）');
   const report = JSON.parse(readFileSync(join(root, 'reports', 'sync-report.json'), 'utf8'));
   assert(report.errors && report.errors.length === 0, 'sync-report.json 无校验错误');
-  assert(report.stats && report.stats.totalPublished === 22 && report.stats.draftsSkipped === 1, 'sync-report 统计 totalPublished=22, draftsSkipped=1');
+  const localReport = JSON.parse(readFileSync(join(wsRoot, 'workspace', 'reports', 'sync-report.json'), 'utf8'));
+  assert(report.stats?.totalPublished === 22 && report.stats.draftsSkipped === excluded.length, '同步报告的跳过数与工作区相符');
+  assert(JSON.stringify(localReport.skippedDrafts.map((x) => x.id).sort()) === JSON.stringify(excluded), '本地报告逐项匹配未发布条目');
+  assert(report.skippedDrafts.every((x) => !x.id && !x.file), '公开报告不记录草稿编号或路径');
+  assert(excluded.every((id) => !generated.searchIndex.some((item) => item.id === id)), '所有未发布条目均排除在检索索引外');
   assert(existsSync(sentinelPath), 'sync 后草稿 sentinel 仍保留在工作区');
 } else {
   const report = JSON.parse(readFileSync(join(root, 'reports', 'sync-report.json'), 'utf8'));

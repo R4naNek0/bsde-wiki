@@ -529,12 +529,33 @@ for (const p of papers) {
 }
 
 const topicZh = {
+  'dynamic-risk-measures': '动态风险度量',
+  'cash-subadditive': '现金次可加性',
+  'infimal-cocycle': '下确界余循环',
+  'quasi-star-shaped': '拟星形性',
+  'lambda-var': 'ΛVaR 风险度量',
+  'acceptance-sets': '接受集',
+  'time-consistency': '时间一致性',
+  'lipschitz-bsde': '利普希茨型 BSDE',
+  'var-cvar': '风险价值与条件风险价值',
+  'law-invariance': '分布不变性',
   'quadratic-bsde': '二次 BSDE',
+  'sub-quadratic-bsde': '次二次 BSDE',
+  'super-linear-bsde': '超线性 BSDE',
+  'logarithmic-growth': '对数型增长',
+  'multidimensional-bsde': '多维 BSDE',
+  bsvie: '倒向随机 Volterra 积分方程 BSVIE',
   'unbounded-terminal': '无界终端',
   'exponential-moments': '指数矩',
   'comparison-theorem': '比较定理',
   'convex-generator': '凸生成元',
+  'nonconvex-generator': '非凸生成元',
   uniqueness: '唯一性',
+  'dynamic-concave-utility': '动态凹效用',
+  'dual-representation': '对偶表示',
+  'legendre-fenchel': 'Legendre-Fenchel 共轭',
+  'test-function-method': '测试函数法',
+  'feynman-kac': '非线性 Feynman-Kac 公式',
   'utility-maximization': '效用最大化',
   'incomplete-markets': '不完全市场',
   'constrained-trading': '约束交易',
@@ -550,6 +571,9 @@ const topicZh = {
   girsanov: 'Girsanov 变换',
 };
 const goalZh = {
+  characterization: '刻画与表示',
+  dual_representation: '对偶表示',
+  control_representation: '随机控制表示',
   existence: '存在性',
   uniqueness: '唯一性',
   comparison: '比较定理',
@@ -558,10 +582,12 @@ const goalZh = {
   stability: '稳定性',
   measurable_selection: '可测选择',
   bmo: 'BMO',
+  nonexistence: '无解反例',
+  nonuniqueness: '非唯一性反例',
   application: '应用',
 };
 const resultTypeZh = { theorem: '定理', proposition: '命题', corollary: '推论', lemma: '引理', other: '其他' };
-const dimensionZh = { scalar: '标量 scalar', multi: '多维 multidimensional', multidim: '多维 multidimensional' };
+const dimensionZh = { scalar: '标量 scalar', multi: '多维 multidimensional', multidim: '多维 multidimensional', multidimensional: '多维 multidimensional' };
 const noiseZh = { brownian: '布朗噪声 brownian', general: '一般噪声 general' };
 const boundednessZh = {
   bounded: '有界 bounded',
@@ -570,7 +596,16 @@ const boundednessZh = {
   not_applicable: '不适用 not applicable',
 };
 const integrabilityZh = {
+  l1: 'L1 可积',
+  l_log_l: 'L(ln L)^p 可积',
+  l_exp_log_p: 'L exp[mu(ln L)^p] 可积',
+  lp_gt_one: 'p 阶可积（1 < p ≤ ∞）',
+  lp_finite: 'p 阶可积（1 < p < ∞）',
+  l_infinity: '本质有界',
+  exp_subquadratic: '次二次指数矩 exp(mu L^{2/alpha*})',
   exponential_all_orders: '任意阶指数矩 arbitrary exponential moments',
+  asymmetric_exp_moment: '非对称指数矩',
+  bounded_upper_exp_lower: '上界有界且负部确定阶指数矩',
   single_exponential_moment: '单指数矩 single exponential moment',
   phi_0_moment: 'phi_0 可积 phi_0 moment',
   class_D_exponential_condition: 'D 类指数条件 class D exponential condition',
@@ -679,12 +714,16 @@ const report = {
   stats,
   errors,
   warnings,
-  skippedDrafts,
+  // Only the private workspace report may identify unpublished drafts.
+  skippedDrafts: skippedDrafts.map(({ kind, reason }) => ({ kind, reason })),
   copiedFiles,
   publishList: publishListMeta,
   publishes: published.map((e) => `${e.collection}/${e.data.id}`),
 };
 fs.mkdirSync(reportDir, { recursive: true });
+const privateReports = path.join(repoRoot, 'workspace', 'reports');
+fs.mkdirSync(privateReports, { recursive: true });
+fs.writeFileSync(path.join(privateReports, 'sync-report.json'), JSON.stringify({ ...report, skippedDrafts }, null, 2) + '\n', 'utf8');
 fs.writeFileSync(path.join(reportDir, 'sync-report.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
 
 console.log(`Synced ${published.length} published entries (${stats.papers} papers, ${stats.results} results, ${stats.references} references, ${stats.techniques} techniques, ${stats.applications} applications).`);

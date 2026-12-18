@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generatedAt": "2026-12-15T16:31:42.625Z",
+  "generatedAt": "2026-12-18T06:26:02.470Z",
   "stats": {
     "papers": 3,
     "results": 12,
@@ -8,16 +8,438 @@
     "techniques": 3,
     "applications": 2,
     "totalPublished": 22,
-    "draftsSkipped": 1,
+    "draftsSkipped": 107,
     "linkCount": 118
   },
   "errors": [],
   "warnings": [],
   "skippedDrafts": [
     {
-      "file": "workspace/draft/results/draft-publish-sentinel.md",
-      "id": "draft-publish-sentinel",
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "paper",
+      "reason": "publish:false"
+    },
+    {
       "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "result",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "reference",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "technique",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "technique",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "technique",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "technique",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "technique",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "application",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "application",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "application",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "application",
+      "reason": "publish:false"
+    },
+    {
+      "kind": "application",
       "reason": "publish:false"
     }
   ],

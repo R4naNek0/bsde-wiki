@@ -72,8 +72,8 @@ const verifiedAgainst = Array.isArray(data.verified_against) ? data.verified_aga
         </ul>
       </>
     )}
-    {refData?.summary && refData.summary !== data.title && (
-      <p class="muted small" style="margin-top:0.7rem">摘要：{refData.summary}</p>
+    {refData?.summary && refData.summary !== data.title && refData.summary !== data.next_read && (
+      <p class="muted small" style="margin-top:0.7rem">摘要：<MathText text={refData.summary} /></p>
     )}
   </section>
 

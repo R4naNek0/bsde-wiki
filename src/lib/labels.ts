@@ -29,6 +29,9 @@ export const statusLabels: Record<string, string> = {
 };
 
 export const goalLabels: Record<string, string> = {
+  characterization: '刻画与表示',
+  dual_representation: '对偶表示',
+  control_representation: '随机控制表示',
   existence: '存在性',
   uniqueness: '唯一性',
   comparison: '比较定理',
@@ -37,23 +40,38 @@ export const goalLabels: Record<string, string> = {
   stability: '稳定性',
   measurable_selection: '可测选择',
   bmo: '有界均值振荡（BMO）性质',
+  nonexistence: '无解反例',
+  nonuniqueness: '非唯一性反例',
   application: '应用',
 };
 
 export const driverYLabels: Record<string, string> = {
   monotone: '单调（monotone）',
+  extended_monotone: '广义单调（Osgood 条件）',
   lipschitz: '利普希茨连续（Lipschitz）',
+  unilateral_linear: '单侧线性增长（unilateral linear）',
+  unilateral_superlinear: '单侧超线性增长（unilateral superlinear）',
   superlinear: '超线性增长（superlinear）',
   convex_h_envelope: '凸包络（convex envelope）',
   general_phi_growth: '一般增长 φ(|y|)',
+  jointly_convex: '关于 (y,z) 联合凸',
   not_applicable: '不适用',
   none: '无 y 依赖',
 };
 
 export const driverZLabels: Record<string, string> = {
   lipschitz: '利普希茨连续（Lipschitz）',
+  linear_growth: '线性增长（linear growth）',
+  logarithmic_quasi_linear: '对数拟线性增长（logarithmic quasi-linear）',
+  sub_quadratic: '次二次增长（sub-quadratic）',
   quadratic_growth: '二次增长（quadratic growth）',
+  super_quadratic: '超二次增长（super-quadratic）',
+  diagonally_strictly_quadratic: '对角严格二次增长',
+  diagonal_sub_quadratic: '对角次二次/二次增长',
+  mixed_linear_quadratic: '混合线性与二次增长',
   convex: '凸（convex）',
+  extended_convex: '广义凸/凹（θ 差分条件）',
+  convex_plus_uc_bounded: '凸二次加有界一致连续扰动',
   uniform_continuity: '一致连续（uniform continuity）',
   nonconvex_distance_square: '非凸距离平方（nonconvex distance square）',
   not_applicable: '不适用',
@@ -67,10 +85,19 @@ export const boundednessLabels: Record<string, string> = {
 };
 
 export const integrabilityLabels: Record<string, string> = {
+  l1: '可积（L¹）',
+  l_log_l: 'L(ln L)^p 可积',
+  l_exp_log_p: 'L exp[μ(ln L)^p] 可积',
+  lp_gt_one: 'p 阶可积（1 < p ≤ ∞）',
+  lp_finite: 'p 阶可积（1 < p < ∞）',
+  l_infinity: '本质有界',
   process_condition_S: '过程条件 (S)',
   single_exponential_moment: '单指数矩',
   phi_0_moment: 'φ₀ 可积',
+  exp_subquadratic: '次二次指数矩 exp(μ L^{2/α*})',
   exponential_all_orders: '任意阶指数矩',
+  asymmetric_exp_moment: '非对称指数矩（负部确定阶、正部任意阶）',
+  bounded_upper_exp_lower: '上界有界且负部确定阶指数矩',
   class_D_exponential_condition: '(D) 类指数条件',
   exponential_all_orders_uniform_in_n: '一致任意阶指数矩',
   not_applicable: '不适用',
@@ -86,7 +113,7 @@ export const dimensionLabels: Record<string, string> = {
 };
 
 export const noiseLabels: Record<string, string> = {
-  brownian: '单布朗运动驱动',
+  brownian: '布朗运动驱动',
   general: '一般噪声',
   not_applicable: '不适用',
 };
@@ -101,12 +128,33 @@ export const structureLabels: Record<string, string> = {
 };
 
 export const topicLabels: Record<string, string> = {
+  'dynamic-risk-measures': '动态风险度量',
+  'cash-subadditive': '现金次可加性',
+  'infimal-cocycle': '下确界余循环',
+  'quasi-star-shaped': '拟星形性',
+  'lambda-var': 'ΛVaR 风险度量',
+  'acceptance-sets': '接受集',
+  'time-consistency': '时间一致性',
+  'lipschitz-bsde': '利普希茨型 BSDE',
+  'var-cvar': '风险价值与条件风险价值',
+  'law-invariance': '分布不变性',
   'quadratic-bsde': '二次 BSDE',
+  'sub-quadratic-bsde': '次二次 BSDE',
+  'super-linear-bsde': '超线性 BSDE',
+  'logarithmic-growth': '对数型增长',
+  'multidimensional-bsde': '多维 BSDE',
+  bsvie: '倒向随机 Volterra 积分方程（BSVIE）',
   'unbounded-terminal': '无界终端值',
   'exponential-moments': '指数矩',
   'comparison-theorem': '比较定理',
   'convex-generator': '凸生成元',
+  'nonconvex-generator': '非凸生成元',
   uniqueness: '唯一性',
+  'dynamic-concave-utility': '动态凹效用',
+  'dual-representation': '对偶表示',
+  'legendre-fenchel': 'Legendre–Fenchel 共轭',
+  'test-function-method': '测试函数法',
+  'feynman-kac': '非线性 Feynman–Kac 公式',
   'utility-maximization': '效用最大化',
   'incomplete-markets': '不完全市场',
   'constrained-trading': '约束交易',
@@ -140,6 +188,8 @@ export const roleLabels: Record<string, string> = {
   background: '背景',
   comparison: '对比',
   proof: '证明',
+  method: '方法来源',
+  application: '应用调用',
 };
 
 export const proofLinkLabels: Record<string, string> = {
