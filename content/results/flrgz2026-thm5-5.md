@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-thm5-5
 kind: result
+result_scope: financial_economics
+aliases:
+  - 动态风险价值
+  - dynamic value at risk
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 动态 VaR 与 CVaR 的时间一致上界必为最坏情形风险度量（Theorem 5.5）
 location: Ferrari 等（arXiv:2611.35922v1），定理 5.5

@@ -10,13 +10,13 @@ interface Props {
   active?: string;
   wide?: boolean;
 }
-const { title, description = 'BSDE Wiki：倒向随机微分方程的结构化知识站点', active = '', wide = false } = Astro.props;
+const { title, description = 'BSDE Wiki：数学与金融论文知识库', active = '', wide = false } = Astro.props;
 const safePlain = (value: string, fallback: string) => plainMathText(value).replace(/</g, '＜').replace(/>/g, '＞') || fallback;
 const plainTitle = safePlain(title, 'BSDE Wiki');
-const plainDescription = safePlain(description, 'BSDE Wiki：倒向随机微分方程的结构化知识站点');
+const plainDescription = safePlain(description, 'BSDE Wiki：数学与金融论文知识库');
 const nav = [
   { href: withBase('/papers/'), label: '论文', key: 'papers' },
-  { href: withBase('/results/'), label: '结果', key: 'results' },
+  { href: withBase('/results/'), label: '结果库', key: 'results' },
   { href: withBase('/references/'), label: '参考文献', key: 'references' },
   { href: withBase('/techniques/'), label: '技术', key: 'techniques' },
   { href: withBase('/applications/'), label: '应用', key: 'applications' },
@@ -59,7 +59,7 @@ const nav = [
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
-        <p>BSDE Wiki · 倒向随机微分方程结构化知识库</p>
+        <p>BSDE Wiki · 数学与金融论文知识库</p>
         <p class="muted small">内容以 Markdown 为准；仅同步 <code>publish: true</code> 的条目。<a href={withBase('/about/')}>关于本站</a></p>
       </div>
     </footer>

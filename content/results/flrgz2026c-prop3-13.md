@@ -1,6 +1,10 @@
 ---
 id: flrgz2026c-prop3-13
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险对偶罚项
+  - risk measure penalty
 paper: ferrari-laeven-rosazza-gianin-zullino-2026-cocycle
 title: $L^p$ 空间上的对偶表示与最小罚项（Proposition 3.13）
 location: Ferrari 等（2026，余循环稿），第 3.4 节命题 3.13 及附录 A，式 (A.1)–(A.3)（当前解析稿无待核原 PDF）

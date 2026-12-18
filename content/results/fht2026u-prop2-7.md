@@ -1,6 +1,11 @@
 ---
 id: fht2026u-prop2-7
 kind: result
+result_scope: analysis_pde
+bsde_role: auxiliary
+aliases:
+  - 杨氏不等式
+  - logarithmic Young inequality
 paper: fan-hu-tang-2026-unified
 title: 对数型 Young 关键不等式（Proposition 2.7）
 location: Fan–Hu–Tang（2026，统一理论稿），第 2.2 节命题 2.7（pro:2.5）与附录 A，式 (11)

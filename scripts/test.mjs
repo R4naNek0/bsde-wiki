@@ -4,6 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { scopes, roles } from '../src/lib/taxonomy.mjs';
+import { selectShowcase } from '../src/lib/showcase.mjs';
 import YAML from 'yaml';
 
 const root = resolve(fileURLToPath(new URL('.', import.meta.url)), '..');
@@ -514,11 +516,16 @@ assert(h.getLastUrl().includes('topic=utility-maximization'), '主题预设同�
 
 h.dispatch(h.getEl('result-reset'), 'click');
 const boundedEl = h.getEl('result-bounded');
+assert(boundedEl.disabled, '未选择 BSDE 时禁用终端筛选');
+h.getEl('result-scope').value = 'bsde_theory';
+h.dispatch(h.getEl('result-scope'), 'change');
 boundedEl.value = 'unbounded_allowed';
 h.dispatch(boundedEl, 'change');
 vis = h.visibleIds();
 assert(vis.length > 0 && vis.every((id) => h.byId.get(id).dataset.bounded === 'unbounded_allowed'), '结构筛选与卡片字段一致（bounded=unbounded_allowed）');
 
+const exact = createHarness(resultsHtml, '?scope=bsde_theory&q=' + encodeURIComponent('无界终端唯一性'));
+assert(exact.visibleIds().includes('bh2008-cor6') && !exact.visibleIds().includes('flrgz2026-lemma2-6'), '无界终端查询排除只讨论有界解的引理');
 const h2 = createHarness(resultsHtml, '?bounded=unbounded_allowed&goal=uniqueness');
 const vis2 = h2.visibleIds();
 assert(vis2.includes('bh2008-cor6'), '从 URL 初始加载时自动还原筛选条件包含 bh2008-cor6');
@@ -570,13 +577,13 @@ if (hasWorkspace) {
 // ---------- 8. 本轮修复回归：首页泛化、表格本地化、Tag 换行、公式与导读宽度 ----------
 
 const homeVisible = visibleText(homeHtml);
-assert(homeVisible.includes('BSDE 的结构化知识库'), '首页 H1 泛化为「BSDE 的结构化知识库」');
+assert(homeVisible.includes('从研究问题检索论文结论'), '首页突出跨领域知识检索');
 for (const word of ['试点', '第一版', '三篇']) {
   assert(!homeVisible.includes(word), '首页不再出现硬编码字样：' + word);
 }
 assert(homeVisible.includes(generated.stats.papers + ' 篇论文'), '首页论文数量来自数据统计（' + generated.stats.papers + ' 篇）');
-assert(homeVisible.includes(generated.stats.results + ' 条结构化结果'), '首页结果数量来自数据统计（' + generated.stats.results + ' 条）');
-assert(homeVisible.includes('当前已收录 ' + generated.stats.papers + ' 篇论文与 ' + generated.stats.results + ' 条结构化结果'), '首页导语统计与 generated.stats 一致');
+assert(homeVisible.includes(generated.stats.results + ' 条结果卡'), '首页结果数量来自数据统计（' + generated.stats.results + ' 条）');
+assert(homeVisible.includes('当前有 ' + generated.stats.papers + ' 篇论文和 ' + generated.stats.results + ' 条结果卡'), '首页导语统计与 generated.stats 一致');
 
 assert(generated.comparisonRows.length === EXPECTED.results, '核心结果对比表含 ' + EXPECTED.results + ' 行');
 for (const row of generated.comparisonRows) {
@@ -585,9 +592,48 @@ for (const row of generated.comparisonRows) {
   assert(!/(?:原文)?第\s*\d+(?:[–\-—~]\s*\d+)?\s*页|PDF\s*p\.?\s*\d+|#page=\d+/.test(row.location || ''), '对比表行定位不含页码：' + row.id);
   assert(/[\u4e00-\u9fff]/.test(row.title || ''), '对比表行标题中文优先：' + row.id);
 }
+const config = JSON.parse(readFileSync(join(root, 'src/data/home.json'), 'utf8'));
+const selected = selectShowcase(config, generated.results);
+assert(selectShowcase([], generated.results).bsde_theory.length === 0, '空精选配置不回退至全库');
+for (const id of ['him2005-thm7', 'him2005-lemma12', 'missing-id']) {
+  let rejected = false;
+  try { selectShowcase([{ section: 'bsde_theory', id, reason: 'test' }], generated.results); }
+  catch { rejected = true; }
+  assert(rejected, '拒绝错域或缺失精选 ' + id);
+}
+const byResult = new Map(generated.results.map(r => [r.id, r]));
+for (const [id, scope, role] of [
+  ['bh2008-cor6', 'bsde_theory', 'central'], ['him2005-thm7', 'financial_economics', 'instantiated'],
+  ['him2005-lemma12', 'probability_theory', 'auxiliary'], ['fwy2025-thm3-3', 'bsvie_theory'],
+  ['fht2026u-thm4-10', 'analysis_pde', 'instantiated'], ['flrgz2026c-prop4-1', 'stochastic_control', 'instantiated'],
+]) {
+  const r = byResult.get(id);
+  assert(r?.result_scope === scope && (!role || r.bsde_role === role), '分类与角色 ' + id);
+}
+assert(generated.results.every(r => scopes[r.result_scope] && (!r.bsde_role || roles[r.bsde_role])), '对象和角色枚举合法');
+const exported = JSON.parse(readDist('search-index.json'));
+assert(exported.length === searchIndex.length && exported.every((r,i) => r.href === searchIndex[i].href && r.id === searchIndex[i].id), '公开静态索引保持链接前缀和 ID');
+assert(exported.filter(r => r.kind === 'result').every(r => r.result_scope && r.paper && r.location && r.verification && r.assumptionsText && r.conclusionText && r.version && r.aliases.length && r.topics.length), '结果索引有引用证据与分类');
+for (const [id, terms] of [
+  ['bh2008-cor6', ['无界终端唯一性','quadratic bsde uniqueness','corollary 6','briand']],
+  ['him2005-thm7', ['最优投资策略','optimal portfolio','kobylanski-2000']],
+  ['hwwx2026-thm3-1', ['lambdavar','兰姆达风险价值']],
+]) assert(terms.every(t => exported.find(x => x.id === id).text.includes(t)), '别名、作者或关系可检索 ' + id);
+const combined = createHarness(resultsHtml, '?scope=financial_economics&topic=utility-maximization&goal=existence&bounded=bounded');
+assert(combined.visibleIds().join() === 'him2005-thm7' && combined.getEl('result-bounded').disabled && !combined.getLastUrl().includes('bounded='), '跨领域组合筛选移除残留方程条件');
+assert(combined.getLastUrl().includes('scope=financial_economics'), '组合链接保留对象');
 const tableMatch = homeHtml.match(/<table[\s\S]*?<\/table>/);
 assert(Boolean(tableMatch), '首页包含核心结果对比表');
+const linkedRows = [...(tableMatch?.[0] || '').matchAll(/\/results\/([^/]+)\//g)].map(m => m[1]);
+assert(linkedRows.join() === selected.bsde_theory.map(r => r.id).join(), '首页表格只按配置顺序纳入 BSDE 精选');
 const tableText = tableMatch ? visibleText(tableMatch[0]) : '';
+for (const id of ['bh2008-cor6', 'bh2006-thm2', 'wlgf2024-thm3-1-i', 'fht2026u-thm2-2']) {
+  assert(tableMatch?.[0].includes('/results/' + id + '/'), '首页 BSDE 代表结果表包含精选结果：' + id);
+}
+for (const id of ['him2005-thm7', 'hwwx2026-thm3-1']) {
+  assert(!tableMatch?.[0].includes('/results/' + id + '/'), '金融领域结果不进入 BSDE 代表结果表：' + id);
+  assert(homeHtml.includes('/results/' + id + '/'), '跨领域结果在单独区域可访问：' + id);
+}
 for (const rawKey of ['not_required', 'not_applicable', 'not_claimed', 'citation_only', 'verified_original', 'complete_market', 'incomplete_market', 'utility-maximization', 'general-filtering', 'viscosity-solution', 'process-structure']) {
   assert(!tableText.includes(rawKey), '核心结果表不显示原始英文枚举 key：' + rawKey);
 }

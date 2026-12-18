@@ -1,6 +1,15 @@
 ---
 id: bh2008-prop3
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 无界解存在性
+  - unbounded BSDE existence
+topics:
+  - quadratic-bsde
+  - unbounded-terminal
+  - exponential-moments
 paper: briand-hu-2008
 location: Briand–Hu 2008 命题 3
 source_url: https://arxiv.org/pdf/math/0703423

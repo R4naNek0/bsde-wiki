@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma3-2
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险与接受族
+  - acceptance family and risk functional
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 从分层接受族到诱导风险的对应字典（Lemma 3.2(a)）
 location: Ferrari 等（arXiv:2611.35922v1），引理 3.2(a)

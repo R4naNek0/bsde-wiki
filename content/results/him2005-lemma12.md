@@ -1,6 +1,16 @@
 ---
 id: him2005-lemma12
 kind: result
+result_scope: probability_theory
+bsde_role: auxiliary
+aliases:
+  - 投影鞅估计
+  - BMO martingale projection
+topics:
+  - utility-maximization
+  - incomplete-markets
+  - constrained-trading
+  - bmo-martingales
 paper: hu-imkeller-muller-2005
 location: Hu–Imkeller–Müller 2005 引理 12
 source_url: https://arxiv.org/pdf/math/0508448

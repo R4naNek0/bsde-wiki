@@ -384,3 +384,19 @@ ul.clean-list li, ol.clean-list li { margin: 0.32rem 0; }
 @media print {
   .preset-row, .check-panel, .card-checks { display: none; }
 }
+
+.filters label[hidden] { display: none; }
+.scope-grid .card { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.scope-grid span { color: var(--accent); font-size: .9rem; }
+.result-item, .search-result, .filters label, .filters select { min-width: 0; overflow-wrap: anywhere; }
+.filters select { max-width: 100%; }
+@media (max-width: 640px) {
+  .scope-grid { grid-template-columns: 1fr; gap: .5rem; }
+  .scope-grid .card { padding: .8rem 1rem; }
+}
+@media (max-width: 640px) {
+  body:has(.home-search) .nav-search { display: none; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+  .stat-card { display: flex; align-items: baseline; gap: .3rem; padding: 0; border: 0; box-shadow: none; background: transparent; }
+  .stat-num { font-size: 1.08rem; }
+}

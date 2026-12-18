@@ -1,6 +1,10 @@
 ---
 id: flrgz2026c-lemma3-5
 kind: result
+result_scope: analysis_pde
+aliases:
+  - 弱紧性
+  - weak compactness
 paper: ferrari-laeven-rosazza-gianin-zullino-2026-cocycle
 title: 罚项次水平集的弱紧性（Lemma 3.5）
 location: Ferrari 等（2026，余循环稿），第 3.1 节引理 3.5（当前解析稿无待核原 PDF）

@@ -1,6 +1,7 @@
 ---
 import { withBase } from '../../lib/url';
 import { getCollection, render } from 'astro:content';
+import { scopes, roles } from '../../lib/labels';
 import Layout from '../../layouts/Layout.astro';
 import Badge from '../../components/Badge.astro';
 import MathText from '../../components/MathText.astro';
@@ -66,10 +67,15 @@ const topics = Array.isArray(data.topics) ? data.topics : [];
       {data.source_url && <a href={data.source_url} target="_blank" rel="noreferrer">原文定位 ↗</a>}
     </div>
     <div class="badge-row">
-      {data.verification && <Badge text={labelOf(verificationLabels, data.verification)} tone="green" />}
+      <a href={withBase('/results/?scope=' + data.result_scope)}><Badge text={scopes[data.result_scope]} tone="teal" /></a>
+      <Badge text={'BSDE 关联 · ' + (roles[data.bsde_role] || '未记录')} tone="neutral" />
+      <Badge text={labelOf(verificationLabels, data.verification, '待核对')} tone={data.verification === 'verified_original' ? 'green' : 'neutral'} />
       {data.status && <Badge text={labelOf(statusLabels, data.status)} tone="teal" />}
       {(data.goals || []).map((g: string) => <Badge text={goalLabel(g)} tone="amber" />)}
     </div>
+    <p class="card-meta"><code>{entry.id}</code> · 论文版本 {paper?.version || '未记录'}</p>
+    {!data.source_url && <p>原文链接未记录</p>}
+    {data.verification !== 'verified_original' && <p>引用前请回查原文。</p>}
   </header>
 
   <section class="panel">
@@ -141,19 +147,20 @@ const topics = Array.isArray(data.topics) ? data.topics : [];
   </section>
 
   <section class="panel">
-    <h2>条件与解的结构</h2>
-    <dl class="kv-grid">
+    <h2>适用条件与主题</h2>
+    {['bsde_theory', 'bsvie_theory'].includes(data.result_scope) && <dl class="kv-grid">
       <div class="kv"><dt>终端有界性</dt><dd>{labelOf(boundednessLabels, terminal.boundedness)}</dd></div>
       <div class="kv"><dt>终端可积性</dt><dd>{labelOf(integrabilityLabels, terminal.integrability)}</dd></div>
       <div class="kv"><dt>y 方向条件</dt><dd>{Array.isArray(driver.y) ? driver.y.map((v: string) => labelOf(driverYLabels, v)).join('、') : labelOf(driverYLabels, driver.y)}</dd></div>
       <div class="kv"><dt>z 方向条件</dt><dd>{Array.isArray(driver.z) ? driver.z.map((v: string) => labelOf(driverZLabels, v)).join('、') : labelOf(driverZLabels, driver.z)}</dd></div>
       <div class="kv"><dt>Y 的维数</dt><dd>{labelOf(dimensionLabels, data.dimension_y)}</dd></div>
       <div class="kv"><dt>噪声</dt><dd>{labelOf(noiseLabels, data.noise)}</dd></div>
-      <div class="kv"><dt>结构条件</dt><dd>{structure.length ? structure.map((v: string) => labelOf(structureLabels, v)).join('、') : '未限定 / 不适用'}</dd></div>
+      <div class="kv"><dt>结构条件</dt><dd>{structure.length ? structure.map((v: string) => labelOf(structureLabels, v)).join('、') : '未记录'}</dd></div>
       <div class="kv"><dt>存在性结论</dt><dd><MathText text={solutionText(solution.existence)} /></dd></div>
       <div class="kv"><dt>唯一性结论</dt><dd><MathText text={solutionText(solution.uniqueness)} /></dd></div>
       <div class="kv"><dt>唯一性解类</dt><dd><MathText text={solutionText(gen.uniquenessClass)} /></dd></div>
-    </dl>
+    </dl>}
+    {!data.assumptions?.length && !data.hypotheses?.length && !data.hypotheses_detail && <p>假设未记录，请回查原文。</p>}
     {Array.isArray(data.assumptions) && data.assumptions.length > 0 && (
       <>
         <h3>关键假设</h3>

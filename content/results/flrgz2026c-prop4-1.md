@@ -1,6 +1,11 @@
 ---
 id: flrgz2026c-prop4-1
 kind: result
+result_scope: stochastic_control
+bsde_role: instantiated
+aliases:
+  - 对偶动态规划
+  - stochastic control value function
 paper: ferrari-laeven-rosazza-gianin-zullino-2026-cocycle
 title: BSDE 诱导风险度量最小罚项的随机控制表示与对偶动态规划（Proposition 4.1）
 location: Ferrari 等（2026，余循环稿），第 4 节命题 4.1 及附录 B，式 (4.1)–(4.2)、(B.1)–(B.2)（当前解析稿无待核原 PDF）

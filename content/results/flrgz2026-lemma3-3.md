@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma3-3
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险与接受族
+  - acceptance family and risk functional
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 由适定风险泛函生成分层族及双向等价（Lemma 3.3）
 location: Ferrari 等（arXiv:2611.35922v1），引理 3.3

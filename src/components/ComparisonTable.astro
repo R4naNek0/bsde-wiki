@@ -5,10 +5,10 @@ import {
   boundednessLabels,
   driverYLabels,
   driverZLabels,
-  goalLabel,
+  dimensionLabels,
+  noiseLabels,
   integrabilityLabels,
   labelOf,
-  resultTypeLabels,
   solutionText,
   verificationLabels,
 } from '../lib/labels';
@@ -17,7 +17,7 @@ interface Props {
   rows?: typeof generated.comparisonRows;
   caption?: string;
 }
-const { rows = generated.comparisonRows, caption = '结果横向对比' } = Astro.props;
+const { rows = [], caption = '结果横向对比' } = Astro.props;
 
 function terminalText(row: any): string {
   const rawParts = String(row.terminal || '').split(' / ');
@@ -27,7 +27,7 @@ function terminalText(row: any): string {
     bounded ? labelOf(boundednessLabels, bounded, '') : '',
     integrability ? labelOf(integrabilityLabels, integrability, '') : '',
   ].filter(Boolean);
-  return parts.join('；') || '—';
+  return parts.join('；') || '未记录';
 }
 ---
 <div class="table-wrap comparison-wrap">
@@ -35,30 +35,24 @@ function terminalText(row: any): string {
     <caption>{caption}</caption>
     <thead>
       <tr>
-        <th scope="col">结果</th>
-        <th scope="col">论文</th>
-        <th scope="col">类型 / 问题</th>
-        <th scope="col">y 方向</th>
-        <th scope="col">z 方向</th>
-        <th scope="col">终端</th>
-        <th scope="col">假设</th>
-        <th scope="col">存在 / 唯一</th>
-        <th scope="col">验证</th>
+        <th scope="col">论文 / 结果</th>
+        <th scope="col">方程与维数</th>
+        <th scope="col">终端条件</th>
+        <th scope="col">生成元结构</th>
+        <th scope="col">结论与解类</th>
+        <th scope="col">核对状态</th>
       </tr>
     </thead>
     <tbody>
-      {rows.map((row) => (
+      {rows.filter(row => row.result_scope === 'bsde_theory').map((row) => (
         <tr>
           <th scope="row"><a href={row.href}><MathText text={row.title} /></a><span class="cell-sub">{row.location}</span></th>
-          <td>{row.paperTitleZh || row.paperTitle}</td>
-          <td>
-            <span class="cell-type">{labelOf(resultTypeLabels, row.resultType)}</span>
-            <span class="cell-sub">{row.goals ? row.goals.split(', ').map(goalLabel).join('、') : '—'}</span>
-          </td>
-          <td>{row.driverY ? row.driverY.split(' / ').map((v) => labelOf(driverYLabels, v)).join('、') : '—'}</td>
-          <td>{row.driverZ ? row.driverZ.split(' / ').map((v) => labelOf(driverZLabels, v)).join('、') : '—'}</td>
+          <td>BSDE · {labelOf(dimensionLabels, row.dimension_y)}<span class="cell-sub">{labelOf(noiseLabels, row.noise)}</span></td>
           <td>{terminalText(row)}</td>
-          <td><MathText text={row.assumptions || '—'} /></td>
+          <td>
+            <div>y：{row.driverY ? row.driverY.split(' / ').map(v => labelOf(driverYLabels, v)).join('、') : '未记录'}</div>
+            <div>z：{row.driverZ ? row.driverZ.split(' / ').map(v => labelOf(driverZLabels, v)).join('、') : '未记录'}</div>
+          </td>
           <td>
             <div><span class="cell-k">存在</span> <MathText text={solutionText(row.existence)} /></div>
             <div><span class="cell-k">唯一</span> <MathText text={solutionText(row.uniqueness)} /></div>

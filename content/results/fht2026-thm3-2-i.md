@@ -1,6 +1,11 @@
 ---
 id: fht2026-thm3-2-i
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 动态效用对偶
+  - dynamic concave utility representation
 paper: fan-hu-tang-2026
 title: 二次增长核下无界动态凹效用的 BSDE 对偶表示与可达性（Theorem 3.2(i)）
 location: Fan–Hu–Tang（arXiv:2404.14059v3；SIFIN 修订稿第 3 节定理 3.2(i)，式 (3.1)–(3.4)）

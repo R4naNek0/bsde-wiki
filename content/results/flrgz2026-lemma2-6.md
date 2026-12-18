@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-lemma2-6
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的适定性
+  - BSDE well-posedness
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 凸二次 BSDE 有界解的唯一性与可达对偶表示（Lemma 2.6）
 location: Ferrari 等（arXiv:2611.35922v1），引理 2.6

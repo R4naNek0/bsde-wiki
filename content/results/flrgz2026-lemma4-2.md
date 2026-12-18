@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma4-2
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险与接受族
+  - acceptance family and risk functional
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 货币型接受族向诱导现金可加风险的对应（Lemma 4.2(a)）
 location: Ferrari 等（arXiv:2611.35922v1），引理 4.2(a)

@@ -1,6 +1,12 @@
 ---
 id: hwwx2026-thm3-1
 kind: result
+result_scope: financial_economics
+bsde_role: none
+aliases:
+  - 兰姆达风险价值
+  - Lambda VaR
+  - LambdaVaR
 paper: han-wang-wang-xia-2026
 title: $\Lambda\operatorname{VaR}$ 的极大极小表示与拟星形性（Theorem 3.1）
 location: Han–Wang–Wang–Xia（2026），第 3.2 节定理 3.1（prop:lambdarep），式 (3.4)

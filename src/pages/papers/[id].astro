@@ -4,6 +4,7 @@ import { getCollection, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 import Badge from '../../components/Badge.astro';
 import MathText from '../../components/MathText.astro';
+import { scopes } from '../../lib/labels';
 import ComparisonTable from '../../components/ComparisonTable.astro';
 import Backlinks from '../../components/Backlinks.astro';
 import { generated, resolveRef } from '../../lib/data';
@@ -19,7 +20,7 @@ const { Content } = await render(entry);
 const paper = generated.papers.find((p) => p.id === entry.id);
 if (!paper) throw new Error(`Generated paper data missing for ${entry.id}`);
 const displayTitle = entry.data.title_zh || entry.data.title;
-const rows = generated.comparisonByPaper[entry.id] || [];
+const rows = (generated.comparisonByPaper[entry.id] || []).filter(r => r.result_scope === 'bsde_theory');
 const paperResults = paper.resultIds.map((id) => generated.results.find((r) => r.id === id)).filter(Boolean);
 const relations = entry.data.relations || [];
 
@@ -66,6 +67,7 @@ const relations = entry.data.relations || [];
         <article class="result-item">
           <div class="card-top">
             <div class="badge-row">
+              <Badge text={scopes[r.result_scope]} tone="teal" />
               <Badge text={labelOf(resultTypeLabels, r.resultType)} tone="amber" />
               <Badge text={r.location} tone="neutral" />
             </div>
@@ -84,7 +86,7 @@ const relations = entry.data.relations || [];
 
   {rows.length > 0 && (
     <section class="section">
-      <div class="section-heading"><h2>本篇结果横向对比</h2></div>
+      <div class="section-heading"><h2>本篇 BSDE 结果对比</h2></div>
       <ComparisonTable rows={rows} caption={`${displayTitle} 的结果对比`} />
     </section>
   )}

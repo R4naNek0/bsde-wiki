@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-cor3-13
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 接受集与风险表示
+  - BSDE risk representation
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 去掉水平右连续性时的 Lipschitz 风险表示（Corollary 3.13）
 location: Ferrari 等（arXiv:2611.35922v1），推论 3.13

@@ -1,6 +1,11 @@
 ---
 id: fht2026-prop4-3
 kind: result
+result_scope: probability_theory
+bsde_role: auxiliary
+aliases:
+  - 密度矩估计
+  - stochastic exponential moments
 paper: fan-hu-tang-2026
 title: 随机指数鞅的熵型与指数型矩估计（Proposition 4.3）
 location: Fan–Hu–Tang（2026，SIFIN 修订稿），第 4.1 节命题 4.3，式 (4.12)–(4.14)（当前解析稿无待核原 PDF）

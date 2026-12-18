@@ -11,7 +11,7 @@ const topics = Array.from(new Set(generated.papers.flatMap((p) => p.topics || []
   <header class="page-header">
     <p class="eyebrow">Papers</p>
     <h1>论文</h1>
-    <p class="lede">当前收录 {generated.papers.length} 篇论文；每篇论文页面包含导读笔记、结构化结果、横向对比表与和其他工作的关系。</p>
+    <p class="lede">当前收录 {generated.papers.length} 篇论文；可查阅导读、结构化结果和论文间的关系。含 BSDE 结果的论文另列方程条件对比表。</p>
   </header>
 
   <div class="filters" role="search" aria-label="论文筛选">

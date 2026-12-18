@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma4-3
 kind: result
+result_scope: financial_economics
+aliases:
+  - 时间一致风险
+  - risk measure time consistency
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 现金可加风险的时间一致性与集合和分解（Lemma 4.3）
 location: Ferrari 等（arXiv:2611.35922v1），引理 4.3

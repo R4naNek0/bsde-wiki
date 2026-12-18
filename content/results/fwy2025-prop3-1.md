@@ -1,6 +1,10 @@
 ---
 id: fwy2025-prop3-1
 kind: result
+result_scope: bsvie_theory
+aliases:
+  - 倒向随机沃尔泰拉积分方程
+  - backward stochastic Volterra integral equation
 paper: fan-wang-yong-2025
 title: 有界解耦对角严格二次 BSVIE 的不变球与 BMO 估计（Proposition 3.1）
 location: Fan–Wang–Yong（2025），第 3.1 节命题 3.1，式 (3.2)–(3.10)、(3.25)–(3.28)（解析稿无待核 JDE 版）

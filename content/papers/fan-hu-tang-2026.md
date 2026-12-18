@@ -22,6 +22,9 @@ topics:
   - super-linear-bsde
   - unbounded-terminal
   - legendre-fenchel
+  - bsde-theory
+  - probability-theory
+  - financial-economics
 results:
   - fht2026-prop2-3
   - fht2026-thm3-2-i

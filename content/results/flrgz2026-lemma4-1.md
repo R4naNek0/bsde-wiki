@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma4-1
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险对偶罚项
+  - risk measure penalty
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 货币型接受集的支撑函数与最小罚项公式（Lemma 4.1，式 4.1）
 location: Ferrari 等（arXiv:2611.35922v1），引理 4.1，式 4.1

@@ -1,6 +1,11 @@
 ---
 id: fwy2025-lemma2-7
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 先验界
+  - BSDE a priori estimate
 paper: fan-wang-yong-2025
 title: 多维次二次与二次 BSDE 的统一指数先验估计（Lemma 2.7）
 location: Fan–Wang–Yong（2025），第 2 节引理 2.7 与注 2.8，式 (2.19)–(2.21)

@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-prop5-4-cvar
 kind: result
+result_scope: financial_economics
+aliases:
+  - 动态风险价值
+  - dynamic value at risk
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 动态 CVaR 接受族的公理检验（Proposition 5.4(ii)）
 location: Ferrari 等（arXiv:2611.35922v1），命题 5.4(ii)

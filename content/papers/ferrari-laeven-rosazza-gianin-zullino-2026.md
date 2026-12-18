@@ -20,6 +20,8 @@ topics:
   - time-consistency
   - lipschitz-bsde
   - quadratic-bsde
+  - financial-economics
+  - bsde-theory
 results:
   - flrgz2026-lemma2-6
   - flrgz2026-lemma3-1

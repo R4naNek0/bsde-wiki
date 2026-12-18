@@ -18,6 +18,8 @@ topics:
   - uniqueness
   - legendre-fenchel
   - girsanov
+  - probability-theory
+  - bsde-theory
 results:
   - zzf2026-prop3
   - zzf2026-thm1-1

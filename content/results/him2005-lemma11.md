@@ -1,6 +1,16 @@
 ---
 id: him2005-lemma11
 kind: result
+result_scope: probability_theory
+bsde_role: auxiliary
+aliases:
+  - 预测选择
+  - predictable selection
+topics:
+  - utility-maximization
+  - incomplete-markets
+  - constrained-trading
+  - nonconvex-constraints
 paper: hu-imkeller-muller-2005
 location: Hu–Imkeller–Müller 2005 引理 11
 source_url: https://arxiv.org/pdf/math/0508448

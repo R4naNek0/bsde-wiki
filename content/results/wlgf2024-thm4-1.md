@@ -1,6 +1,11 @@
 ---
 id: wlgf2024-thm4-1
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的控制表示
+  - BSDE control representation
 paper: wang-li-gu-fan-2024
 title: $(y,z)$ 联合凸二次 BSDE 的唯一性与显式线性控制表示（Theorem 4.1）
 location: Wang–Li–Gu–Fan（2024，arXiv:2401.17560 修订稿），第 4 节定理 4.1、注 4.2 与引理 4.3，式 (4.1)–(4.9)（无待核原 PDF）

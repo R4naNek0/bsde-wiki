@@ -1,6 +1,11 @@
 ---
 id: wlgf2024-thm5-2
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的比较
+  - BSDE comparison theorem
 paper: wang-li-gu-fan-2024
 title: $y$ 单调一般增长凸二次 BSDE 无界解的比较定理（Theorem 5.2）
 location: Wang–Li–Gu–Fan（2024，arXiv:2401.17560 修订稿），第 5 节命题 5.1、定理 5.2 与注 5.3，式 (5.1)–(5.2)（无待核原 PDF）

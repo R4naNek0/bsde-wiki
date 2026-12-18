@@ -1,6 +1,11 @@
 ---
 id: fht2026u-thm3-3
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的比较
+  - BSDE comparison theorem
 paper: fan-hu-tang-2026-unified
 title: 至多线性增长 BSDE 的统一比较定理（Theorem 3.3）
 location: Fan–Hu–Tang（2026，统一理论稿），第 3.1 节定理 3.3（thm:3.3）

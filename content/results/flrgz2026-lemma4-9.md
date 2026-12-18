@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma4-9
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险对偶罚项
+  - risk measure penalty
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 全期熵接受集包含与罚项被积函数逐点二次下界的等价性（Lemma 4.9）
 location: Ferrari 等（arXiv:2611.35922v1），引理 4.9

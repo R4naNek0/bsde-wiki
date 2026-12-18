@@ -19,6 +19,7 @@ topics:
   - unbounded-terminal
   - comparison-theorem
   - uniqueness
+  - bsde-theory
 results:
   - bh2008-prop1
   - bh2008-prop3

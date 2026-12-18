@@ -1,6 +1,11 @@
 ---
 id: hwwx2026-thm5-1
 kind: result
+result_scope: financial_economics
+bsde_role: none
+aliases:
+  - 现金次可加风险
+  - cash subadditive risk measures
 paper: han-wang-wang-xia-2026
 title: 归一化拟星形现金次可加风险度量的下包络表示（Theorem 5.1）
 location: Han–Wang–Wang–Xia（2026），第 5.1 节定理 5.1（thm:PH），式 (5.2)

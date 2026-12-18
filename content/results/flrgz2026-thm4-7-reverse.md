@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-thm4-7-reverse
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 接受集与风险表示
+  - BSDE risk representation
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 货币型 Lipschitz BSDE 诱导族的正则性与结构对应（Theorem 4.7(i) 逆向、(iii)）
 location: Ferrari 等（arXiv:2611.35922v1），定理 4.7(i) 逆向、(iii)

@@ -21,6 +21,10 @@ topics:
   - time-consistency
   - dual-representation
   - lipschitz-bsde
+  - analysis-pde
+  - probability-theory
+  - financial-economics
+  - stochastic-control
 results:
   - flrgz2026c-prop3-4
   - flrgz2026c-lemma3-5

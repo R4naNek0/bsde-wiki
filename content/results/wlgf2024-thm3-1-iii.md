@@ -1,6 +1,11 @@
 ---
 id: wlgf2024-thm3-1-iii
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的控制表示
+  - BSDE control representation
 paper: wang-li-gu-fan-2024
 title: 强化增长条件下的对偶 BSDE 下确界表示与可达性（Theorem 3.1(iii)）
 location: Wang–Li–Gu–Fan（2024，arXiv:2401.17560 修订稿），第 3 节定理 3.1(iii)，式 (3.2)、(3.12)（无待核原 PDF）

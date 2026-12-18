@@ -1,6 +1,10 @@
 ---
 id: flrgz2026c-prop3-4
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险对偶罚项
+  - risk measure penalty
 paper: ferrari-laeven-rosazza-gianin-zullino-2026-cocycle
 title: 现金次可加对偶表示与期望恒等式（Proposition 3.4）
 location: Ferrari 等（2026，余循环稿），第 3.1 节命题 3.4，式 (3.1)–(3.4)（当前解析稿无待核原 PDF）

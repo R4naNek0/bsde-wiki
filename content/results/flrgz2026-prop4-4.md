@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-prop4-4
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险对偶罚项
+  - risk measure penalty
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: L∞ 正则凸接受族最小罚项的积分表示（Proposition 4.4）
 location: Ferrari 等（arXiv:2611.35922v1），命题 4.4

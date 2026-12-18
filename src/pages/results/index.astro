@@ -3,7 +3,7 @@ import { withBase } from '../../lib/url';
 import Layout from '../../layouts/Layout.astro';
 import Badge from '../../components/Badge.astro';
 import MathText from '../../components/MathText.astro';
-import ComparisonTable from '../../components/ComparisonTable.astro';
+import { scopes } from '../../lib/labels';
 import { generated } from '../../lib/data';
 import {
   boundednessLabels,
@@ -29,13 +29,15 @@ function unique<T>(arr: T[]): T[] {
 
 const results = generated.results;
 const papers = generated.papers;
-const dims = unique(results.map((r: any) => r.dimension_y).filter(Boolean));
-const noises = unique(results.map((r: any) => r.noise).filter(Boolean));
-const boundeds = unique(results.map((r: any) => r.terminal?.boundedness).filter(Boolean));
-const integs = unique(results.map((r: any) => r.terminal?.integrability).filter(Boolean));
-const driverZs = unique(results.flatMap((r: any) => r.driver?.z || [])).filter((v: string) => v && v !== 'not_applicable');
-const driverYs = unique(results.flatMap((r: any) => r.driver?.y || [])).filter((v: string) => v && v !== 'not_applicable' && v !== 'none');
-const structures = unique(results.flatMap((r: any) => r.structure || [])).filter(Boolean);
+const evidence = new Map(generated.searchIndex.map(item => [item.id, item]));
+const bsde = results.filter(r => r.result_scope === 'bsde_theory');
+const dims = unique(bsde.map((r: any) => r.dimension_y).filter(Boolean));
+const noises = unique(bsde.map((r: any) => r.noise).filter(Boolean));
+const boundeds = unique(bsde.map((r: any) => r.terminal?.boundedness).filter(Boolean));
+const integs = unique(bsde.map((r: any) => r.terminal?.integrability).filter(Boolean));
+const driverZs = unique(bsde.flatMap((r: any) => r.driver?.z || [])).filter((v: string) => v && v !== 'not_applicable');
+const driverYs = unique(bsde.flatMap((r: any) => r.driver?.y || [])).filter((v: string) => v && v !== 'not_applicable' && v !== 'none');
+const structures = unique(bsde.flatMap((r: any) => r.structure || [])).filter(Boolean);
 const goals = Object.keys(goalLabels).filter((g) => results.some((r: any) => (r.goals || []).includes(g)));
 const topics = unique(results.flatMap((r: any) => r.topics || [])).filter(Boolean);
 const types = unique(results.map((r: any) => r.resultType).filter(Boolean));
@@ -46,7 +48,7 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
   <header class="page-header">
     <p class="eyebrow">Results</p>
     <h1>结构化结果库</h1>
-    <p class="lede">每条结果对应论文中的一个定理、命题、推论或引理，按统一字段抽取条件、结论与证明路线。可按终端、生成元、结构条件、问题与主题逐项反查；筛选只表示字段相符，是否可用仍要核对卡片列出的假设与验证状态。</p>
+    <p class="lede">每条结果对应论文中的一个定理、命题、推论或引理，按统一字段抽取条件、结论与证明路线。先选结果对象，再按问题与主题组合查询。选择 BSDE 理论后可进一步限定方程条件；筛选只表示字段相符，是否可用仍要核对卡片列出的假设与验证状态。</p>
   </header>
 
   <div class="preset-row" aria-label="常用条件组合">
@@ -60,6 +62,12 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
   <div class="filters filters-advanced" role="search" aria-label="结果条件检索">
     <label class="filter-q">关键词 / 自然语言
       <input id="result-search" type="search" placeholder="如：无界终端 唯一性 / 标量 二次 / 效用最大化 非凸" />
+    </label>
+    <label>结果对象
+      <select id="result-scope">
+        <option value="">全部领域</option>
+        {Object.entries(scopes).map(([key, label]) => <option value={key}>{label}</option>)}
+      </select>
     </label>
     <label>论文
       <select id="result-paper">
@@ -163,31 +171,15 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
       const terminalText = terminalParts.length ? terminalParts.join(' · ') : '未记录';
       const zText = zList.length ? zList.map((v: string) => labelOf(driverZLabels, v)).join('、') : '未记录';
       const yText = yList.length ? yList.map((v: string) => labelOf(driverYLabels, v)).join('、') : '未记录';
-      const structureText = structure.length ? structure.map((v: string) => labelOf(structureLabels, v)).join('、') : '未限定';
-      const extraSearch = [
-        labelOf(dimensionLabels, r.dimension_y, ''),
-        labelOf(noiseLabels, r.noise, ''),
-        labelOf(boundednessLabels, terminal.boundedness, ''),
-        terminal.boundedness === 'unbounded_allowed' ? '无界终端 无界终端值' : '',
-        terminal.integrability ? labelOf(integrabilityLabels, terminal.integrability) : '',
-        zList.map((v: string) => labelOf(driverZLabels, v)).join(' '),
-        yList.map((v: string) => labelOf(driverYLabels, v)).join(' '),
-        structure.map((v: string) => labelOf(structureLabels, v)).join(' '),
-        (r.goals || []).map((g: string) => goalLabel(g)).join(' '),
-        (r.topics || []).map((t: string) => topicLabel(t)).join(' '),
-        (r.goals || []).includes('uniqueness') ? '唯一性 unique' : '',
-        (r.assumptions || []).join(' '),
-        r.uniquenessClass || '',
-        labelOf(resultTypeLabels, r.resultType, ''),
-      ].filter(Boolean).join(' ');
-      const searchText = [
-        r.title, r.summary, r.statement, r.location, r.paperTitle,
-        (r.assumptions || []).join(' '), r.conclusion, extraSearch,
-      ].filter(Boolean).join(' ').toLowerCase();
-      const incomplete = !(r.assumptions || []).length || !terminal.boundedness || !zList.length;
+      const structureText = structure.length ? structure.map((v: string) => labelOf(structureLabels, v)).join('、') : '未记录';
+      const entry = evidence.get(r.id);
+      const isBsde = r.result_scope === 'bsde_theory';
+      const searchText = [entry.text, terminalText, zText, yText, structureText].join(' ').toLowerCase();
+      const incomplete = !entry.assumptionsText || (isBsde && (!terminal.boundedness || !zList.length));
       return (
         <article
           class="result-item"
+          data-scope={r.result_scope}
           data-paper={r.paper}
           data-type={r.resultType}
           data-dimension={r.dimension_y || ''}
@@ -207,7 +199,8 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
           <div class="card-top">
             <div class="badge-row">
               <Badge text={labelOf(resultTypeLabels, r.resultType)} tone="amber" />
-              {r.verification && <Badge text={labelOf(verificationLabels, r.verification)} tone="green" />}
+              <Badge text={scopes[r.result_scope]} tone="teal" />
+              <Badge text={labelOf(verificationLabels, r.verification, '待核对')} tone={r.verification === 'verified_original' ? 'green' : 'neutral'} />
               {(r.goals || []).map((g: string) => <Badge text={goalLabel(g)} tone="neutral" />)}
             </div>
             <span class="card-meta">{r.location}</span>
@@ -215,31 +208,26 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
           <h3><a href={r.href}><MathText text={r.title} /></a></h3>
           <p class="card-meta"><a href={withBase(`/papers/${r.paper}/`)}>{r.paperTitleZh || r.paperTitle}</a></p>
           <div class="statement-preview"><MathText text={r.statement} /></div>
-          <div class="evidence-row">
+          <p class="muted small">假设摘录 · <MathText text={r.hypotheses?.[0] || r.assumptions?.[0] || r.hypotheses_detail || '未记录'} /></p>
+          {r.verification !== 'verified_original' && <p>引用前请回查原文。</p>}
+          {isBsde && <div class="evidence-row">
             <span class="evidence-chip">终端：{terminalText}</span>
             <span class="evidence-chip">z：{zText}</span>
             <span class="evidence-chip">y：{yText}</span>
             <span class="evidence-chip">结构：{structureText}</span>
             <span class="evidence-chip">唯一性解类：<MathText text={solutionText(r.uniquenessClass) || '未陈述'} /></span>
-          </div>
+          </div>}
           <div class="card-checks" data-card-checks></div>
         </article>
       );
     })}
   </div>
 
-  <section class="section">
-    <div class="section-heading">
-      <h2>全部结果横向对比</h2>
-    </div>
-    <p class="muted">横向对照生成元的增长条件、终端可积性、存在唯一性与验证状态。</p>
-    <ComparisonTable rows={generated.comparisonRows} caption={`${results.length} 个结构化结果横向对比`} />
-  </section>
-
   <script is:inline>
     (function () {
       const FILTER_IDS = {
         q: 'result-search',
+        scope: 'result-scope',
         paper: 'result-paper',
         type: 'result-type',
         dimension: 'result-dimension',
@@ -253,6 +241,7 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
         topic: 'result-topic',
         verification: 'result-verification',
       };
+      const equationKeys = ['dimension', 'noise', 'bounded', 'integrability', 'driverZ', 'driverY', 'structure'];
       const els = {};
       for (const key of Object.keys(FILTER_IDS)) {
         els[key] = document.getElementById(FILTER_IDS[key]);
@@ -318,6 +307,9 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
         const qText = terms.join(' ');
         const active = Boolean(q || Object.keys(FILTER_IDS).some((k) => k !== 'q' && state[k]));
         if (!active) return [];
+        if (state.scope && state.scope !== 'bsde_theory') return [
+          { text: '请核对研究对象、适用空间与原文假设。未记录的条件不能视为已满足。' }
+        ];
         const checks = [];
         const unboundedIntent = state.bounded === 'unbounded_allowed' || /无界|unbounded/.test(qText);
         const uniqueIntent = state.goal === 'uniqueness' || /唯一|unique/.test(qText);
@@ -347,13 +339,27 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
       }
 
       function apply() {
+        for (const key of equationKeys) {
+          const field = els[key];
+          field.disabled = els.scope.value !== 'bsde_theory';
+          if (field.disabled) field.value = '';
+          if (field.parentElement) field.parentElement.hidden = field.disabled;
+        }
         const state = readState();
         const terms = tokenize(state.q);
+        const requestedGoals = terms.map(t => ({
+          '唯一性': 'uniqueness', uniqueness: 'uniqueness',
+          '存在性': 'existence', existence: 'existence',
+        })[t]).filter(g => typeof g === 'string');
+        const requiresUnbounded = terms.some(t => t === '无界终端' || t === '无界终端值');
         let shown = 0;
         for (const item of items) {
           const haystack = item.dataset.text || '';
           const textOk = terms.every((t) => haystack.includes(t));
           const ok = textOk
+            && (!requiresUnbounded || item.dataset.scope !== 'bsde_theory' || item.dataset.bounded === 'unbounded_allowed')
+            && requestedGoals.every(g => tokensOf(item.dataset.goals).includes(g))
+            && (!state.scope || item.dataset.scope === state.scope)
             && (!state.paper || item.dataset.paper === state.paper)
             && (!state.type || item.dataset.type === state.type)
             && (!state.dimension || item.dataset.dimension === state.dimension)
@@ -375,10 +381,10 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
             if (item.dataset.incomplete === 'true') notes.push('还需核对：卡片条件字段不完整');
             const unboundedIntent = state.bounded === 'unbounded_allowed' || /无界|unbounded/.test(terms.join(' '));
             const uniqueIntent = state.goal === 'uniqueness' || /唯一|unique/.test(terms.join(' '));
-            if (unboundedIntent && !state.integrability && (!item.dataset.integrability || item.dataset.integrability === 'not_applicable')) {
+            if (item.dataset.scope === 'bsde_theory' && unboundedIntent && !state.integrability && (!item.dataset.integrability || item.dataset.integrability === 'not_applicable')) {
               notes.push('还需核对：终端指数矩');
             }
-            if (uniqueIntent && !state.structure && (!item.dataset.structure || item.dataset.structure === 'not_applicable')) {
+            if (item.dataset.scope === 'bsde_theory' && uniqueIntent && !state.structure && (!item.dataset.structure || item.dataset.structure === 'not_applicable')) {
               notes.push('还需核对：凸性/结构条件');
             }
             box.innerHTML = notes.map((n) => '<span class="missing-check">' + n + '</span>').join('');
@@ -409,6 +415,7 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
 
       function applyPreset(name) {
         clearAll();
+        if (name === 'unbounded-unique' || name === 'quadratic-scalar') els.scope.value = 'bsde_theory';
         if (name === 'unbounded-unique') {
           if (els.bounded) els.bounded.value = 'unbounded_allowed';
           if (els.goal) els.goal.value = 'uniqueness';
@@ -423,6 +430,8 @@ const verifications = unique(results.map((r: any) => r.verification).filter(Bool
 
       // Load state from URL on first render.
       const params = new URLSearchParams(location.search);
+      // Restore deep links created before scope was available.
+      if (!params.has('scope') && equationKeys.some(key => params.get(key))) els.scope.value = 'bsde_theory';
       for (const key of Object.keys(FILTER_IDS)) {
         const v = params.get(key);
         if (!v || !els[key]) continue;

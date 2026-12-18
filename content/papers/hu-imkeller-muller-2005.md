@@ -21,6 +21,8 @@ topics:
   - quadratic-bsde
   - nonconvex-constraints
   - bmo-martingales
+  - probability-theory
+  - financial-economics
 results:
   - him2005-thm7
   - him2005-lemma11

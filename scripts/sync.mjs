@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { scopes, roles, synonyms, topicLabels as topicZh } from '../src/lib/taxonomy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -88,6 +89,12 @@ function validateEntry(entry) {
     return;
   }
   if (!data.publish) return;
+  if (data.topics !== undefined && (!isStringArray(data.topics) || data.topics.some(t => !Object.hasOwn(topicZh, t)))) {
+    errors.push({ file: fileLabel, message: 'unknown topic ID' });
+  }
+  if (data.aliases !== undefined && (!isStringArray(data.aliases) || !data.aliases.every(isNonEmptyString))) {
+    errors.push({ file: fileLabel, message: 'aliases must be a string list' });
+  }
   if (kind === 'paper') {
     if (!isStringArray(data.authors) || data.authors.length === 0) {
       errors.push({ file: fileLabel, message: 'paper requires a non-empty authors list' });
@@ -101,6 +108,10 @@ function validateEntry(entry) {
     }
   }
   if (kind === 'result') {
+    if (!isNonEmptyString(data.result_scope) || !Object.hasOwn(scopes, data.result_scope))
+      errors.push({ file: fileLabel, message: 'invalid or missing result_scope' });
+    if (data.bsde_role !== undefined && (!isNonEmptyString(data.bsde_role) || !Object.hasOwn(roles, data.bsde_role)))
+      errors.push({ file: fileLabel, message: 'invalid bsde_role' });
     if (!isNonEmptyString(data.paper)) errors.push({ file: fileLabel, message: 'result requires frontmatter.paper' });
     if (!isNonEmptyString(data.location)) errors.push({ file: fileLabel, message: 'result requires frontmatter.location' });
     if (!isNonEmptyString(data.statement)) errors.push({ file: fileLabel, message: 'result requires frontmatter.statement' });
@@ -409,7 +420,7 @@ function structureFor(r) {
 const results = listFor('results').map((r) => {
   const paper = paperMap.get(r.paper);
   const structure = structureFor(r);
-  const topics = Array.isArray(r.topics) && r.topics.length > 0 ? r.topics : (paper?.topics || []);
+  const topics = r.topics || [];
   return {
     ...r,
     topics,
@@ -421,7 +432,7 @@ const results = listFor('results').map((r) => {
     paperTitleZh: paper ? (paper.title_zh || paper.title) : r.paper,
     paperShortTitle: paper ? (paper.short_title || paper.title) : r.paper,
     paperYear: paper ? paper.year : null,
-    resultType: resultTypeOf(r.title),
+    resultType: r.resultType || resultTypeOf(r.title),
     summary: summaryFor(publishedById.get(r.id)),
   };
 });
@@ -522,6 +533,9 @@ const comparisonRows = results.map((r) => ({
   href: r.href,
   title: r.title,
   resultType: r.resultType,
+  result_scope: r.result_scope,
+  dimension_y: r.dimension_y,
+  noise: r.noise,
   paper: r.paper,
   paperTitle: r.paperTitle,
   paperTitleZh: r.paperTitleZh || r.paperTitle,
@@ -545,48 +559,6 @@ for (const p of papers) {
   comparisonByPaper[p.id] = comparisonRows.filter((row) => row.paper === p.id);
 }
 
-const topicZh = {
-  'dynamic-risk-measures': '动态风险度量',
-  'cash-subadditive': '现金次可加性',
-  'infimal-cocycle': '下确界余循环',
-  'quasi-star-shaped': '拟星形性',
-  'lambda-var': 'ΛVaR 风险度量',
-  'acceptance-sets': '接受集',
-  'time-consistency': '时间一致性',
-  'lipschitz-bsde': '利普希茨型 BSDE',
-  'var-cvar': '风险价值与条件风险价值',
-  'law-invariance': '分布不变性',
-  'quadratic-bsde': '二次 BSDE',
-  'sub-quadratic-bsde': '次二次 BSDE',
-  'super-linear-bsde': '超线性 BSDE',
-  'logarithmic-growth': '对数型增长',
-  'multidimensional-bsde': '多维 BSDE',
-  bsvie: '倒向随机 Volterra 积分方程 BSVIE',
-  'unbounded-terminal': '无界终端',
-  'exponential-moments': '指数矩',
-  'comparison-theorem': '比较定理',
-  'convex-generator': '凸生成元',
-  'nonconvex-generator': '非凸生成元',
-  uniqueness: '唯一性',
-  'dynamic-concave-utility': '动态凹效用',
-  'dual-representation': '对偶表示',
-  'legendre-fenchel': 'Legendre-Fenchel 共轭',
-  'test-function-method': '测试函数法',
-  'feynman-kac': '非线性 Feynman-Kac 公式',
-  'utility-maximization': '效用最大化',
-  'incomplete-markets': '不完全市场',
-  'constrained-trading': '约束交易',
-  'nonconvex-constraints': '非凸约束',
-  'bmo-martingales': 'BMO 鞅',
-  'exponential-transform': '指数变换',
-  convexity: '凸性',
-  'a-priori-bound': '先验估计',
-  localization: '局部化',
-  'monotone-limit': '单调极限',
-  'exponential-utility': '指数效用',
-  'risk-sensitive-control': '风险敏感控制',
-  girsanov: 'Girsanov 变换',
-};
 const goalZh = {
   characterization: '刻画与表示',
   dual_representation: '对偶表示',
@@ -640,10 +612,20 @@ const structureZh = {
   superlinear_y: 'y 超线性 superlinear',
 };
 function makeSearchText(item, entry) {
+  const paper = paperMap.get(item.paper) || item;
   const parts = [
+    item.id, item.alias, ...(item.aliases || []), item.paper, item.location,
+    paper.title, paper.title_zh, paper.short_title, ...(paper.authors || []),
+    paper.year, paper.venue, paper.version, paper.doi, paper.arxiv,
+    item.result_scope, scopes[item.result_scope], roles[item.bsde_role],
+    item.resultType, resultTypeZh[item.resultType], item.verification,
+    ...[...(item.topics || []), item.result_scope].filter(Boolean).flatMap(t => [t.replace(/[-_]/g, ' '), synonyms[t]]),
+    ...(item.relations || []).flatMap(r => [r.target, r.target_result, r.target_paper, r.type, r.note]),
+    ...(item.related_results || []), ...(item.related_papers || []), ...(item.related_entries || []),
+    item.statement, item.conclusion, ...(item.hypotheses || []), item.hypotheses_detail, item.precise_statement,
+    item.solution?.existence, item.solution?.uniqueness,
     item.title || '',
     summaryFor(entry),
-    entry.body,
     item.dimension_y || '',
     dimensionZh[item.dimension_y] || '',
     item.noise || '',
@@ -662,7 +644,7 @@ function makeSearchText(item, entry) {
     ...(Array.isArray(item.topics) ? item.topics.map((t) => topicZh[t] || '') : []),
     ...(Array.isArray(item.assumptions) ? item.assumptions : []),
   ];
-  return stripForSearch(parts.filter(Boolean).join(' '));
+  return [item.id, item.result_scope, item.bsde_role, item.location, item.title, stripForSearch(parts.filter(Boolean).join(' ')), stripForSearch(entry.body)].filter(Boolean).join(' ').toLowerCase();
 }
 
 const PLAIN_MATH_WORDS = {
@@ -712,6 +694,13 @@ const searchIndex = allPublishedViews.map((item) => {
     id: item.id,
     kind: entry.kind,
     kindLabel,
+    result_scope: item.result_scope, bsde_role: item.bsde_role, topics: item.topics || [],
+    aliases: item.aliases || [], resultType: item.resultType, goals: item.goals,
+    paper: item.paper, paperTitle: item.paperTitleZh, version: paperMap.get(item.paper)?.version || item.version,
+    location: item.location, verification: item.verification || (item.kind === 'result' ? 'unverified' : undefined),
+    source_url: item.source_url,
+    assumptionsText: plainDisplayText(item.hypotheses?.[0] || item.assumptions?.[0] || item.hypotheses_detail || ''),
+    conclusionText: plainDisplayText(item.statement || item.conclusion),
     title: item.title,
     titleText: plainDisplayText(item.title),
     summary,

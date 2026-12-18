@@ -1,6 +1,11 @@
 ---
 id: wlgf2024-thm3-1-ii
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 无界解唯一性
+  - quadratic BSDE uniqueness
 paper: wang-li-gu-fan-2024
 title: $\xi^+$ 有界且 $\xi^-$ 确定阶指数矩下的无界解唯一性（Theorem 3.1(ii)）
 location: Wang–Li–Gu–Fan（2024，arXiv:2401.17560 修订稿），第 3 节定理 3.1(ii)（无待核原 PDF）

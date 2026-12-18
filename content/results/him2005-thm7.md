@@ -1,6 +1,20 @@
 ---
 id: him2005-thm7
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 最优投资策略
+  - 指数效用最大化
+  - optimal portfolio
+  - exponential utility maximization
+topics:
+  - utility-maximization
+  - incomplete-markets
+  - constrained-trading
+  - quadratic-bsde
+  - nonconvex-constraints
+  - exponential-utility
 paper: hu-imkeller-muller-2005
 location: Hu–Imkeller–Müller 2005 定理 7
 source_url: https://arxiv.org/pdf/math/0508448

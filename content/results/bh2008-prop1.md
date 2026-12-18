@@ -1,6 +1,14 @@
 ---
 id: bh2008-prop1
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 先验界
+  - BSDE a priori estimate
+topics:
+  - quadratic-bsde
+  - unbounded-terminal
 paper: briand-hu-2008
 location: Briand–Hu 2008 命题 1
 source_url: https://arxiv.org/pdf/math/0703423

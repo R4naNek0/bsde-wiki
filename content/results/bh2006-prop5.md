@@ -1,6 +1,15 @@
 ---
 id: bh2006-prop5
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的比较
+  - BSDE comparison theorem
+topics:
+  - quadratic-bsde
+  - unbounded-terminal
+  - comparison-theorem
 paper: briand-hu-2006
 location: Briand–Hu 2006 命题 5
 source_url: https://arxiv.org/pdf/math/0504002

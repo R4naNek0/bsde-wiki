@@ -1,6 +1,11 @@
 ---
 id: hwwx2026-prop4-1
 kind: result
+result_scope: financial_economics
+bsde_role: none
+aliases:
+  - 现金次可加风险
+  - cash subadditive risk measures
 paper: han-wang-wang-xia-2026
 title: 现金次可加风险度量的极小极大数值表示（Proposition 4.1）
 location: Han–Wang–Wang–Xia（2026），第 4 节命题 4.1（prop:class）

@@ -2,6 +2,15 @@
 
 按 `BSDE-Wiki-工作指南.md` 搭建的 Astro 静态知识站。当前公开 **128 条**内容：11 篇论文、91 条结构化结果、11 张参考文献卡、8 条技术路线、7 个应用切口；构建生成 **137 个静态页面**。
 
+## 按结论对象检索
+
+结果必填 `result_scope`，选填 `bsde_role`。主题可以交叉，每条结果独立填写，不继承论文主题。对象、角色和主题的词表见 `src/lib/taxonomy.mjs`。BSVIE 单列。论文可以有多个领域标签。
+
+- `/results/?scope=bsde_theory&goal=uniqueness&topic=quadratic-bsde` 可组合领域、目标和主题。旧的方程条件链接自动选择 BSDE。切换到其他对象时清空方程条件。
+- `/search/?q=optimal%20portfolio&kind=result` 支持中英文别名、作者、ID、定位、关系、假设和陈述。静态索引位于站点根目录下的 `search-index.json`，详情链接已包含部署前缀。
+- 引用时给出结果 ID、论文版本和原文编号，区分已支持、未记录及冲突条件。未核对和仅转述的结果请回查原文。
+- 首页由 `src/data/home.json` 列明入选 ID、所属区块和理由。人工选择可比较的适定性结果，构建校验归属与重复项。只有 BSDE 理论进入方程表，金融示例单列。
+
 ## 目录与发布边界
 
 - `../workspace/draft/`：**本地私有**草稿与人工笔记，不进公开仓库。
@@ -31,7 +40,7 @@ cd site
 npm install
 npm run sync      # 从 ../workspace/draft 同步已发布条目并生成索引
 npm run build     # 生成 137 个静态页面
-npm test          # 自动验收（根路径 1453 项）
+npm test          # 自动验收
 npm run preview   # 本地预览 http://localhost:4321/
 ```
 
@@ -44,7 +53,7 @@ npm run preview   # 本地预览 http://localhost:4321/
 ```powershell
 $env:BASE_PATH='/bsde-wiki'
 npm run build
-npm test          # 1454 项，含所有内链/资源/搜索 URL 的子路径前缀检查
+npm test          # 含所有内链/资源/搜索 URL 的子路径前缀检查
 Remove-Item Env:BASE_PATH
 ```
 
@@ -82,5 +91,5 @@ Remove-Item Env:BASE_PATH
 ## 验收与检查
 
 - `npm test` 覆盖：137 页与全部详情页存在、128 条发布内容、发布边界哨兵、数学陈述底线、KaTeX 渲染、全站内链/资源、移动端 viewport 与 UTF-8、导航、响应式 CSS、结果页筛选控件、搜索索引、DOM 模拟筛选/预设/URL 同步/空状态、sync 幂等与报告、公开副本/索引无页码与内部路径。
-- 根路径：**1453 PASS / 0 FAIL**；`/bsde-wiki` 子路径：**1454 PASS / 0 FAIL**。
+- 两种路径均须在对应构建后运行测试，检查实际通过数与失败项。
 - 当前状态：已通过 GitHub Actions 成功部署；线上地址 https://r4nanek0.github.io/bsde-wiki/ 。

@@ -1,6 +1,11 @@
 ---
 id: hwwx2026-thm4-1
 kind: result
+result_scope: financial_economics
+bsde_role: none
+aliases:
+  - 现金次可加风险
+  - cash subadditive risk measures
 paper: han-wang-wang-xia-2026
 title: 一般现金次可加风险度量的拟凸下包络表示（Theorem 4.1）
 location: Han–Wang–Wang–Xia（2026），第 4 节定理 4.1（thm:1），式 (4.1)–(4.2)

@@ -1,6 +1,15 @@
 ---
 id: bh2008-prop7
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的稳定性
+  - BSDE stability
+topics:
+  - quadratic-bsde
+  - unbounded-terminal
+  - convex-generator
 paper: briand-hu-2008
 location: Briand–Hu 2008 命题 7
 source_url: https://arxiv.org/pdf/math/0703423

@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-thm3-12-limit
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 生成元恢复
+  - BSDE generator recovery
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 短时仿射布朗终值恢复 Lipschitz 生成元（Theorem 3.12(ii)，式 3.5）
 location: Ferrari 等（arXiv:2611.35922v1），定理 3.12(ii)，式 3.5

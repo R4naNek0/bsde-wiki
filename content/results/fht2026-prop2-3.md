@@ -1,6 +1,11 @@
 ---
 id: fht2026-prop2-3
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 解的适定性
+  - BSDE well-posedness
 paper: fan-hu-tang-2026
 title: 四类增长机制下凸 BSDE 无界解的适定性汇总（Proposition 2.3）
 location: Fan–Hu–Tang（2026，SIFIN 修订稿），第 2 节命题 2.3，式 (2.1)（当前解析稿无待核原 PDF）

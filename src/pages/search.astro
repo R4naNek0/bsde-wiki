@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../lib/url';
+import { scopes, verificationLabels } from '../lib/labels';
 import Layout from '../layouts/Layout.astro';
 import { generated } from '../lib/data';
 
@@ -17,7 +18,7 @@ const kinds = [
   <header class="page-header">
     <p class="eyebrow">Search</p>
     <h1>站内搜索</h1>
-    <p class="lede">同时搜索标题、摘要、条件、证明路线与标签。支持中文关键词与多词「与」匹配；结果只包含已发布条目（<code>publish: true</code>）。</p>
+    <p class="lede">可按作者、别名、原文编号或 ID 检索，多个关键词用空格分隔。命中只代表文字匹配，请逐项核对完整假设。</p>
   </header>
 
   <div class="search-shell">
@@ -32,10 +33,12 @@ const kinds = [
     </div>
     <p class="search-meta" id="search-meta">正在加载索引…</p>
     <div id="search-results"></div>
-    <p class="empty-state" id="search-empty">没有匹配的条目。可以尝试更短的关键词，或切换到「全部」类型。</p>
+    <p class="empty-state" id="search-empty">没有匹配的条目。<a href={withBase("/search/")}>清空全部条件</a></p>
   </div>
 
-  <script is:inline type="application/json" id="search-index" set:html={JSON.stringify(generated.searchIndex)}></script>
+  <script is:inline type="application/json" id="search-index" set:html={JSON.stringify(generated.searchIndex.map(item => ({
+    ...item, scopeLabel: scopes[item.result_scope], verificationLabel: verificationLabels[item.verification],
+  }))).replace(/</g, '\\u003c')}></script>
   <script is:inline>
     (function () {
       const indexEl = document.getElementById('search-index');
@@ -91,7 +94,7 @@ const kinds = [
           if (state.kind !== 'all' && item.kind !== state.kind) continue;
           const haystack = `${item.title} ${item.summary} ${(item.tags || []).join(' ')} ${item.text || ''}`.toLowerCase();
           if (!terms.every((t) => haystack.includes(t))) continue;
-          let score = 0;
+          let score = q === item.id ? 1000 : item.aliases?.some(a => a.toLowerCase() === q) ? 100 : 0;
           const titleLower = String(item.title || '').toLowerCase();
           for (const t of terms) {
             if (titleLower.includes(t)) score += 4;
@@ -120,7 +123,11 @@ const kinds = [
               ${tags}
             </div>
             <h3><a href="${escapeHtml(item.href)}">${highlight(item.titleText || item.title, terms)}</a></h3>
-            <p>${highlight(snippet(item.summaryText || item.summary, 260), terms)}</p>
+            ${item.kind === 'result' ? `
+              <p class="card-meta">${escapeHtml(item.scopeLabel)} · ${escapeHtml(item.paperTitle)} · ${escapeHtml(item.location)} · ${escapeHtml(item.verificationLabel || '待核对')}${item.verification === 'verified_original' ? '' : '，请回查原文'}</p>
+              <p>${highlight(snippet(item.conclusionText, 260), terms)}</p>
+              <p class="muted small">假设摘录 · ${escapeHtml(snippet(item.assumptionsText || '未记录', 160))}</p>
+              <code>${escapeHtml(item.id)}</code>` : `<p>${highlight(snippet(item.summaryText || item.summary, 260), terms)}</p>`}
           </article>`;
         }).join('');
       }

@@ -18,6 +18,7 @@ topics:
   - unbounded-terminal
   - exponential-moments
   - comparison-theorem
+  - bsde-theory
 results:
   - bh2006-thm2
   - bh2006-prop5

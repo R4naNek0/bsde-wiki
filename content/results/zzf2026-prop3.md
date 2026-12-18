@@ -1,6 +1,11 @@
 ---
 id: zzf2026-prop3
 kind: result
+result_scope: probability_theory
+bsde_role: auxiliary
+aliases:
+  - 一致可积鞅
+  - Girsanov kernel uniform integrability
 paper: zhou-zhang-fan-2026
 title: 非凸扰动下凸部分次微分 Girsanov 核的一致可积性（命题 3）
 location: 周迅–张雅琦–范胜君（2026），第 3 节命题 3，式 (8)–(15)（当前解析稿无待核发表版 PDF）

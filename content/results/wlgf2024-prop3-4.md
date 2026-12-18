@@ -1,6 +1,11 @@
 ---
 id: wlgf2024-prop3-4
 kind: result
+result_scope: probability_theory
+bsde_role: auxiliary
+aliases:
+  - 一致可积鞅
+  - Girsanov kernel uniform integrability
 paper: wang-li-gu-fan-2024
 title: 次微分 Girsanov 核的一致可积性与 $L^2(\mathbb Q^*)$ 估计（Proposition 3.4）
 location: Wang–Li–Gu–Fan（2024，arXiv:2401.17560 修订稿），第 3 节命题 3.4，式 (3.3)–(3.7)（无待核原 PDF）

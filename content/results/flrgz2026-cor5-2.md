@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-cor5-2
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 接受集与风险表示
+  - BSDE risk representation
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 分布不变的 Lipschitz 货币型接受族分类（Corollary 5.2(i)）
 location: Ferrari 等（arXiv:2611.35922v1），推论 5.2(i)

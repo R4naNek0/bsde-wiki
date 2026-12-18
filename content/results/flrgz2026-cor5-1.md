@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-cor5-1
 kind: result
+result_scope: financial_economics
+aliases:
+  - 时间一致风险
+  - risk measure time consistency
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 层分解与最小罚项下确界余循环条件的等价性（Corollary 5.1）
 location: Ferrari 等（arXiv:2611.35922v1），推论 5.1

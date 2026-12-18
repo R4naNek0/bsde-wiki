@@ -8,35 +8,27 @@ import MathText from '../components/MathText.astro';
 import { generated } from '../lib/data';
 import { labelOf, verificationLabels } from '../lib/labels';
 
+import config from '../data/home.json';
+import { scopes } from '../lib/labels';
+import { selectShowcase } from '../lib/showcase.mjs';
 const { papers, results, references, techniques, applications, stats } = generated;
-const typeRank: Record<string, number> = { theorem: 0, corollary: 1, proposition: 2, lemma: 3, other: 4 };
-const sortedByYear = [...results].sort((a: any, b: any) =>
-  (b.paperYear || 0) - (a.paperYear || 0) ||
-  (typeRank[a.resultType] ?? 9) - (typeRank[b.resultType] ?? 9) ||
-  String(a.id).localeCompare(String(b.id))
-);
-const featured: any[] = [];
-for (const p of papers) {
-  const r = sortedByYear.find((x: any) => x.paper === p.id && ['theorem', 'corollary'].includes(x.resultType));
-  if (r && !featured.includes(r)) featured.push(r);
-}
-for (const r of sortedByYear) {
-  if (featured.length >= 4) break;
-  if (!featured.includes(r)) featured.push(r);
-}
-const latestResults = featured.slice(0, 4);
+const { bsde_theory: bsdeShowcase, financial_economics: crossDomainShowcase } = selectShowcase(config, results);
+const bsdeComparisonRows = bsdeShowcase.map(({ id }) =>
+  generated.comparisonRows.find(row => row.id === id && row.result_scope === 'bsde_theory'));
+const directions = Object.entries(scopes).map(([id, name]) => ({
+  id, name, count: results.filter(r => r.result_scope === id).length,
+})).filter(d => d.count);
 ---
 <Layout title="首页" active="home" wide>
   <section class="hero">
-    <p class="eyebrow">倒向随机微分方程 · 结构化知识库</p>
-    <h1>BSDE 的结构化知识库</h1>
+    <p class="eyebrow">数学与金融论文 · 结构化知识库</p>
+    <h1>从研究问题检索论文结论</h1>
     <p class="lede">
-      把论文中的定义、条件、定理、证明路线与相互关系拆成可检索、可比较、可追溯的知识条目。
-      当前已收录 {stats.papers} 篇论文与 {stats.results} 条结构化结果；每条结果都与论文定位和核对状态绑定，
-      便于从「问题」而不是从「论文顺序」进入。
+      收录 BSDE 理论、金融应用及相关概率与控制结果。按结论对象归类，并沿着假设、原文定位和论文关系查证。
+      当前有 {stats.papers} 篇论文和 {stats.results} 条结果卡。
     </p>
     <form class="home-search" action={withBase('/search/')} method="get" role="search">
-      <input name="q" type="search" placeholder="搜索：比较定理、无界终端、BMO、存在性…" aria-label="搜索知识库" />
+      <input name="q" type="search" placeholder="无界终端唯一性、效用最大化、风险度量…" aria-label="搜索知识库" />
       <button type="submit">搜索</button>
     </form>
     <div class="stats-row" aria-label="站点统计">
@@ -50,32 +42,69 @@ const latestResults = featured.slice(0, 4);
 
   <section class="section">
     <div class="section-heading">
-      <h2>论文（{stats.papers} 篇）</h2>
-      <a class="more" href={withBase('/papers/')}>全部论文 →</a>
+      <h2>按研究方向进入</h2>
+      <a class="more" href={withBase('/results/')}>浏览全部结果 →</a>
     </div>
-    <div class="card-grid">
-      {papers.slice(0, 8).map((paper) => <PaperCard paper={paper} />)}
+    <div class="card-grid scope-grid">
+      {directions.map(({ id, name, count }) => (
+        <a class="card" href={withBase('/results/?scope=' + id)}>
+          <strong>{name}</strong><span>{count} 条 →</span>
+        </a>
+      ))}
     </div>
   </section>
 
   <section class="section">
     <div class="section-heading">
-      <h2>核心结果速览</h2>
-      <a class="more" href={withBase('/results/')}>进入结果库与筛选 →</a>
+      <h2>BSDE 适定性代表结果</h2>
+      <a class="more" href={withBase('/results/?scope=bsde_theory')}>进入结果库与筛选 →</a>
     </div>
-    <p class="muted">每行一个结果；表格可横向滚动，列依次对应增长条件、假设、解的存在唯一性与核对状态。</p>
-    <ComparisonTable rows={generated.comparisonRows} caption={`核心结果横向对比（共 ${stats.results} 条）`} />
+    <p class="muted">表中只比较精选的 BSDE 解理论结果。请打开结果卡核对完整假设与解类，字段相同不代表定理可以直接迁移。</p>
+    {bsdeComparisonRows.length ? <ComparisonTable rows={bsdeComparisonRows} caption={`BSDE 适定性代表结果（${bsdeComparisonRows.length} 条精选）`} /> : <p>暂无 BSDE 精选结果。</p>}
     <div class="card-grid">
-      {latestResults.map((r: any) => (
+      {bsdeShowcase.map((r: any) => (
         <a class="card" href={r.href}>
           <div class="card-top">
             <Badge text={r.paperShortTitle || r.paperTitle} tone="teal" />
             <span class="card-meta">{r.location}</span>
           </div>
-          <h3><MathText text={r.title} /></h3>
-          <p class="statement-preview"><MathText text={r.statement} /></p>
+          <h3>{r.reason}</h3>
+          <p class="card-meta"><MathText text={r.title} /></p>
         </a>
       ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>跨领域结果示例</h2>
+      <a class="more" href={withBase('/applications/')}>浏览应用切口 →</a>
+    </div>
+    <p class="muted">下面的结论对象属于金融领域。即便证明使用 BSDE，仍单独归入金融问题，并可继续追踪其依赖的方程结果。</p>
+    <div class="card-grid">
+      {!crossDomainShowcase.length && <p>暂无金融精选结果。</p>}
+      {crossDomainShowcase.map((r: any) => (
+        <a class="card" href={r.href}>
+          <div class="card-top">
+            <Badge text="金融 / 经济结论" tone="green" />
+            <span class="card-meta">{r.location}</span>
+          </div>
+          <h3>{r.reason}</h3>
+          <p class="card-meta"><MathText text={r.title} /></p>
+
+          <p class="card-meta">{r.paperTitleZh || r.paperTitle}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <h2>论文（{stats.papers} 篇）</h2>
+      <a class="more" href={withBase('/papers/')}>全部论文 →</a>
+    </div>
+    <div class="card-grid">
+      {papers.slice(0, 3).map((paper) => <PaperCard paper={paper} />)}
     </div>
   </section>
 
@@ -85,7 +114,7 @@ const latestResults = featured.slice(0, 4);
       <a class="more" href={withBase('/techniques/')}>技术索引 →</a>
     </div>
     <div class="card-grid">
-      {techniques.slice(0, 8).map((t: any) => (
+      {techniques.slice(0, 3).map((t: any) => (
         <a class="card" href={t.href}>
           <h3>{t.title}</h3>
           <p><MathText text={t.summary} /></p>
@@ -100,7 +129,7 @@ const latestResults = featured.slice(0, 4);
       <a class="more" href={withBase('/applications/')}>应用索引 →</a>
     </div>
     <div class="card-grid">
-      {applications.slice(0, 8).map((a: any) => (
+      {applications.slice(0, 3).map((a: any) => (
         <a class="card" href={a.href}>
           <h3>{a.title}</h3>
           <p><MathText text={a.summary} /></p>
@@ -115,7 +144,7 @@ const latestResults = featured.slice(0, 4);
       <a class="more" href={withBase('/references/')}>全部参考文献 →</a>
     </div>
     <div class="card-grid">
-      {references.slice(0, 8).map((ref: any) => (
+      {references.slice(0, 3).map((ref: any) => (
         <a class="card" href={ref.href}>
           <div class="card-top">
             <Badge text={String(ref.year)} tone="blue" />

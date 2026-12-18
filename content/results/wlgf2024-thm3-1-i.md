@@ -1,6 +1,11 @@
 ---
 id: wlgf2024-thm3-1-i
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 无界解唯一性
+  - quadratic BSDE uniqueness
 paper: wang-li-gu-fan-2024
 title: $y$ 单调一般增长且 $z$ 凸二次 BSDE 的无界解唯一性（Theorem 3.1(i)）
 location: Wang–Li–Gu–Fan（2024，arXiv:2401.17560 修订稿），第 3 节定理 3.1(i)（无待核原 PDF）

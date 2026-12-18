@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma4-5
 kind: result
+result_scope: financial_economics
+aliases:
+  - 停时风险度量
+  - risk measures at stopping times
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 确定时刻动态风险度量的 càdlàg 修正与停时延拓（Lemma 4.5）
 location: Ferrari 等（arXiv:2611.35922v1），引理 4.5

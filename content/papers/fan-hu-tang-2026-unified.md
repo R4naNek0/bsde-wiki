@@ -24,6 +24,8 @@ topics:
   - comparison-theorem
   - feynman-kac
   - dynamic-risk-measures
+  - analysis-pde
+  - bsde-theory
 results:
   - fht2026u-thm2-2
   - fht2026u-thm2-3

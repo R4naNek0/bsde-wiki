@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-thm3-12-properties
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 接受集与风险表示
+  - BSDE risk representation
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 分层接受集公理与 Lipschitz 生成元结构的一一对应（Theorem 3.12(iii)）
 location: Ferrari 等（arXiv:2611.35922v1），定理 3.12(iii)

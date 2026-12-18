@@ -1,0 +1,8 @@
+[
+  {"section":"bsde_theory","id":"bh2008-cor6","reason":"凸二次生成元下，任意阶指数矩如何保证存在唯一性？"},
+  {"section":"bsde_theory","id":"bh2006-thm2","reason":"放宽终端有界性后，如何得到解的存在性？"},
+  {"section":"bsde_theory","id":"wlgf2024-thm3-1-i","reason":"生成元对 y 只有单调性与一般增长时，如何证明唯一性？"},
+  {"section":"bsde_theory","id":"fht2026u-thm2-2","reason":"如何用测试函数统一处理不同增长条件？"},
+  {"section":"financial_economics","id":"him2005-thm7","reason":"有交易约束时，如何用二次 BSDE 表示最优投资策略？"},
+  {"section":"financial_economics","id":"hwwx2026-thm3-1","reason":"ΛVaR 的极大极小表示与拟星形性有什么联系？"}
+]

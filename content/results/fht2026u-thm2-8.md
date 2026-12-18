@@ -1,6 +1,11 @@
 ---
 id: fht2026u-thm2-8
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 无界解存在性
+  - unbounded BSDE existence
 paper: fan-hu-tang-2026-unified
 title: 次二次与二次增长 BSDE 的无界解存在性（Theorem 2.8）
 location: Fan–Hu–Tang（2026，统一理论稿），第 2.3 节定理 2.8（thm:2.6），式 (13)

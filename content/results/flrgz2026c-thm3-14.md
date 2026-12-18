@@ -1,6 +1,10 @@
 ---
 id: flrgz2026c-thm3-14
 kind: result
+result_scope: financial_economics
+aliases:
+  - 时间一致风险
+  - risk measure time consistency
 paper: ferrari-laeven-rosazza-gianin-zullino-2026-cocycle
 title: $L^p$ 空间时间一致性与下确界余循环性质等价（Theorem 3.14）
 location: Ferrari 等（arXiv:2611.34192v2），第 3.4 节定理 3.14（原参考卡已核定理 3.14(b) 位于 v2；其余位置按解析稿第 3.4 节核对）

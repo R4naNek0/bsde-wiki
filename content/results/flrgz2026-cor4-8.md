@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-cor4-8
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 接受集与风险表示
+  - BSDE risk representation
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 去掉闭性时的货币型 Lipschitz 风险表示（Corollary 4.8）
 location: Ferrari 等（arXiv:2611.35922v1），推论 4.8

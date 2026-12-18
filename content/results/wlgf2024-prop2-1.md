@@ -1,6 +1,11 @@
 ---
 id: wlgf2024-prop2-1
 kind: result
+result_scope: bsde_theory
+bsde_role: central
+aliases:
+  - 无界解存在性
+  - unbounded BSDE existence
 paper: wang-li-gu-fan-2024
 title: 单侧二次增长与一般 $y$ 增长 BSDE 的无界解存在性（Proposition 2.1）
 location: Wang–Li–Gu–Fan（2024，arXiv:2401.17560 修订稿），第 2 节命题 2.1，式 (2.1)–(2.3)（无待核原 PDF）

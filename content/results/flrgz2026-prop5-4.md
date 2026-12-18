@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-prop5-4
 kind: result
+result_scope: financial_economics
+aliases:
+  - 动态风险价值
+  - dynamic value at risk
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 动态 VaR 接受族的公理检验与反例（Proposition 5.4(i)）
 location: Ferrari 等（arXiv:2611.35922v1），命题 5.4(i)

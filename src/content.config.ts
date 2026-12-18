@@ -2,13 +2,17 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+import { scopes, roles, topicLabels } from './lib/taxonomy.mjs';
+const keys = (map: object) => Object.keys(map) as [string, ...string[]];
+
 const base = {
   id: z.string(),
   kind: z.string(),
   title: z.string(),
   publish: z.boolean().optional(),
   summary: z.string().optional(),
-  topics: z.array(z.string()).optional(),
+  topics: z.array(z.enum(keys(topicLabels))).optional(),
+  aliases: z.array(z.string().trim().min(1)).optional(),
 };
 
 const papers = defineCollection({
@@ -34,6 +38,8 @@ const results = defineCollection({
   schema: z
     .object({
       ...base,
+      result_scope: z.enum(keys(scopes)),
+      bsde_role: z.enum(keys(roles)).optional(),
       paper: z.string(),
       location: z.string(),
       source_url: z.string().optional(),

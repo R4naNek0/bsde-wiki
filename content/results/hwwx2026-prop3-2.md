@@ -1,6 +1,11 @@
 ---
 id: hwwx2026-prop3-2
 kind: result
+result_scope: financial_economics
+bsde_role: none
+aliases:
+  - 现金次可加风险
+  - cash subadditive risk measures
 paper: han-wang-wang-xia-2026
 title: 现金可加与现金次可加情形下公理等价性的分离（Proposition 3.2）
 location: Han–Wang–Wang–Xia（2026），第 3.3 节命题 3.2

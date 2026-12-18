@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-prop3-4
 kind: result
+result_scope: financial_economics
+aliases:
+  - 时间一致风险
+  - risk measure time consistency
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 时间一致性与中间时点判据（Proposition 3.4(a)–(b)）
 location: Ferrari 等（arXiv:2611.35922v1），命题 3.4(a)–(b)

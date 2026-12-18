@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma3-10
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险与接受族
+  - acceptance family and risk functional
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 由分层集合支配推出风险受控条件（Lemma 3.10(a)）
 location: Ferrari 等（arXiv:2611.35922v1），引理 3.10(a)

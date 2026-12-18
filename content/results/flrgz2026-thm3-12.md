@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-thm3-12
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 接受集与风险表示
+  - BSDE risk representation
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 分层接受族的 Lipschitz BSDE 刻画（Theorem 3.12(i)–(ii)）
 location: Ferrari 等（arXiv:2611.35922v1），定理 3.12(i)–(ii)

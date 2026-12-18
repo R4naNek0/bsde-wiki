@@ -1,6 +1,10 @@
 ---
 id: flrgz2026c-thm3-10
 kind: result
+result_scope: financial_economics
+aliases:
+  - 时间一致风险
+  - risk measure time consistency
 paper: ferrari-laeven-rosazza-gianin-zullino-2026-cocycle
 title: $L^\infty$ 空间时间一致性与下确界余循环性质等价（Theorem 3.10）
 location: Ferrari 等（2026，余循环稿），第 3.3 节定理 3.10，式 (3.6)–(3.10)（当前解析稿无待核原 PDF）

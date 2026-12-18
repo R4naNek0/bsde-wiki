@@ -1,6 +1,10 @@
 ---
 id: flrgz2026c-lemma3-7
 kind: result
+result_scope: probability_theory
+aliases:
+  - 子概率密度粘贴
+  - subprobability density pasting
 paper: ferrari-laeven-rosazza-gianin-zullino-2026-cocycle
 title: 子概率密度分解的特征与粘贴性（Lemma 3.7）
 location: Ferrari 等（2026，余循环稿），第 3.2 节引理 3.7（当前解析稿无待核原 PDF）

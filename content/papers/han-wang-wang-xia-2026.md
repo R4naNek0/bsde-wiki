@@ -20,6 +20,7 @@ topics:
   - lambda-var
   - law-invariance
   - dual-representation
+  - financial-economics
 results:
   - hwwx2026-thm3-1
   - hwwx2026-prop3-2

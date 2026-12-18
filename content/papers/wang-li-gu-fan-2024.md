@@ -22,6 +22,8 @@ topics:
   - comparison-theorem
   - legendre-fenchel
   - girsanov
+  - bsde-theory
+  - probability-theory
 results:
   - wlgf2024-prop2-1
   - wlgf2024-prop3-4

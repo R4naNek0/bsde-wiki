@@ -20,6 +20,8 @@ topics:
   - bmo-martingales
   - unbounded-terminal
   - exponential-moments
+  - bsde-theory
+  - bsvie-theory
 results:
   - fwy2025-lemma2-7
   - fwy2025-prop3-1

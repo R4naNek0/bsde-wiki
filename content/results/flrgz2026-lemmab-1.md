@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemmab-1
 kind: result
+result_scope: financial_economics
+aliases:
+  - 停时风险度量
+  - risk measures at stopping times
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 有限值停时上的非线性可选抽样与递归性（Lemma B.1）
 location: Ferrari 等（arXiv:2611.35922v1），引理 B.1

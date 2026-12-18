@@ -1,6 +1,10 @@
 ---
 id: flrgz2026-lemma3-14
 kind: result
+result_scope: financial_economics
+aliases:
+  - 风险与接受族
+  - acceptance family and risk functional
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 受控风险泛函在 Lᵖ 与 L² 之间的延拓与回传（Lemma 3.14）
 location: Ferrari 等（arXiv:2611.35922v1），引理 3.14

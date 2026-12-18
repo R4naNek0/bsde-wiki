@@ -1,6 +1,11 @@
 ---
 id: flrgz2026-thm4-10
 kind: result
+result_scope: financial_economics
+bsde_role: instantiated
+aliases:
+  - 接受集与风险表示
+  - BSDE risk representation
 paper: ferrari-laeven-rosazza-gianin-zullino-2026
 title: 全期熵接受集包含刻画 L∞ 凸二次 BSDE（Theorem 4.10）
 location: Ferrari 等（arXiv:2611.35922v1），定理 4.10
